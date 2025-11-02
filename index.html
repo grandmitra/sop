@@ -3,65 +3,74 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Grand Mitra | Master SOP (Login)</title>
+    <title>Grand Mitra | Master SOP</title>
     
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     
     <style>
         /* ====================================
-           CSS STYLES
+           WARNA KORPORAT
            ==================================== */
+        :root {
+            --color-primary: #C00000; /* Merah Tua Korporat */
+            --color-accent: #333;      /* Hitam/Abu Tua */
+            --color-background: #f4f4f7;
+            --color-white: #fff;
+        }
 
-        /* General Styles */
+        /* ====================================
+           GENERAL STYLES
+           ==================================== */
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             margin: 0;
-            background-color: #f0f2f5;
-            color: #333;
+            background-color: var(--color-background);
+            color: var(--color-accent);
             display: flex;
             justify-content: center;
             align-items: flex-start;
             min-height: 100vh;
-            padding: 20px;
+            padding: 0;
             box-sizing: border-box;
         }
 
+        /* Kontainer Utama SOP Page */
         .container {
             width: 100%;
             max-width: 1000px;
-            background-color: #fff;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            background-color: var(--color-white);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
             border-radius: 10px;
             overflow: hidden;
-            display: none; /* Sembunyikan konten awal */
+            display: none; 
             flex-direction: column;
             gap: 20px;
+            margin: 20px auto;
         }
         
         .container.show {
-            display: flex; /* Tampilkan setelah login berhasil */
+            display: flex;
         }
-
 
         /* Header */
         .header {
             display: flex;
             align-items: center;
             padding: 20px 30px;
-            background-color: #fff;
+            background-color: var(--color-white);
             border-bottom: 1px solid #eee;
             gap: 15px;
         }
 
         .header .logo {
             height: 40px;
-            margin-right: 10px;
+            object-fit: contain;
         }
 
         .header .title {
             font-size: 1.8em;
             font-weight: bold;
-            color: #333;
+            color: var(--color-accent);
         }
 
         /* Navigasi Kategori (Horizontal Scroll) */
@@ -69,8 +78,8 @@
             display: flex;
             overflow-x: auto; 
             padding: 15px 30px;
-            background-color: #fff;
-            border-bottom: 1px solid #eee;
+            background-color: var(--color-white);
+            border-bottom: 1px solid #ddd;
             gap: 10px;
             flex-wrap: nowrap; 
             -ms-overflow-style: none;
@@ -92,19 +101,19 @@
             transition: all 0.2s ease-in-out;
             min-width: 90px;
             text-align: center;
-            color: #666;
+            color: var(--color-accent);
             text-decoration: none;
         }
 
         .category-item:hover {
-            background-color: #e6f2ff;
-            color: #0056b3;
+            background-color: #fcebeb;
+            color: var(--color-primary);
         }
 
         .category-item.active {
-            background-color: #007bff; 
-            color: #fff;
-            box-shadow: 0 2px 8px rgba(0, 123, 255, 0.2);
+            background-color: var(--color-primary); 
+            color: var(--color-white);
+            box-shadow: 0 2px 8px rgba(192, 0, 0, 0.3);
         }
 
         .category-item .icon {
@@ -114,9 +123,8 @@
         }
 
         .category-item.active .icon {
-            color: #fff;
+            color: var(--color-white);
         }
-
         .category-item .text {
             font-size: 0.85em;
             font-weight: 500;
@@ -128,7 +136,7 @@
             align-items: center;
             gap: 15px;
             padding: 20px 30px;
-            background-color: #fff;
+            background-color: var(--color-white);
             border-bottom: 1px solid #eee;
             flex-wrap: wrap;
         }
@@ -137,7 +145,6 @@
             flex-grow: 1;
             position: relative;
         }
-
         .search-input-wrapper i {
             position: absolute;
             left: 15px;
@@ -145,13 +152,17 @@
             transform: translateY(-50%);
             color: #999;
         }
-
         .search-input {
             width: 100%;
             padding: 12px 12px 12px 45px;
             border: 1px solid #ddd;
             border-radius: 8px;
             font-size: 1em;
+            transition: border-color 0.3s;
+        }
+        .search-input:focus {
+             border-color: var(--color-primary);
+             outline: none;
         }
         
         .bottom-search-row {
@@ -169,6 +180,10 @@
             display: flex;
             align-items: center;
             gap: 5px;
+            transition: background-color 0.3s;
+        }
+        .reset-button:hover {
+            background-color: #e0e0e0;
         }
         
         .display-options {
@@ -183,26 +198,29 @@
             border-radius: 8px;
             font-size: 0.95em;
             appearance: none;
-            background: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23007bff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-6.5%200-13%202.2-13%205.4C1.8%2072.5%200%2078%200%2084.2c0%206.3%202.2%2011.8%206.4%2015.4l127.9%20127.9c3.2%203.2%208.3%203.2%2011.6%200l127.9-127.9c3.2-3.6%206.4-9.1%206.4-15.4-.1-6.2-2.3-11.7-6.5-15.3z%22%2F%3E%3C%2Fsvg%3E') no-repeat right 10px center;
+            background: var(--color-white) url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23C00000%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-6.5%200-13%202.2-13%205.4C1.8%2072.5%200%2078%200%2084.2c0%206.3%202.2%2011.8%206.4%2015.4l127.9%20127.9c3.2%203.2%208.3%203.2%2011.6%200l127.9-127.9c3.2-3.6%206.4-9.1%206.4-15.4-.1-6.2-2.3-11.7-6.5-15.3z%22%2F%3E%3C%2Fsvg%3E') no-repeat right 10px center;
             background-size: 12px;
             padding-right: 30px;
+            cursor: pointer;
         }
         
         /* SOP List Section */
         .sop-list-section {
-            background-color: #fff;
+            background-color: var(--color-white);
             padding: 20px 30px;
         }
 
         .sop-list-header {
-            font-size: 1.2em;
+            font-size: 1.4em;
             font-weight: 600;
             margin-bottom: 20px;
-            color: #333;
+            color: var(--color-accent);
+            border-left: 4px solid var(--color-primary);
+            padding-left: 10px;
         }
 
         .sop-items-wrapper {
-            max-height: 400px;
+            max-height: 50vh;
             overflow-y: auto;
             padding-right: 10px;
         }
@@ -211,38 +229,145 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            flex-wrap: wrap; 
-            background-color: #fcfcfc;
-            border: 1px solid #eee;
+            background-color: var(--color-white);
+            border: 1px solid #e0e0e0;
             border-radius: 8px;
             padding: 15px 20px;
             margin-bottom: 10px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
             cursor: pointer;
             text-decoration: none;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .sop-item:hover {
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transform: translateY(-2px);
+            border-color: var(--color-primary);
         }
 
         .sop-item .sop-title {
-            flex-basis: 90%; 
+            flex-grow: 1; 
             font-weight: 500;
-            color: #333;
+            color: var(--color-accent);
         }
         
         .sop-item .external-link-icon {
-            flex-basis: 10%; 
-            text-align: right;
-            color: #007bff;
+            flex-shrink: 0;
+            margin-left: 15px;
+            color: var(--color-primary);
             font-size: 1.1em;
         }
 
+        /* ====================================
+           LOGIN PAGE STYLES (FANCY)
+           ==================================== */
+        #loginPage {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, var(--color-primary) 0%, #333 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+        }
+
+        .login-card {
+            background: var(--color-white);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            width: 90%;
+            max-width: 380px;
+            text-align: center;
+            transform: scale(0.9);
+            animation: fadeIn 0.5s ease-out forwards;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .login-card h2 {
+            color: var(--color-primary);
+            margin-top: 0;
+            font-size: 1.8em;
+            margin-bottom: 10px;
+        }
+        
+        .login-card p {
+            color: #666;
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 25px;
+            text-align: left;
+            position: relative;
+        }
+
+        .input-group i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        .login-card input {
+            width: 100%;
+            padding: 15px 15px 15px 50px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+            box-sizing: border-box;
+        }
+
+        .login-card input:focus {
+            border-color: var(--color-primary);
+            outline: none;
+        }
+
+        .login-card button {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--color-primary);
+            color: var(--color-white);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .login-card button:hover {
+            background-color: #a30000; /* Sedikit lebih gelap */
+            transform: translateY(-1px);
+        }
+        
+        #loginMessage {
+            color: var(--color-primary);
+            margin-top: -15px;
+            margin-bottom: 15px;
+            font-size: 0.9em;
+            visibility: hidden;
+            height: 1.5em;
+        }
 
         /* ====================================
-           MEDIA QUERIES (Responsif - Perbaikan Tampilan HP)
+           MEDIA QUERIES (Responsif)
            ==================================== */
         
         @media (max-width: 768px) {
-            body {
-                padding: 10px;
+            .container {
+                margin: 0;
+                border-radius: 0;
+                box-shadow: none;
             }
             .header, .sop-list-section {
                 padding: 15px 20px;
@@ -251,8 +376,6 @@
                 flex-direction: column;
                 align-items: flex-start;
             }
-            
-            /* Stacking elemen search bar agar tidak tumpang tindih */
             .search-filter-section {
                 flex-direction: column; 
                 align-items: stretch;
@@ -263,10 +386,10 @@
                 order: -1; 
                 width: 100%;
             }
-            /* Baris bawah (Reset dan Tampilkan) */
             .bottom-search-row {
                 width: 100%;
                 justify-content: space-between;
+                gap: 5px; 
             }
             .reset-button {
                 flex-grow: 1; 
@@ -274,33 +397,43 @@
             .display-options {
                 flex-shrink: 0; 
             }
+            
+            /* Login Card Responsif */
+            .login-card {
+                width: 95%;
+                padding: 30px 20px;
+            }
         }
 
         @media (max-width: 480px) {
-            .container {
-                border-radius: 0;
-                box-shadow: none;
-            }
             .category-nav { padding: 10px 15px; }
             .category-item { min-width: 65px; padding: 8px 5px; }
             .category-item .icon { font-size: 1.3em; }
             .category-item .text { font-size: 0.7em; }
-            .sop-item { padding: 12px 15px; }
-            
-            .sop-item .sop-title {
-                font-size: 0.9em; 
-                flex-basis: 85%;
-            }
-            .sop-item .external-link-icon {
-                flex-basis: 15%; 
-                font-size: 0.9em;
-            }
-            
         }
     </style>
 </head>
 <body>
     
+    <div id="loginPage">
+        <div class="login-card">
+            <img src="https://grandmitra.com/wp-content/uploads/2024/09/gm-1536x328.png" alt="Grand Mitra Logo" style="width: 150px; margin-bottom: 20px;">
+            <h2>Master SOP Access</h2>
+            <p>Masukkan kata sandi Anda untuk melanjutkan ke dashboard SOP.</p>
+            
+            <form id="loginForm">
+                <div class="input-group">
+                    <i class="fas fa-lock"></i>
+                    <input type="password" id="passwordInput" placeholder="Kata Sandi" required>
+                </div>
+                
+                <div id="loginMessage" aria-live="polite">Kata sandi salah.</div>
+                
+                <button type="submit">LOGIN</button>
+            </form>
+        </div>
+    </div>
+
     <div class="container" id="mainContent">
         
         <div class="header">
@@ -378,24 +511,34 @@
 
     
     <script>
-        // 1. AUTENTIKASI PASSWORD
+        // 1. AUTENTIKASI PASSWORD (REVISI TOTAL DARI PROMPT)
         const CORRECT_PASSWORD = "gmb123"; // <-- GANTI DENGAN PASSWORD PILIHAN ANDA
         const mainContent = document.getElementById('mainContent');
+        const loginPage = document.getElementById('loginPage');
+        const loginForm = document.getElementById('loginForm');
+        const passwordInput = document.getElementById('passwordInput');
+        const loginMessage = document.getElementById('loginMessage');
 
-        function checkPassword() {
-            let enteredPassword = prompt("Masukkan kata sandi untuk mengakses Master SOP:");
+        loginForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const enteredPassword = passwordInput.value;
 
             if (enteredPassword === CORRECT_PASSWORD) {
+                // Login Berhasil: Sembunyikan halaman login dan tampilkan konten utama
+                loginPage.style.display = 'none';
                 mainContent.classList.add('show');
-                renderSOPList(); 
-            } else if (enteredPassword !== null) {
-                alert("Kata sandi salah. Akses ditolak.");
-                checkPassword(); 
-            } 
-        }
+                renderSOPList(); // Lanjutkan inisialisasi konten
+            } else {
+                // Login Gagal: Tampilkan pesan error
+                loginMessage.textContent = "Kata sandi salah. Silakan coba lagi.";
+                loginMessage.style.visibility = 'visible';
+                passwordInput.value = ''; // Kosongkan input
+                passwordInput.focus();
+            }
+        });
 
         
-        // 2. DUMMY DATA SOP
+        // 2. DUMMY DATA SOP (SINTAKSIS SUDAH DIPERBAIKI)
         const allSOPData = [
             // HRD & GA
             { category: "HRD_GA", code: "SOP-HRD-R001", title: "Perencanaan Tenaga Kerja (Manpower Planning)", filename: "sop-hrd-001.html" },
@@ -408,10 +551,31 @@
             { category: "FIN_ACC", code: "SOP-FIN-A002", title: "Rekonsiliasi Bank dan Kas Kecil", filename: "sop-fin-002.html" },
             { category: "FIN_ACC", code: "SOP-ACC-001", title: "Pencatatan Transaksi Harian dan Jurnal Umum", filename: "sop-acc-001.html" },
             { category: "FIN_ACC", code: "SOP-FIN-A003", title: "Penerbitan Faktur Penjualan", filename: "sop-fin-003.html" },
-            // Operasional
-            { category: "OPS", code: "SOP-OPS-P001", title: "Penanganan Keluhan dan Feedback Pelanggan", filename: "sop-ops-001.html" },
-            { category: "OPS", code: "SOP-OPS-P002", title: "Prosedur Check-in & Check-out Barang Gudang", filename: "sop-ops-002.html" },
-            { category: "OPS", code: "SOP-OPS-P003", title: "Pengawasan Mutu Produk (Quality Control)", filename: "sop-ops-003.html" },
+            // Operasional (SINTAKSIS DIPERBAIKI)
+            { category: "OPS", code: "SOP-OPS-P001", title: "042-SOP PEMBUATAN PO (Fenny) rev 14.04.2020", filename: "042-SOP PEMBUATAN PEMBUATAN PO (fenny) rev 14.04.2020.html" },
+            { category: "OPS", code: "SOP-OPS-P002", title: "049-SOP CAT TINTING", filename: "049-SOP CAT TINTING.html" },
+            { category: "OPS", code: "SOP-OPS-P003", title: "054 - SOP BARANG INDENT", filename: "054 - SOP BARANG INDENT.html" },
+            { category: "OPS", code: "SOP-OPS-P004", title: "056-SOP BARANG RUSAK, TIDAK LENGKAP rev 29.01.2019", filename: "056-SOP BARANG RUSAK, TIDAK LENGKAP rev 29.01.2019.html" },
+            { category: "OPS", code: "SOP-OPS-P005", title: "060 - SOP KETENTUAN TEAM SALES PROJECT TOKO", filename: "060 - SOP KETENTUAN TEAM SALES PROJECT TOKO.html" },
+            { category: "OPS", code: "SOP-OPS-P006", title: "062 - SOP BARANG EXPIRED", filename: "062 - SOP BARANG EXPIRED.html" },
+            { category: "OPS", code: "SOP-OPS-P007", title: "066 - SOP GIMMICK KONTRAKTOR rev 01.10.2020", filename: "066 - SOP GIMMICK KONTRAKTOR rev 01.10.2020.html" },
+            { category: "OPS", code: "SOP-OPS-P008", title: "076 - SOP COD revisi 20.04.2020", filename: "076 - SOP COD revisi 20.04.2020.html" },
+            { category: "OPS", code: "SOP-OPS-P009", title: "077 - SOP TRANSAKSI ONLINE DIAMBIL CUSTOMER rev 22.04.2020", filename: "077 - SOP TRANSAKSI ONLINE YANG BARANGNYA DIAMBIL LANGSUNG OLEH CUSTOMER rev 22.04.2020.html" },
+            { category: "OPS", code: "SOP-OPS-P010", title: "080 - SOP PENGURANGAN HARGA PROYEK rev 20.03.2020", filename: "080 - SOP PENGURANGAN HARGA PROYEK rev 20.03.2020.html" },
+            { category: "OPS", code: "SOP-OPS-P011", title: "083 - SOP CAT TINTING SALAH OPLOS Revisi 20.04.2022", filename: "083 - SOP CAT TINTING SALAH OPLOS Revisi 20.04.2022.html" },
+            { category: "OPS", code: "SOP-OPS-P012", title: "084 - SOP BARANG YANG BELUM ADA DI TOKO revisi 03.11.2021", filename: "084 - SOP BARANG YANG BELUM ADA DI TOKO revisi 03.11.2021.html" },
+            { category: "OPS", code: "SOP-OPS-P013", title: "089 - SOP KELENGKAPAN KARDUS BARANG JUAL", filename: "089 - SOP KELENGKAPAN KARDUS BARANG JUAL RenoTop, TJB, DK Revisi 09052023.html" },
+            { category: "OPS", code: "SOP-OPS-P014", title: "DSM COMMERCIAL3", filename: "DSM COMMERCIAL3.html" },
+            { category: "OPS", code: "SOP-OPS-P015", title: "DSM SUPPORT", filename: "DSM SUPPORT.html" },
+            { category: "OPS", code: "SOP-OPS-P016", title: "FINANCE ACCOUNTING & TAX MANAGER", filename: "FINANCE ACCOUNTING & TAX MANAGER.html" },
+            { category: "OPS", code: "SOP-OPS-P017", title: "FINANCE ACCOUNTING & TAX MANAGER2", filename: "FINANCE ACCOUNTING & TAX MANAGER2.html" },
+            { category: "OPS", code: "SOP-OPS-P018", title: "GENERAL MANAGER OPERATIONAL", filename: "GENERAL MANAGER OPERATIONA.html" },
+            { category: "OPS", code: "SOP-OPS-P019", title: "MERCHANDISE MANAGER", filename: "MERCHANDISE MANAGER.html" },
+            { category: "OPS", code: "SOP-OPS-P020", title: "REGIONAL MANAGER", filename: "REGIONAL MANAGER.html" },
+            { category: "OPS", code: "SOP-OPS-P021", title: "SOP-7STEP-KASIR 2024", filename: "SOP-7STEP-KASIR2024.html" },
+            { category: "OPS", code: "SOP-OPS-P022", title: "SOP PAGING CS", filename: "SOP_PAGING_CS.html" },
+            { category: "OPS", code: "SOP-OPS-P023", title: "STORE MANAGER", filename: "STORE MANAGER.html" },
+
             // Merchandising
             { category: "MERCH", code: "SOP-MCH-001", title: "Perencanaan dan Pembelian Produk (Buying Plan)", filename: "sop-mch-001.html" },
             { category: "MERCH", code: "SOP-MCH-002", title: "Manajemen Harga Jual (Pricing Strategy)", filename: "sop-mch-002.html" },
@@ -452,7 +616,6 @@
                 return;
             }
 
-            // Memastikan link terbuka di tab baru (target="_blank")
             const sopHTML = filteredSOPs.map(sop => `
                 <a href="${sop.filename}" class="sop-item" target="_blank">
                     <span class="sop-title"><strong>${sop.code}</strong> - ${sop.title}</span>
@@ -489,8 +652,9 @@
         });
 
         // 6. INISIALISASI
+        // Catatan: Fungsi checkPassword lama digantikan oleh event listener pada loginForm
         document.addEventListener('DOMContentLoaded', () => {
-            checkPassword();
+            // Biarkan halaman login tampil duluan. Konten utama disembunyikan di CSS.
         });
     </script>
 </body>
