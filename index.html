@@ -415,6 +415,9 @@
 </head>
 <body>
     
+    <!-- ====================================
+         LOGIN PAGE (NEW FANCY DESIGN)
+         ==================================== -->
     <div id="loginPage">
         <div class="login-card">
             <img src="https://grandmitra.com/wp-content/uploads/2024/09/gm-1536x328.png" alt="Grand Mitra Logo" style="width: 150px; margin-bottom: 20px;">
@@ -434,6 +437,9 @@
         </div>
     </div>
 
+    <!-- ====================================
+         MAIN APP CONTAINER
+         ==================================== -->
     <div class="container" id="mainContent">
         
         <div class="header">
@@ -466,13 +472,14 @@
                 <i class="fas fa-bullhorn icon"></i>
                 <span class="text">Marketing</span>
             </a>
+            <a href="#" class="category-item" data-category="SQ">
+                <i class="fas fa-shield-alt icon"></i>
+                <span class="text">SQ & Security</span>
+            </a>
+            <!-- Kategori VM dan MEMO dihilangkan karena tidak ada data yang relevan di list baru -->
             <a href="#" class="category-item" data-category="VM">
                 <i class="fas fa-store icon"></i>
                 <span class="text">VM</span>
-            </a>
-            <a href="#" class="category-item" data-category="SQ">
-                <i class="fas fa-shield-alt icon"></i>
-                <span class="text">SQ</span>
             </a>
             <a href="#" class="category-item" data-category="MEMO">
                 <i class="fas fa-file-alt icon"></i>
@@ -511,7 +518,7 @@
 
     
     <script>
-        // 1. AUTENTIKASI PASSWORD (REVISI TOTAL DARI PROMPT)
+        // 1. AUTENTIKASI PASSWORD 
         const CORRECT_PASSWORD = "gmb123"; // <-- GANTI DENGAN PASSWORD PILIHAN ANDA
         const mainContent = document.getElementById('mainContent');
         const loginPage = document.getElementById('loginPage');
@@ -538,20 +545,117 @@
         });
 
         
-        // 2. DUMMY DATA SOP (SINTAKSIS SUDAH DIPERBAIKI)
+        // 2. DATA SOP LENGKAP (Telah disintesis dan dikoreksi kategorinya)
         const allSOPData = [
-            // HRD & GA
-            { category: "HRD_GA", code: "SOP-HRD-R001", title: "Perencanaan Tenaga Kerja (Manpower Planning)", filename: "sop-hrd-001.html" },
-            { category: "HRD_GA", code: "SOP-HRD-R002", title: "Analisis & Evaluasi Jabatan (Job Analysis & Evaluation)", filename: "sop-hrd-002.html" },
-            { category: "HRD_GA", code: "SOP-HRD-R003", title: "Permintaan & Pembukaan Lowongan Pekerjaan", filename: "sop-hrd-003.html" },
-            { category: "HRD_GA", code: "SOP-HRD-R004", title: "Proses Rekrutmen & Seleksi Karyawan Baru", filename: "sop-hrd-004.html" },
-            { category: "HRD_GA", code: "SOP-GA-001", title: "Pengelolaan Aset Kantor dan Inventaris", filename: "sop-ga-001.html" },
-            // Finance & Akunting
-            { category: "FIN_ACC", code: "SOP-FIN-A001", title: "Prosedur Pembayaran Invoice Vendor", filename: "sop-fin-001.html" },
-            { category: "FIN_ACC", code: "SOP-FIN-A002", title: "Rekonsiliasi Bank dan Kas Kecil", filename: "sop-fin-002.html" },
-            { category: "FIN_ACC", code: "SOP-ACC-001", title: "Pencatatan Transaksi Harian dan Jurnal Umum", filename: "sop-acc-001.html" },
-            { category: "FIN_ACC", code: "SOP-FIN-A003", title: "Penerbitan Faktur Penjualan", filename: "sop-fin-003.html" },
-            // Operasional (SINTAKSIS DIPERBAIKI)
+            // ===========================================
+            // KATEGORI: HRD & GA (sop_hrd_... & sop_ga_...)
+            // ===========================================
+			{ category: "HRD_GA", code: "sop_hrd_r001", title: "SOP-HRD-R001 - Perencanaan Tenaga Kerja (Manpower Planning)", filename: "sop_hrd_r001.html" },
+			{ category: "HRD_GA", code: "sop_hrd_r002", title: "SOP-HRD-R002 - Analisis & Evaluasi Jabatan (Job Analysis & Evaluation)", filename: "sop_hrd_r002.html" },
+			{ category: "HRD_GA", code: "sop_hrd_r003", title: "SOP-HRD-R003 - Permintaan & Pembukaan Lowongan Pekerjaan (Job Opening Request)", filename: "sop_hrd_r003.html" },
+			{ category: "HRD_GA", code: "sop_hrd_r004", title: "SOP-HRD-R004 - Proses Rekrutmen & Seleksi Eksternal", filename: "sop_hrd_r004.html" },
+			{ category: "HRD_GA", code: "sop_hrd_r005", title: "SOP-HRD-R005 - Proses Rekrutmen & Seleksi Internal (Promosi & Mutasi)", filename: "sop_hrd_r005.html" },
+			{ category: "HRD_GA", code: "sop_hrd_r006", title: "SOP-HRD-R006 - Pemeriksaan Latar Belakang (Background Check)", filename: "sop_hrd_r006.html" },
+			{ category: "HRD_GA", code: "sop_hrd_r007", title: "SOP-HRD-R007 - Pemberian Surat Penawaran Kerja (Offer Letter)", filename: "sop_hrd_r007.html" },
+			{ category: "HRD_GA", code: "sop_hrd_o001", title: "SOP-HRD-O001 - Pemeriksaan Kesehatan Awal (Pre-Employment Medical Check-Up)", filename: "sop_hrd_o001.html" },
+			{ category: "HRD_GA", code: "sop_hrd_o002", title: "SOP-HRD-O002 - Pendaftaran & Pengurusan BPJS Ketenagakerjaan dan Kesehatan", filename: "sop_hrd_o002.html" },
+			{ category: "HRD_GA", code: "sop_hrd_o003", title: "SOP-HRD-O003 - Pembuatan Kartu Tanda Karyawan, Email, dan Akses Sistem", filename: "sop_hrd_o003.html" },
+			{ category: "HRD_GA", code: "sop_hrd_o004", title: "SOP-HRD-O004 - Program Orientasi Karyawan Baru (Employee Orientation)", filename: "sop_hrd_o004.html" },
+			{ category: "HRD_GA", code: "sop_hrd_o005", title: "SOP-HRD-O005 - Penandatanganan Perjanjian Kerja (PKWTT/PKWT) dan Pakta Integritas", filename: "sop_hrd_o005.html" },
+			{ category: "HRD_GA", code: "sop_hrd_o006", title: "SOP-HRD-O006 - Penyerahan dan Pemeriksaan Dokumen Awal Karyawan", filename: "sop_hrd_o006.html" },
+			{ category: "HRD_GA", code: "sop_hrd_p001", title: "SOP-HRD-P001 - Sosialisasi & Penetapan Key Performance Indicator (KPI)", filename: "sop_hrd_p001.html" },
+			{ category: "HRD_GA", code: "sop_hrd_p002", title: "SOP-HRD-P002 - Pelaksanaan Penilaian Kinerja (Performance Appraisal)", filename: "sop_hrd_p002.html" },
+			{ category: "HRD_GA", code: "sop_hrd_p003", title: "SOP-HRD-P003 - Proses Feedback dan Performance Review", filename: "sop_hrd_p003.html" },
+			{ category: "HRD_GA", code: "sop_hrd_p004", title: "SOP-HRD-P004 - Pembuatan Rencana Pengembangan Karyawan (Individual Development Plan)", filename: "sop_hrd_p004.html" },
+			{ category: "HRD_GA", code: "sop_hrd_p005", title: "SOP-HRD-P005 - Manajemen Talenta & Suksesi (Talent & Succession Management)", filename: "sop_hrd_p005.html" },
+			{ category: "HRD_GA", code: "sop_hrd_t001", title: "SOP-HRD-T001 - Identifikasi Kebutuhan Pelatihan (Training Needs Analysis)", filename: "sop_hrd_t001.html" },
+			{ category: "HRD_GA", code: "sop_hrd_t002", title: "SOP-HRD-T002 - Perencanaan & Penganggaran Program Pelatihan", filename: "sop_hrd_t002.html" },
+			{ category: "HRD_GA", code: "sop_hrd_t003", title: "SOP-HRD-T003 - Pelaksanaan Program Pelatihan (Internal/Eksternal)", filename: "sop_hrd_t003.html" },
+			{ category: "HRD_GA", code: "sop_hrd_t004", title: "SOP-HRD-T004 - Evaluasi & Tindak Lanjut Hasil Pelatihan", filename: "sop_hrd_t004.html" },
+			{ category: "HRD_GA", code: "sop_hrd_t005", title: "SOP-HRD-T005 - Pengelolaan Database Pelatihan dan Sertifikasi Karyawan", filename: "sop_hrd_t005.html" },
+			{ category: "HRD_GA", code: "sop_hrd_cb001", title: "SOP-HRD-CB001 - Perhitungan & Penggajian (Payroll Processing)", filename: "sop_hrd_cb001.html" },
+			{ category: "HRD_GA", code: "sop_hrd_cb002", title: "SOP-HRD-CB002 - Penghitungan & Pembayaran Tunjangan Hari Raya (THR)", filename: "sop_hrd_cb002.html" },
+			{ category: "HRD_GA", code: "sop_hrd_cb003", title: "SOP-HRD-CB003 - Penghitungan & Pembayaran Bonus Tahunan", filename: "sop_hrd_cb003.html" },
+			{ category: "HRD_GA", code: "sop_hrd_cb004", title: "SOP-HRD-CB004 - Pengajuan & Pencairan Klaim Medical", filename: "sop_hrd_cb004.html" },
+			{ category: "HRD_GA", code: "sop_hrd_cb005", title: "SOP-HRD-CB005 - Administrasi Pesangon (Pension & Severance Pay)", filename: "sop_hrd_cb005.html" },
+			{ category: "HRD_GA", code: "sop_hrd_cb006", title: "SOP-HRD-CB006 - Administrasi Pinjaman Karyawan (Employee Loan)", filename: "sop_hrd_cb006.html" },
+			{ category: "HRD_GA", code: "sop_hrd_er001", title: "SOP-HRD-ER001 - Pengelolaan Data & Administrasi Karyawan (Master File)", filename: "sop_hrd_er001.html" },
+			{ category: "HRD_GA", code: "sop_hrd_er002", title: "SOP-HRD-ER002 - Proses Mutasi, Promosi, dan Demosi", filename: "sop_hrd_er002.html" },
+			{ category: "HRD_GA", code: "sop_hrd_er003", title: "SOP-HRD-ER003 - Pengajuan & Persetujuan Cuti (Annual Leave, Sick Leave, dll.)", filename: "sop_hrd_er003.html" },
+			{ category: "HRD_GA", code: "sop_hrd_er004", title: "SOP-HRD-ER004 - Pengajuan Lembur (Overtime Request)", filename: "sop_hrd_er004.html" },
+			{ category: "HRD_GA", code: "sop_hrd_er005", title: "SOP-HRD-ER005 - Penanganan Pelanggaran Disiplin & Pemberian Sanksi", filename: "sop_hrd_er005.html" },
+			{ category: "HRD_GA", code: "sop_hrd_er006", title: "SOP-HRD-ER006 - Penanganan Keluhan & Pengaduan Karyawan (Grievance Handling)", filename: "sop_hrd_er006.html" },
+			{ category: "HRD_GA", code: "sop_hrd_er007", title: "SOP-HRD-ER007 - Proses Pengunduran Diri & Pemberhentian (Resignation & Termination)", filename: "sop_hrd_er007.html" },
+			{ category: "HRD_GA", code: "sop_hrd_er008", title: "SOP-HRD-ER008 - Pelaksanaan Exit Interview", filename: "sop_hrd_er008.html" },
+			{ category: "HRD_GA", code: "sop_hrd_er009", title: "SOP-HRD-ER009 - Administrasi Dinas Luar (Business Trip)", filename: "sop_hrd_er009.html" },
+			{ category: "HRD_GA", code: "sop_ga_f001", title: "SOP-GA-F001 - Perawatan & Pemeliharaan Gedung dan Kantor", filename: "sop_ga_f001.html" },
+			{ category: "HRD_GA", code: "sop_ga_f002", title: "SOP-GA-F002 - Pengelolaan & Perawatan Kendaraan Perusahaan (Pool)", filename: "sop_ga_f002.html" },
+			{ category: "HRD_GA", code: "sop_ga_f003", title: "SOP-GA-F003 - Pengajuan & Penggunaan Kendaraan Operasional", filename: "sop_ga_f003.html" },
+			{ category: "HRD_GA", code: "sop_ga_f004", title: "SOP-GA-F004 - Manajemen Pengadaan & Pemeliharaan AC", filename: "sop_ga_f004.html" },
+			{ category: "HRD_GA", code: "sop_ga_f005", title: "SOP-GA-F005 - Manajemen Keamanan Gedung dan Area Parkir", filename: "sop_ga_f005.html" },
+			{ category: "HRD_GA", code: "sop_ga_f006", title: "SOP-GA-F006 - Manajemen Kebersihan dan Housekeeping", filename: "sop_ga_f006.html" },
+			{ category: "HRD_GA", code: "sop_ga_f007", title: "SOP-GA-F007 - Pengelolaan Limbah Kantor", filename: "sop_ga_f007.html" },
+			{ category: "HRD_GA", code: "sop_ga_a001", title: "SOP-GA-A001 - Pengadaan & Penerimaan Aset/Inventaris", filename: "sop_ga_a001.html" },
+			{ category: "HRD_GA", code: "sop_ga_a002", title: "SOP-GA-A002 - Pencatatan & Penomoran Aset/Inventaris", filename: "sop_ga_a002.html" },
+			{ category: "HRD_GA", code: "sop_ga_a003", title: "SOP-GA-A003 - Pemeliharaan & Kalibrasi Aset (contoh: forklift, timbangan)", filename: "sop_ga_a003.html" },
+			{ category: "HRD_GA", code: "sop_ga_a004", title: "SOP-GA-A004 - Sirkulasi & Peminjaman Aset/Inventaris", filename: "sop_ga_a004.html" },
+			{ category: "HRD_GA", code: "sop_ga_a005", title: "SOP-GA-A005 - Stock Opname & Audit Aset/Inventaris", filename: "sop_ga_a005.html" },
+			{ category: "HRD_GA", code: "sop_ga_a006", title: "SOP-GA-A006 - Pemusnahan & Penghapusan Aset/Inventaris", filename: "sop_ga_a006.html" },
+			{ category: "HRD_GA", code: "sop_ga_o001", title: "SOP-GA-O001 - Pengadaan Barang & Jasa Non-Inventaris (ATK, dll.)", filename: "sop_ga_o001.html" },
+			{ category: "HRD_GA", code: "sop_ga_o002", title: "SOP-GA-O002 - Manajemen Pengeluaran Kas Kecil (Petty Cash)", filename: "sop_ga_o002.html" },
+			{ category: "HRD_GA", code: "sop_ga_o003", title: "SOP-GA-O003 - Pengelolaan Konsumsi & Catering untuk Meeting/Rapat", filename: "sop_ga_o003.html" },
+			{ category: "HRD_GA", code: "sop_ga_o004", title: "SOP-GA-O004 - Pengurusan Perizinan Perusahaan (IMB, SIUP, dll.)", filename: "sop_ga_o004.html" },
+			{ category: "HRD_GA", code: "sop_ga_o005", title: "SOP-GA-O005 - Manajemen Dokumen & Arsip Perusahaan", filename: "sop_ga_o005.html" },
+			{ category: "HRD_GA", code: "sop_ga_o006", title: "SOP-GA-O006 - Penanganan Keadaan Darurat (Kebakaran, Kecelakaan, dll.)", filename: "sop_ga_o006.html" },
+			{ category: "HRD_GA", code: "sop_ga_it001", title: "SOP-GA-IT001 - Pengajuan & Perbaikan Gangguan IT (Hardware & Software)", filename: "sop_ga_it001.html" },
+			{ category: "HRD_GA", code: "sop_ga_it002", title: "SOP-GA-IT002 - Pemberian & Penonaktifan Akun serta Akses Sistem", filename: "sop_ga_it002.html" },
+			{ category: "HRD_GA", code: "sop_ga_it003", title: "SOP-GA-IT003 - Backup Data & Pemulihan Bencana (Data Recovery)", filename: "sop_ga_it003.html" },
+			{ category: "HRD_GA", code: "sop_ga_it004", title: "SOP-GA-IT004 - Keamanan Siber & Penggunaan Sistem secara Aman", filename: "sop_ga_it004.html" },
+			{ category: "HRD_GA", code: "sop_sedang_diproses", title: "SOP Rekrutmen Karyawan Baru", filename: "sop_sedang_diproses.html" },
+			{ category: "HRD_GA", code: "sop_sedang_diproses", title: "SOP Pengajuan Cuti Karyawan", filename: "sop_sedang_diproses.html" },
+			
+            // ===========================================
+            // KATEGORI: FINANCE & AKUNTING (sop_fin_... & sop_acc_...)
+            // ===========================================
+            { category: "FIN_ACC", code: "sop_fin_m001", title: "SOP-FIN-M001 - Manajemen Likuiditas & Arus Kas", filename: "sop_fin_m001.html" },
+            { category: "FIN_ACC", code: "sop_fin_m002", title: "SOP-FIN-M002 - Manajemen Risiko Keuangan", filename: "sop_fin_m002.html" },
+            { category: "FIN_ACC", code: "sop_fin_c001", title: "SOP-FIN-C001 - Penerbitan Invoice dan Tagihan", filename: "sop_fin_c001.html" },
+            { category: "FIN_ACC", code: "sop_fin_c002", title: "SOP-FIN-C002 - Proses Penagihan Piutang (Account Receivable)", filename: "sop_fin_c002.html" },
+            { category: "FIN_ACC", code: "sop_fin_c003", title: "SOP-FIN-C003 - Verifikasi dan Pembayaran Hutang (Account Payable)", filename: "sop_fin_c003.html" },
+            { category: "FIN_ACC", code: "sop_fin_c004", title: "SOP-FIN-C004 - Pengelolaan Kas Kecil (Petty Cash) dan Reimbursement", filename: "sop_fin_c004.html" },
+            { category: "FIN_ACC", code: "sop_acc_b001", title: "SOP-ACC-B001 - Proses Penyusunan Anggaran Tahunan (Budgeting)", filename: "sop_acc_b001.html" },
+            { category: "FIN_ACC", code: "sop_acc_b002", title: "SOP-ACC-B002 - Analisis Selisih Anggaran (Budget Variance Analysis)", filename: "sop_acc_b002.html" },
+            { category: "FIN_ACC", code: "sop_acc_j001", title: "SOP-ACC-J001 - Pencatatan Transaksi Keuangan Harian (Journal Entry)", filename: "sop_acc_j001.html" },
+            { category: "FIN_ACC", code: "sop_acc_j002", title: "SOP-ACC-J002 - Rekonsiliasi Bank", filename: "sop_acc_j002.html" },
+            { category: "FIN_ACC", code: "sop_acc_j003", title: "SOP-ACC-J003 - Penutupan Akhir Bulan (Month-End Closing)", filename: "sop_acc_j003.html" },
+            { category: "FIN_ACC", code: "sop_acc_r001", title: "SOP-ACC-R001 - Penyusunan Laporan Keuangan Bulanan & Tahunan", filename: "sop_acc_r001.html" },
+            { category: "FIN_ACC", code: "sop_acc_t001", title: "SOP-ACC-T001 - Penghitungan & Pembayaran PPh 21 Karyawan", filename: "sop_acc_t001.html" },
+            { category: "FIN_ACC", code: "sop_acc_t002", title: "SOP-ACC-T002 - Administrasi PPN (Pajak Pertambahan Nilai)", filename: "sop_acc_t002.html" },
+            { category: "FIN_ACC", code: "sop_acc_t003", title: "SOP-ACC-T003 - Pelaporan Pajak Bulanan (SPT Masa)", filename: "sop_acc_t003.html" },
+            { category: "FIN_ACC", code: "sop_acc_t004", title: "SOP-ACC-T004 - Pelaporan SPT Tahunan Badan", filename: "sop_acc_t004.html" },
+
+            // ===========================================
+            // KATEGORI: OPERASIONAL (sop_wh_..., sop_mna_..., sop_pch_..., dan Operasional Umum)
+            // ===========================================
+            { category: "OPS", code: "sop_wh_p001", title: "SOP-WH-P001 - Perencanaan Kebutuhan Gudang & Logistik", filename: "sop_wh_p001.html" },
+            { category: "OPS", code: "sop_wh_r001", title: "SOP-WH-R001 - Penerimaan Barang (Receiving) & Quality Check", filename: "sop_wh_r001.html" },
+            { category: "OPS", code: "sop_wh_r002", title: "SOP-WH-R002 - Penempatan & Penyimpanan Barang (Put Away & Storage)", filename: "sop_wh_r002.html" },
+            { category: "OPS", code: "sop_wh_r003", title: "SOP-WH-R003 - Pengambilan Barang (Picking) & Pengepakan (Packing)", filename: "sop_wh_r003.html" },
+            { category: "OPS", code: "sop_wh_r004", title: "SOP-WH-R004 - Proses Pengiriman Barang (Shipping & Delivery)", filename: "sop_wh_r004.html" },
+            { category: "OPS", code: "sop_wh_c001", title: "SOP-WH-C001 - Proses Stock Opname Fisik (Inventarisasi)", filename: "sop_wh_c001.html" },
+            { category: "OPS", code: "sop_wh_c002", title: "SOP-WH-C002 - Penanganan Selisih Stok (Stock Discrepancy)", filename: "sop_wh_c002.html" },
+            { category: "OPS", code: "sop_wh_c003", title: "SOP-WH-C003 - Pengelolaan Barang Rusak, Kadaluarsa, & Retur Vendor", filename: "sop_wh_c003.html" },
+            { category: "OPS", code: "sop_mna_p001", title: "SOP-MNA-P001 - Perencanaan & Jadwal Perawatan Preventif (Preventive Maintenance)", filename: "sop_mna_p001.html" },
+            { category: "OPS", code: "sop_mna_p002", title: "SOP-MNA-P002 - Penanganan Perawatan Korektif (Corrective Maintenance)", filename: "sop_mna_p002.html" },
+            { category: "OPS", code: "sop_mna_r001", title: "SOP-MNA-R001 - Pelaporan dan Tracking Kerusakan Aset", filename: "sop_mna_r001.html" },
+            { category: "OPS", code: "sop_pch_r001", title: "SOP-PCH-R001 - Perencanaan Kebutuhan Pembelian", filename: "sop_pch_r001.html" },
+            { category: "OPS", code: "sop_pch_r002", title: "SOP-PCH-R002 - Pemilihan, Evaluasi, & Registrasi Vendor", filename: "sop_pch_r002.html" },
+            { category: "OPS", code: "sop_pch_r003", title: "SOP-PCH-R003 - Proses Permintaan Penawaran & Negosiasi", filename: "sop_pch_r003.html" },
+            { category: "OPS", code: "sop_pch_r004", title: "SOP-PCH-R004 - Penerbitan Surat Pesanan (PO)", filename: "sop_pch_r004.html" },
+            { category: "OPS", code: "sop_pch_r005", title: "SOP-PCH-R005 - Monitoring Status Pemesanan (PO Tracking)", filename: "sop_pch_r005.html" },
+            { category: "OPS", code: "sop_pch_r006", title: "SOP-PCH-R006 - Evaluasi Kinerja Vendor", filename: "sop_pch_r006.html" },
+
+            // Data Operasional Lama (dipertahankan di OPS)
             { category: "OPS", code: "SOP-OPS-P001", title: "042-SOP PEMBUATAN PO (Fenny) rev 14.04.2020", filename: "042-SOP PEMBUATAN PEMBUATAN PO (fenny) rev 14.04.2020.html" },
             { category: "OPS", code: "SOP-OPS-P002", title: "049-SOP CAT TINTING", filename: "049-SOP CAT TINTING.html" },
             { category: "OPS", code: "SOP-OPS-P003", title: "054 - SOP BARANG INDENT", filename: "054 - SOP BARANG INDENT.html" },
@@ -576,20 +680,75 @@
             { category: "OPS", code: "SOP-OPS-P022", title: "SOP PAGING CS", filename: "SOP_PAGING_CS.html" },
             { category: "OPS", code: "SOP-OPS-P023", title: "STORE MANAGER", filename: "STORE MANAGER.html" },
 
-            // Merchandising
-            { category: "MERCH", code: "SOP-MCH-001", title: "Perencanaan dan Pembelian Produk (Buying Plan)", filename: "sop-mch-001.html" },
-            { category: "MERCH", code: "SOP-MCH-002", title: "Manajemen Harga Jual (Pricing Strategy)", filename: "sop-mch-002.html" },
-            // Proyek
-            { category: "PROYEK", code: "SOP-PRJ-001", title: "Inisiasi dan Perencanaan Proyek Baru", filename: "sop-prj-001.html" },
-            { category: "PROYEK", code: "SOP-PRJ-002", title: "Pengadaan Material Proyek", filename: "sop-prj-002.html" },
-            // Marketing
-            { category: "MKT", code: "SOP-MKT-C001", title: "Pembuatan dan Distribusi Materi Promosi Digital", filename: "sop-mkt-001.html" },
-            { category: "MKT", code: "SOP-MKT-C002", title: "Pelaksanaan Kampanye Iklan Berbayar (Ads Campaign)", filename: "sop-mkt-002.html" },
-            // VM
+            // ===========================================
+            // KATEGORI: MERCHANDISING (sop_mch_...)
+            // ===========================================
+            { category: "MERCH", code: "sop_mch_p001", title: "SOP-MCH-P001 - Perencanaan Kuantitas Produk (Assortment Planning)", filename: "sop_mch_p001.html" },
+            { category: "MERCH", code: "sop_mch_p002", title: "SOP-MCH-P002 - Manajemen Kategori & Sub-Kategori Produk", filename: "sop_mch_p002.html" },
+            { category: "MERCH", code: "sop_mch_p003", title: "SOP-MCH-P003 - Riset Produk & Tren Pasar", filename: "sop_mch_p003.html" },
+            { category: "MERCH", code: "sop_mch_r001", title: "SOP-MCH-R001 - Penetapan Harga Jual (Pricing Strategy)", filename: "sop_mch_r001.html" },
+            { category: "MERCH", code: "sop_mch_r002", title: "SOP-MCH-R002 - Proses Diskon, Promosi, & Markdown", filename: "sop_mch_r002.html" },
+            { category: "MERCH", code: "sop_mch_r003", title: "SOP-MCH-R003 - Analisis Kinerja Produk (Sales & Margin Analysis)", filename: "sop_mch_r003.html" },
+            { category: "MERCH", code: "sop_mch_r004", title: "SOP-MCH-R004 - Manajemen Siklus Hidup Produk (Product Lifecycle)", filename: "sop_mch_r004.html" },
+
+            // ===========================================
+            // KATEGORI: MARKETING (sop_mkt_...)
+            // ===========================================
+            { category: "MKT", code: "sop_mkt_p001", title: "SOP-MKT-P001 - Riset Pasar & Analisis Kompetitor", filename: "sop_mkt_p001.html" },
+            { category: "MKT", code: "sop_mkt_p002", title: "SOP-MKT-P002 - Perencanaan & Penganggaran Program Marketing", filename: "sop_mkt_p002.html" },
+            { category: "MKT", code: "sop_mkt_c001", title: "SOP-MKT-C001 - Manajemen Konten Digital & Media Sosial", filename: "sop_mkt_c001.html" },
+            { category: "MKT", code: "sop_mkt_c002", title: "SOP-MKT-C002 - Pelaksanaan Kampanye Iklan Digital (PPC/Display Ads)", filename: "sop_mkt_c002.html" },
+            { category: "MKT", code: "sop_mkt_c003", title: "SOP-MKT-C003 - Pengelolaan Website & SEO (Search Engine Optimization)", filename: "sop_mkt_c003.html" },
+            { category: "MKT", code: "sop_mkt_c004", title: "SOP-MKT-C004 - Manajemen Pemasaran Email & CRM", filename: "sop_mkt_c004.html" },
+            { category: "MKT", code: "sop_mkt_r001", title: "SOP-MKT-R001 - Pengukuran & Analisis Efektivitas Program Marketing", filename: "sop_mkt_r001.html" },
+            { category: "MKT", code: "sop_mkt_r002", title: "SOP-MKT-R002 - Penanganan Media Sosial & Respon Krisis Komunikasi", filename: "sop_mkt_r002.html" },
+
+            // ===========================================
+            // KATEGORI: SQ & SECURITY (sop_sq_... & sop_sec_...)
+            // ===========================================
+            { category: "SQ", code: "sop_sq_a001", title: "SOP-SQ-A001 - Perencanaan Audit Internal", filename: "sop_sq_a001.html" },
+            { category: "SQ", code: "sop_sq_a002", title: "SOP-SQ-A002 - Pelaksanaan Audit Kepatuhan (Compliance Audit)", filename: "sop_sq_a002.html" },
+            { category: "SQ", code: "sop_sq_a003", title: "SOP-SQ-A003 - Tindak Lanjut & Monitoring Hasil Audit", filename: "sop_sq_a003.html" },
+            { category: "SQ", code: "sop_sq_q001", title: "SOP-SQ-Q001 - Penanganan Komplain & Feedback Pelanggan", filename: "sop_sq_q001.html" },
+            { category: "SQ", code: "sop_sq_q002", title: "SOP-SQ-Q002 - Pengendalian Mutu (Quality Control) Produk", filename: "sop_sq_q002.html" },
+            { category: "SQ", code: "sop_sq_q003", title: "SOP-SQ-Q003 - Kalibrasi & Pemeliharaan Alat Ukur", filename: "sop_sq_q003.html" },
+            { category: "SQ", code: "sop_sec_r001", title: "SOP-SEC-R001 - Perekrutan & Pelatihan Petugas Sekuriti", filename: "sop_sec_r001.html" },
+            { category: "SQ", code: "sop_sec_r002", title: "SOP-SEC-R002 - Penugasan & Rotasi Pos Jaga Sekuriti", filename: "sop_sec_r002.html" },
+            { category: "SQ", code: "sop_sec_g001", title: "SOP-SEC-G001 - Pengamanan Aset & Properti Perusahaan", filename: "sop_sec_g001.html" },
+            { category: "SQ", code: "sop_sec_g002", title: "SOP-SEC-G002 - Kontrol Akses Masuk & Keluar Area Perusahaan", filename: "sop_sec_g002.html" },
+            { category: "SQ", code: "sop_sec_g003", title: "SOP-SEC-G003 - Pemeriksaan Kendaraan & Barang Bawaan", filename: "sop_sec_g003.html" },
+            { category: "SQ", code: "sop_sec_g004", title: "SOP-SEC-G004 - Prosedur Patroli & Pengawasan Area", filename: "sop_sec_g004.html" },
+            { category: "SQ", code: "sop_sec_g005", title: "SOP-SEC-G005 - Penanganan Tamu & Vendor", filename: "sop_sec_g005.html" },
+            { category: "SQ", code: "sop_sec_g006", title: "SOP-SEC-G006 - Pengelolaan CCTV & Sistem Pemantauan", filename: "sop_sec_g006.html" },
+            { category: "SQ", code: "sop_sec_g007", title: "SOP-SEC-G007 - Pengamanan Kas & Area Sensitif", filename: "sop_sec_g007.html" },
+            { category: "SQ", code: "sop_sec_g008", title: "SOP-SEC-G008 - Penanganan Keadaan Darurat & Bencana", filename: "sop_sec_g008.html" },
+            { category: "SQ", code: "sop_sec_adm001", title: "SOP-SEC-ADM001 - Pembuatan Jadwal Kerja & Absensi Sekuriti", filename: "sop_sec_adm001.html" },
+            { category: "SQ", code: "sop_sec_adm002", title: "SOP-SEC-ADM002 - Pencatatan Buku Jurnal Harian & Laporan Kejadian", filename: "sop_sec_adm002.html" },
+            { category: "SQ", code: "sop_sec_adm003", title: "SOP-SEC-ADM003 - Pencatatan & Pelaporan Kondisi Peralatan Sekuriti", filename: "sop_sec_adm003.html" },
+            { category: "SQ", code: "sop_sec_adm004", title: "SOP-SEC-ADM004 - Administrasi & Pengarsipan Dokumen Keamanan", filename: "sop_sec_adm004.html" },
+            { category: "SQ", code: "sop_sec_adm005", title: "SOP-SEC-ADM005 - Briefing & Koordinasi Harian/Mingguan Tim Sekuriti", filename: "sop_sec_adm005.html" },
+            { category: "SQ", code: "sop_sec_vio001", title: "SOP-SEC-VIO001 - Penanganan & Pencatatan Pelanggaran Prosedur oleh Karyawan", filename: "sop_sec_vio001.html" },
+            { category: "SQ", code: "sop_sec_vio002", title: "SOP-SEC-VIO002 - Penanganan & Pencatatan Pelanggaran oleh Tamu dan Pihak Luar", filename: "sop_sec_vio002.html" },
+            { category: "SQ", code: "sop_sec_vio003", title: "SOP-SEC-VIO003 - Proses Pemeriksaan & Penanganan Dugaan Kecurangan (Fraud)", filename: "sop_sec_vio003.html" },
+            
+            // ===========================================
+            // KATEGORI: PROYEK (sop_pry_...)
+            // ===========================================
+            { category: "PROYEK", code: "sop_pry_i001", title: "SOP-PRY-I001 - Inisiasi Proyek Baru", filename: "sop_pry_i001.html" },
+            { category: "PROYEK", code: "sop_pry_i002", title: "SOP-PRY-I002 - Studi Kelayakan & Analisis Risiko Proyek", filename: "sop_pry_i002.html" },
+            { category: "PROYEK", code: "sop_pry_p001", title: "SOP-PRY-P001 - Penyusunan Rencana Kerja & Anggaran Proyek", filename: "sop_pry_p001.html" },
+            { category: "PROYEK", code: "sop_pry_p002", title: "SOP-PRY-P002 - Manajemen Sumber Daya & Alokasi Tim Proyek", filename: "sop_pry_p002.html" },
+            { category: "PROYEK", code: "sop_pry_p003", title: "SOP-PRY-P003 - Pengadaan Material & Kontraktor Proyek", filename: "sop_pry_p003.html" },
+            { category: "PROYEK", code: "sop_pry_e001", title: "SOP-PRY-E001 - Pengawasan Mutu & Inspeksi Lapangan", filename: "sop_pry_e001.html" },
+            { category: "PROYEK", code: "sop_pry_e002", title: "SOP-PRY-E002 - Laporan Kemajuan Proyek Harian/Mingguan", filename: "sop_pry_e002.html" },
+            { category: "PROYEK", code: "sop_pry_e003", title: "SOP-PRY-E003 - Penanganan Perubahan Lingkup (Change Request) Proyek", filename: "sop_pry_e003.html" },
+            { category: "PROYEK", code: "sop_pry_c001", title: "SOP-PRY-C001 - Serah Terima Pekerjaan Proyek (Handover)", filename: "sop_pry_c001.html" },
+            { category: "PROYEK", code: "sop_pry_c002", title: "SOP-PRY-C002 - Evaluasi Pasca Proyek (Post-Mortem)", filename: "sop_pry_c002.html" },
+
+            // ===========================================
+            // KATEGORI LAINNYA (VM & MEMO - Data Placeholder dipertahankan)
+            // ===========================================
             { category: "VM", code: "SOP-VM-001", title: "Standar Display Produk dan Tata Letak Toko", filename: "sop-vm-001.html" },
-            // SQ
-            { category: "SQ", code: "SOP-SQ-001", title: "Audit Kepatuhan Internal (Internal Compliance Audit)", filename: "sop-sq-001.html" },
-            // Memo
             { category: "MEMO", code: "MEMO-HRD-2024", title: "Memo Kenaikan Tunjangan Transportasi", filename: "memo-hrd-2024.html" },
             { category: "MEMO", code: "MEMO-FIN-003", title: "Memo Perubahan Prosedur Klaim Reimbursement", filename: "memo-fin-003.html" },
             { category: "MEMO", code: "MEMO-OPS-005", title: "Memo Jam Operasional Selama Bulan Ramadhan", filename: "memo-ops-005.html" },
@@ -618,7 +777,7 @@
 
             const sopHTML = filteredSOPs.map(sop => `
                 <a href="${sop.filename}" class="sop-item" target="_blank">
-                    <span class="sop-title"><strong>${sop.code}</strong> - ${sop.title}</span>
+                    <span class="sop-title"><strong>${sop.code.toUpperCase()}</strong> - ${sop.title}</span>
                     <i class="fas fa-external-link-alt external-link-icon"></i>
                 </a>
             `).join('');
@@ -652,9 +811,8 @@
         });
 
         // 6. INISIALISASI
-        // Catatan: Fungsi checkPassword lama digantikan oleh event listener pada loginForm
         document.addEventListener('DOMContentLoaded', () => {
-            // Biarkan halaman login tampil duluan. Konten utama disembunyikan di CSS.
+            // Memastikan halaman login tampil di awal
         });
     </script>
 </body>
