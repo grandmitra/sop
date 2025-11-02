@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOP Cat Tinting Salah Oplos - Retail Bahan Bangunan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d5aa0;
+            --accent: #e53e3e;
+            --light: #f8f9fa;
+            --dark: #2d3748;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --damaged: #e53e3e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 70px;
+            margin-right: 20px;
+        }
+        
+        .header-text {
+            flex: 1;
+        }
+        
+        .doc-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .doc-subtitle {
+            font-size: 16px;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        
+        .doc-info {
+            text-align: right;
+        }
+        
+        .doc-details {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            flex-wrap: wrap;
+        }
+        
+        .nav-tab {
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 5px;
+        }
+        
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .nav-tab:hover:not(.active) {
+            background: rgba(26, 54, 93, 0.1);
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .section-title i {
+            margin-right: 12px;
+            font-size: 24px;
+        }
+        
+        .section-title h2 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        /* Content Boxes */
+        .content-box {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .content-box.warning {
+            border-left-color: var(--warning);
+            background: #fff9e6;
+        }
+        
+        .content-box.important {
+            border-left-color: var(--accent);
+            background: #fff4e6;
+        }
+        
+        .content-box.damaged {
+            border-left-color: var(--damaged);
+            background: #ffe6e6;
+        }
+        
+        /* Process Flow */
+        .process-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .process-step {
+            width: 90%;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            position: relative;
+            border-left: 5px solid var(--secondary);
+            transition: transform 0.3s ease;
+            opacity: 1 !important;
+            transform: translateX(0) !important;
+        }
+        
+        .process-step:hover {
+            transform: translateX(10px);
+        }
+        
+        .process-step::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: var(--secondary);
+        }
+        
+        .process-step:last-child::after {
+            display: none;
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 18px;
+        }
+        
+        /* Print Button */
+        .print-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+        
+        .print-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .print-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        .footer-link {
+            color: var(--secondary);
+            text-decoration: none;
+            margin-top: 10px;
+            display: inline-block;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .doc-info {
+                text-align: center;
+                margin-top: 15px;
+            }
+            
+            .nav-tabs {
+                justify-content: center;
+            }
+            
+            .process-step {
+                width: 100%;
+            }
+            
+            .doc-title {
+                font-size: 22px;
+            }
+            
+            .print-container {
+                justify-content: center;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            .nav-tabs, footer, .print-container {
+                display: none;
+            }
+            
+            .content-section {
+                display: block !important;
+                box-shadow: none;
+                margin-bottom: 20px;
+            }
+            
+            @page {
+                size: landscape;
+                margin: 1cm;
+            }
+            
+            body {
+                background: white;
+                font-size: 12pt;
+                line-height: 1.4;
+            }
+            
+            .container {
+                max-width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+            
+            header {
+                border-radius: 0;
+                box-shadow: none;
+                margin-bottom: 20px;
+                padding: 15px;
+                border-bottom: 2px solid var(--primary);
+            }
+            
+            .content-section {
+                border-radius: 0;
+                box-shadow: none;
+                padding: 15px;
+                margin-bottom: 15px;
+                page-break-inside: avoid;
+            }
+            
+            .section-title {
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+            }
+            
+            .content-box {
+                margin: 10px 0;
+                padding: 15px;
+            }
+            
+            .process-step {
+                width: 100%;
+                margin: 10px 0;
+                padding: 15px;
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Form Styles */
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin: 20px 0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+        
+        /* Role Grid */
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .role-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+            border-top: 4px solid var(--damaged);
+        }
+        
+        .role-icon {
+            font-size: 36px;
+            color: var(--damaged);
+            margin-bottom: 15px;
+        }
+        
+        .role-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* Email Badge */
+        .email-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: var(--primary);
+            color: white;
+            border-radius: 6px;
+            font-weight: 600;
+            margin: 5px 0;
+            font-family: monospace;
+        }
+
+        /* Error Types */
+        .error-types {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .error-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--warning);
+        }
+        
+        .error-icon {
+            font-size: 24px;
+            color: var(--warning);
+            margin-bottom: 15px;
+        }
+        
+        .error-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+        
+        /* Timeline */
+        .timeline {
+            margin: 25px 0;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 20px;
+            align-items: flex-start;
+        }
+        
+        .timeline-marker {
+            background: var(--primary);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+            font-size: 12px;
+        }
+        
+        .timeline-content {
+            flex: 1;
+            background: var(--light);
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 3px solid var(--primary);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="https://grandmitra.com/wp-content/uploads/2024/09/gm-1536x328.png" alt="GrandMitra Logo" class="logo">
+                <div class="header-text">
+                    <h1 class="doc-title">STANDARD OPERATING PROCEDURE</h1>
+                    <p class="doc-subtitle">CAT TINTING SALAH OPLOS - RETAIL BAHAN BANGUNAN</p>
+                </div>
+            </div>
+            <div class="doc-info">
+                <p class="doc-details"><strong>No. Dokumen:</strong> SOP/RT/083/OP/2020</p>
+                <p class="doc-details"><strong>Tgl Berlaku:</strong> 2020</p>
+                <p class="doc-details"><strong>Update:</strong> 20-04-2022</p>
+                <p class="doc-details"><strong>Halaman:</strong> 1/1</p>
+            </div>
+        </header>
+        
+        <!-- Tombol Cetak -->
+        <div class="print-container">
+            <button class="print-btn" onclick="printDocument()">
+                <i class="fas fa-print"></i>
+                Cetak Dokumen
+            </button>
+        </div>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-target="tujuan"><i class="fas fa-bullseye"></i> TUJUAN</div>
+            <div class="nav-tab" data-target="jenis-kesalahan"><i class="fas fa-exclamation-circle"></i> JENIS KESALAHAN</div>
+            <div class="nav-tab" data-target="proses-penanganan"><i class="fas fa-project-diagram"></i> PROSES PENANGANAN</div>
+            <div class="nav-tab" data-target="tanggung-jawab"><i class="fas fa-users"></i> TANGGUNG JAWAB</div>
+            <div class="nav-tab" data-target="timeline"><i class="fas fa-clock"></i> TIMELINE</div>
+        </div>
+        
+        <!-- TUJUAN SECTION -->
+        <div id="tujuan" class="content-section active">
+            <div class="section-title">
+                <i class="fas fa-bullseye"></i>
+                <h2>TUJUAN</h2>
+            </div>
+            <div class="content-box">
+                <p>Prosedur ini bertujuan untuk menstandarisasikan penanganan kesalahan pencampuran cat tinting (salah oplos) di toko, dengan memastikan:</p>
+                <ul style="margin: 15px 0 15px 20px;">
+                    <li>Proses identifikasi dan pelaporan kesalahan yang terstruktur</li>
+                    <li>Dokumentasi berita acara yang lengkap untuk setiap kesalahan</li>
+                    <li>Koordinasi yang efektif dengan supplier untuk masalah teknis</li>
+                    <li>Proses penanganan barang salah oplos yang tepat waktu</li>
+                    <li>Akuntabilitas dalam pengelolaan kerugian</li>
+                </ul>
+            </div>
+            <div class="content-box important">
+                <p><i class="fas fa-exclamation-circle"></i> <strong>Prinsip Utama:</strong> Setiap kesalahan pencampuran cat tinting wajib dibuatkan berita acara kronologi yang jelas dan detail sebelum diproses lebih lanjut.</p>
+            </div>
+            <div class="content-box damaged">
+                <p><i class="fas fa-tools"></i> <strong>Keterkaitan SOP:</strong> SOP ini merupakan pelengkap dari SOP Cat Tinting/Oplos (No: SOP/RT/049/OP/FA/MD/GR/SC/2017) untuk penanganan khusus kesalahan pencampuran.</p>
+            </div>
+        </div>
+        
+        <!-- JENIS KESALAHAN SECTION -->
+        <div id="jenis-kesalahan" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-exclamation-circle"></i>
+                <h2>JENIS-JENIS KESALAHAN OPLOS</h2>
+            </div>
+            
+            <div class="error-types">
+                <div class="error-card">
+                    <div class="error-icon">
+                        <i class="fas fa-cogs"></i>
+                    </div>
+                    <div class="error-title">Masalah Teknis Mesin</div>
+                    <ul style="margin-left: 15px; font-size: 14px;">
+                        <li>Mesin tinting error atau rusak</li>
+                        <li>Cat tinter tidak keluar dengan sempurna</li>
+                    </ul>
+                    <div class="content-box warning" style="margin: 10px 0 0 0; padding: 10px;">
+                        <p><strong>Tindakan:</strong> Wajib laporkan ke Supplier. Jika dalam 3 hari belum ada teknisi, informasikan ke MD.</p>
+                    </div>
+                </div>
+                
+                <div class="error-card">
+                    <div class="error-icon">
+                        <i class="fas fa-user-times"></i>
+                    </div>
+                    <div class="error-title">Kesalahan Human Error</div>
+                    <ul style="margin-left: 15px; font-size: 14px;">
+                        <li>Salah mengambil cat base</li>
+                        <li>Salah memilih warna</li>
+                        <li>Kesalahan input kode warna</li>
+                    </ul>
+                </div>
+                
+                <div class="error-card">
+                    <div class="error-icon">
+                        <i class="fas fa-box"></i>
+                    </div>
+                    <div class="error-title">Masalah Barang</div>
+                    <ul style="margin-left: 15px; font-size: 14px;">
+                        <li>Cat rusak penyok saat dioplos</li>
+                        <li>Kemasan rusak selama proses</li>
+                        <li>Kondisi barang tidak layak</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="content-box important">
+                <p><i class="fas fa-clipboard-list"></i> <strong>Kewajiban Pelaporan:</strong> Segala jenis kerusakan pada point di atas wajib dibuatkan <strong>berita acara kronologi</strong> kerusakan cat dengan jelas dan detail.</p>
+            </div>
+            
+            <div class="content-box damaged">
+                <p><i class="fas fa-file-signature"></i> <strong>Validasi Berita Acara:</strong> Berita acara harus ditandatangani oleh:</p>
+                <ul style="margin-left: 20px;">
+                    <li>Pihak toko (Admin/KaDiv)</li>
+                    <li>SPB/SPG cat yang bersangkutan</li>
+                    <li>Dilaporkan kepada TL atau koordinasi sales</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- PROSES PENANGANAN SECTION -->
+        <div id="proses-penanganan" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-project-diagram"></i>
+                <h2>PROSES PENANGANAN KESALAHAN OPLOS</h2>
+            </div>
+            
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Identifikasi Kesalahan</div>
+                    </div>
+                    <p>SPG/SPB/KaDiv mengidentifikasi kesalahan pencampuran cat tinting</p>
+                    <div class="content-box warning">
+                        <p><i class="fas fa-info-circle"></i> <strong>Jenis Kesalahan:</strong> Mesin error, wrong base, wrong color, cat rusak, dll yang mengakibatkan salah warna</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Pembuatan Berita Acara</div>
+                    </div>
+                    <p>Buat berita acara kronologi kerusakan cat yang jelas dan detail</p>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Deskripsi lengkap kesalahan</li>
+                        <li>Penyebab kesalahan</li>
+                        <li>Barang yang terpengaruh</li>
+                        <li>Tanda tangan pihak toko dan SPB/SPG</li>
+                    </ul>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Penyerahan ke Admin/GR</div>
+                    </div>
+                    <p>Cat yang salah dioplos diserahkan ke Admin / GR untuk diproses lebih lanjut</p>
+                    <div class="content-box">
+                        <p><strong>Dokumentasi:</strong> Pastikan berita acara dilampirkan dan barang dalam kondisi tercatat</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">4</div>
+                        <div class="step-title">Pelaporan Shrinkage</div>
+                    </div>
+                    <p>Admin/GR memasukkan ke laporan shrinkage mingguan</p>
+                    <div class="content-box important">
+                        <p><i class="fas fa-exclamation-circle"></i> <strong>Tujuan Laporan:</strong> KaDiv Accounting dan Stock Control</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">5</div>
+                        <div class="step-title">Penanganan oleh SM/ASM</div>
+                    </div>
+                    <p>Cat salah oplos diberikan kepada SM/ASM untuk dijual kepada customer</p>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Waktu maksimal: 1 bulan</li>
+                        <li>Status di shrinkage: "coba dijual"</li>
+                        <li>Harga disesuaikan (diskon)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TANGGUNG JAWAB SECTION -->
+        <div id="tanggung-jawab" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-users"></i>
+                <h2>TANGGUNG JAWAB & AKUNTABILITAS</h2>
+            </div>
+            
+            <div class="role-grid">
+                <div class="role-card">
+                    <div class="role-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="role-title">SPG / SPB</div>
+                    <p>Bertanggung jawab atas kesalahan human error dan wajib menandatangani berita acara</p>
+                </div>
+                
+                <div class="role-card">
+                    <div class="role-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <div class="role-title">KaDiv</div>
+                    <p>Bertanggung jawab atas pengawasan proses dan penandatanganan berita acara</p>
+                </div>
+                
+                <div class="role-card">
+                    <div class="role-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div class="role-title">Admin / GR</div>
+                    <p>Bertanggung jawab atas penerimaan barang dan pelaporan shrinkage</p>
+                </div>
+                
+                <div class="role-card">
+                    <div class="role-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="role-title">SM / ASM</div>
+                    <p>Bertanggung jawab atas penjualan cat salah oplos dalam waktu 1 bulan</p>
+                </div>
+            </div>
+            
+            <div class="content-box important">
+                <p><i class="fas fa-money-bill-wave"></i> <strong>Akuntabilitas Keuangan:</strong></p>
+                <p>Untuk cat tinting salah oplos yang terjadi bukan karena kesalahan mesin dan tidak bisa diretur ke supplier, jika dalam 1 bulan belum terjual maka:</p>
+                <ul style="margin-left: 20px;">
+                    <li>Cat tersebut menjadi tanggung jawab toko</li>
+                    <li>Dibayar oleh toko / SPB dan SPG yang bersangkutan</li>
+                    <li>Dicatat sebagai kerugian toko</li>
+                </ul>
+            </div>
+            
+            <div class="content-box warning">
+                <p><i class="fas fa-industry"></i> <strong>Koordinasi dengan Supplier:</strong></p>
+                <p>Untuk masalah mesin tinting (error/rusak) atau cat tinter tidak keluar sempurna:</p>
+                <ul style="margin-left: 20px;">
+                    <li>Wajib melaporkan kepada Supplier segera</li>
+                    <li>Jika dalam 3 hari belum ada teknisi yang datang, informasikan kepada MD</li>
+                    <li>Dokumentasikan semua komunikasi dengan supplier</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- TIMELINE SECTION -->
+        <div id="timeline" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-clock"></i>
+                <h2>TIMELINE PENANGANAN</h2>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-marker">1</div>
+                    <div class="timeline-content">
+                        <strong>Immediate (H+0)</strong>
+                        <p>Identifikasi kesalahan dan pembuatan berita acara kronologi</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker">2</div>
+                    <div class="timeline-content">
+                        <strong>Hari yang sama</strong>
+                        <p>Penyerahan cat salah oplos ke Admin/GR dan pelaporan ke shrinkage mingguan</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker">3</div>
+                    <div class="timeline-content">
+                        <strong>Minggu pertama</strong>
+                        <p>SM/ASM mulai proses penjualan cat dengan status "coba dijual"</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker">4</div>
+                    <div class="timeline-content">
+                        <strong>1 Bulan</strong>
+                        <p>Batas waktu penjualan cat salah oplos oleh SM/ASM</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item">
+                    <div class="timeline-marker">5</div>
+                    <div class="timeline-content">
+                        <strong>Setelah 1 Bulan</strong>
+                        <p>Jika belum terjual, cat menjadi tanggung jawab toko/SPB/SPG bersangkutan</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-box damaged">
+                <p><i class="fas fa-sync-alt"></i> <strong>Proses Berkelanjutan:</strong> SOP ini akan ditinjau/diubah/diperbaharui bilamana di kemudian hari ditemukan ketidaksesuaian.</p>
+                <p><strong>Update Terakhir:</strong> 20 April 2022</p>
+            </div>
+            
+            <div class="content-box warning">
+                <p><i class="fas fa-clipboard-check"></i> <strong>Dokumentasi Wajib:</strong> Setiap kesalahan pencampuran cat tinting harus melalui proses pelaporan yang standar menggunakan Berita Acara sebelum diproses lebih lanjut.</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2024 PT GrandMitra - Retail Bahan Bangunan. All rights reserved.</p>
+            <p>Dokumen SOP/RT/083/OP/2020 | Update: 20-04-2022</p>
+            <p>Jl. Meruya Selatan No.19, Jakarta Barat | Telp: (021) 584 1404 / 5890 7754 | Email: renotop.ho@gmail.com</p>
+            <a href="https://grandmitra.com/" class="footer-link" target="_blank">https://grandmitra.com/</a>
+        </footer>
+    </div>
+
+    <script>
+        // Navigation Tabs
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.nav-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all content sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show selected content section
+                const targetId = this.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+        
+        // Print Function
+        function printDocument() {
+            window.print();
+        }
+    </script>
+</body>
+</html>

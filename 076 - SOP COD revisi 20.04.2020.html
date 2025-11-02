@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOP Transaksi Cash On Delivery (COD) - Retail Bahan Bangunan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d5aa0;
+            --accent: #e53e3e;
+            --light: #f8f9fa;
+            --dark: #2d3748;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --cod: #2b6cb0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 70px;
+            margin-right: 20px;
+        }
+        
+        .header-text {
+            flex: 1;
+        }
+        
+        .doc-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .doc-subtitle {
+            font-size: 16px;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        
+        .doc-info {
+            text-align: right;
+        }
+        
+        .doc-details {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            flex-wrap: wrap;
+        }
+        
+        .nav-tab {
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 5px;
+        }
+        
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .nav-tab:hover:not(.active) {
+            background: rgba(26, 54, 93, 0.1);
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .section-title i {
+            margin-right: 12px;
+            font-size: 24px;
+        }
+        
+        .section-title h2 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        /* Content Boxes */
+        .content-box {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .content-box.warning {
+            border-left-color: var(--warning);
+            background: #fff9e6;
+        }
+        
+        .content-box.important {
+            border-left-color: var(--accent);
+            background: #fff4e6;
+        }
+        
+        .content-box.cod {
+            border-left-color: var(--cod);
+            background: #ebf8ff;
+        }
+        
+        /* Process Flow */
+        .process-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .process-step {
+            width: 90%;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            position: relative;
+            border-left: 5px solid var(--secondary);
+            transition: transform 0.3s ease;
+            opacity: 1 !important;
+            transform: translateX(0) !important;
+        }
+        
+        .process-step:hover {
+            transform: translateX(10px);
+        }
+        
+        .process-step::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: var(--secondary);
+        }
+        
+        .process-step:last-child::after {
+            display: none;
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 18px;
+        }
+        
+        /* Print Button */
+        .print-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+        
+        .print-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .print-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        .footer-link {
+            color: var(--secondary);
+            text-decoration: none;
+            margin-top: 10px;
+            display: inline-block;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .doc-info {
+                text-align: center;
+                margin-top: 15px;
+            }
+            
+            .nav-tabs {
+                justify-content: center;
+            }
+            
+            .process-step {
+                width: 100%;
+            }
+            
+            .doc-title {
+                font-size: 22px;
+            }
+            
+            .print-container {
+                justify-content: center;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            .nav-tabs, footer, .print-container {
+                display: none;
+            }
+            
+            .content-section {
+                display: block !important;
+                box-shadow: none;
+                margin-bottom: 20px;
+            }
+            
+            @page {
+                size: landscape;
+                margin: 1cm;
+            }
+            
+            body {
+                background: white;
+                font-size: 12pt;
+                line-height: 1.4;
+            }
+            
+            .container {
+                max-width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+            
+            header {
+                border-radius: 0;
+                box-shadow: none;
+                margin-bottom: 20px;
+                padding: 15px;
+                border-bottom: 2px solid var(--primary);
+            }
+            
+            .content-section {
+                border-radius: 0;
+                box-shadow: none;
+                padding: 15px;
+                margin-bottom: 15px;
+                page-break-inside: avoid;
+            }
+            
+            .section-title {
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+            }
+            
+            .content-box {
+                margin: 10px 0;
+                padding: 15px;
+            }
+            
+            .process-step {
+                width: 100%;
+                margin: 10px 0;
+                padding: 15px;
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Payment Grid */
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .payment-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--cod);
+        }
+        
+        .payment-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .payment-header i {
+            font-size: 28px;
+            margin-right: 15px;
+            color: var(--cod);
+        }
+        
+        .payment-list {
+            margin-left: 20px;
+        }
+        
+        .payment-list li {
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+        
+        /* Delivery Grid */
+        .delivery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .delivery-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+            border-top: 4px solid var(--cod);
+        }
+        
+        .delivery-icon {
+            font-size: 36px;
+            color: var(--cod);
+            margin-bottom: 15px;
+        }
+        
+        .delivery-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* Amount Styles */
+        .amount-highlight {
+            display: inline-block;
+            padding: 8px 16px;
+            background: var(--cod);
+            color: white;
+            border-radius: 6px;
+            font-weight: 600;
+            margin: 5px 0;
+        }
+        
+        .amount-warning {
+            display: inline-block;
+            padding: 8px 16px;
+            background: var(--warning);
+            color: white;
+            border-radius: 6px;
+            font-weight: 600;
+            margin: 5px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="https://grandmitra.com/wp-content/uploads/2024/09/gm-1536x328.png" alt="GrandMitra Logo" class="logo">
+                <div class="header-text">
+                    <h1 class="doc-title">STANDARD OPERATING PROCEDURE</h1>
+                    <p class="doc-subtitle">TRANSAKSI CASH ON DELIVERY (COD) - RETAIL BAHAN BANGUNAN</p>
+                </div>
+            </div>
+            <div class="doc-info">
+                <p class="doc-details"><strong>No. Dokumen:</strong> SOP/RT/076/OP/KSR/CS/FA/2019</p>
+                <p class="doc-details"><strong>Tgl Berlaku:</strong> 2019</p>
+                <p class="doc-details"><strong>Update:</strong> 20-04-2020</p>
+                <p class="doc-details"><strong>Halaman:</strong> 1/1</p>
+            </div>
+        </header>
+        
+        <!-- Tombol Cetak -->
+        <div class="print-container">
+            <button class="print-btn" onclick="printDocument()">
+                <i class="fas fa-print"></i>
+                Cetak Dokumen
+            </button>
+        </div>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-target="tujuan"><i class="fas fa-bullseye"></i> TUJUAN</div>
+            <div class="nav-tab" data-target="metode-bayar"><i class="fas fa-money-bill-wave"></i> METODE BAYAR</div>
+            <div class="nav-tab" data-target="proses-cod"><i class="fas fa-truck"></i> PROSES COD</div>
+            <div class="nav-tab" data-target="biaya-kirim"><i class="fas fa-shipping-fast"></i> BIAYA KIRIM</div>
+            <div class="nav-tab" data-target="dokumen"><i class="fas fa-file-alt"></i> DOKUMEN</div>
+        </div>
+        
+        <!-- TUJUAN SECTION -->
+        <div id="tujuan" class="content-section active">
+            <div class="section-title">
+                <i class="fas fa-bullseye"></i>
+                <h2>TUJUAN</h2>
+            </div>
+            <div class="content-box">
+                <p>Prosedur ini bertujuan untuk menstandarisasikan proses transaksi Cash On Delivery (COD), dengan memastikan:</p>
+                <ul style="margin: 15px 0 15px 20px;">
+                    <li>Pelayanan COD yang konsisten dan profesional</li>
+                    <li>Kepatuhan terhadap ketentuan pembayaran tunai dan kartu</li>
+                    <li>Keamanan dalam pengambilan pembayaran di lokasi customer</li>
+                    <li>Akuntabilitas transaksi antar shift</li>
+                    <li>Pengelolaan biaya pengiriman yang tepat</li>
+                </ul>
+            </div>
+            <div class="content-box important">
+                <p><i class="fas fa-exclamation-circle"></i> <strong>Definisi COD:</strong> Customer belanja tetapi ingin melakukan pembayaran dengan uang tunai saat barang dikirim / Cash On Delivery (COD).</p>
+            </div>
+            <div class="content-box cod">
+                <p><i class="fas fa-hand-holding-usd"></i> <strong>Prinsip Utama:</strong> Setiap transaksi COD harus melalui proses yang terstruktur mulai dari pembuatan invoice, persiapan pengiriman, hingga pengambilan pembayaran di lokasi customer.</p>
+            </div>
+        </div>
+        
+        <!-- METODE BAYAR SECTION -->
+        <div id="metode-bayar" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-money-bill-wave"></i>
+                <h2>METODE PEMBAYARAN COD</h2>
+            </div>
+            
+            <div class="payment-grid">
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <i class="fas fa-money-bill"></i>
+                        <h3>Pembayaran Tunai (Cash)</h3>
+                    </div>
+                    <p><strong>Syarat dan Ketentuan:</strong></p>
+                    <ul class="payment-list">
+                        <li>Maksimal pembelanjaan: <span class="amount-highlight">Rp.5.000.000,-</span></li>
+                        <li>Untuk transaksi di atas Rp.5.000.000,- wajib konfirmasi dan meminta persetujuan dari Direktur – Ibu Silva / Bp Lukman</li>
+                        <li>Pembayaran diterima langsung di lokasi customer</li>
+                    </ul>
+                </div>
+                
+                <div class="payment-card">
+                    <div class="payment-header">
+                        <i class="fas fa-credit-card"></i>
+                        <h3>Pembayaran Kartu</h3>
+                    </div>
+                    <p><strong>Syarat dan Ketentuan:</strong></p>
+                    <ul class="payment-list">
+                        <li>Minimal transaksi Debit BCA dan Mandiri: <span class="amount-highlight">Rp.25.000,-</span></li>
+                        <li>Minimal transaksi kartu kredit: <span class="amount-highlight">Rp.100.000,-</span></li>
+                        <li>Mengacu pada SOP Transaksi Kartu Kredit dan Debit No: SOP/RT/006/KSR/FA/2017</li>
+                        <li>Hanya menggunakan mesin EDC GPRS yang mobile</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="content-box warning">
+                <p><i class="fas fa-info-circle"></i> <strong>Persetujuan Direktur:</strong> Untuk transaksi tunai di atas Rp.5.000.000,- wajib mendapatkan persetujuan tertulis dari Ibu Silva atau Bapak Lukman sebelum proses pengiriman.</p>
+            </div>
+            
+            <div class="content-box important">
+                <p><i class="fas fa-mobile-alt"></i> <strong>Mesin EDC:</strong> Hanya mesin EDC dengan teknologi GPRS yang sudah mobile yang dapat digunakan untuk transaksi COD dengan kartu. Pastikan mesin dalam kondisi baik sebelum pengiriman.</p>
+            </div>
+        </div>
+        
+        <!-- PROSES COD SECTION -->
+        <div id="proses-cod" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-truck"></i>
+                <h2>PROSES TRANSAKSI COD</h2>
+            </div>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Transaksi di POS Kasir</div>
+                    </div>
+                    <p>Kasir mentransaksikan item barang yang dibeli customer dan pilih opsi kirim</p>
+                    <div class="content-box warning">
+                        <p><i class="fas fa-info-circle"></i> <strong>Ketentuan:</strong> Barang wajib ditransaksikan di POS kasir sebelum dikirim. Transaksi tidak boleh dibatalkan setelah invoice keluar.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Pembuatan Surat Jalan</div>
+                    </div>
+                    <p>CS membuatkan surat jalan dengan keterangan COD dan menyiapkan staff toko untuk pengantaran</p>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Struk invoice harus sudah keluar</li>
+                        <li>Surat jalan dibuat oleh Customer Service</li>
+                        <li>Tulis keterangan "COD" pada surat jalan</li>
+                        <li>Persiapkan staff pengantar barang</li>
+                    </ul>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Pengambilan Pembayaran</div>
+                    </div>
+                    <p>Staff toko (minimal KaDiv) mengambil pembayaran di lokasi customer</p>
+                    <div class="content-box">
+                        <p><strong>Ketentuan:</strong> Hanya staff minimal KaDiv yang boleh mengambil uang/mentransaksikan kartu. Tidak boleh dititipkan ke supir.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">4</div>
+                        <div class="step-title">Pengiriman dengan Supir</div>
+                    </div>
+                    <p>Jika menggunakan supir, wajib ada staff toko (minimal KaDiv) yang mendampingi</p>
+                    <div class="content-box important">
+                        <p><i class="fas fa-exclamation-circle"></i> <strong>Keamanan:</strong> Staff pendamping harus menggunakan motor toko dan membawa mesin EDC untuk transaksi kartu.</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">5</div>
+                        <div class="step-title">Penyerahan Dokumen</div>
+                    </div>
+                    <p>Setelah pembayaran diterima, staff menyerahkan dokumen ke bagian terkait</p>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Copy draft EDC atau uang tunai ke kasir</li>
+                        <li>Surat jalan yang sudah ditandatangani ke CS</li>
+                        <li>Pastikan semua dokumen lengkap</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="content-box cod">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Penanganan Transaksi Antar Shift:</h3>
+                <ul style="margin-left: 20px;">
+                    <li>Jika transaksi di shift 1 tetapi pembayaran diambil di shift 2, akan terjadi selisih di setoran kasir</li>
+                    <li>Shift 1: uang kurang (karena barang sudah keluar tapi belum dibayar)</li>
+                    <li>Shift 2: uang lebih (karena menerima pembayaran COD)</li>
+                    <li><strong>WAJIB</strong> menulis penyebab selisih dengan jelas di note form setoran kasir</li>
+                </ul>
+            </div>
+            
+            <div class="content-box warning">
+                <p><i class="fas fa-ban"></i> <strong>Pembatalan Transaksi:</strong> Barang yang sudah ditransaksikan tidak boleh dibatalkan. Jika terjadi pembatalan, barang tersebut menjadi tanggungan toko.</p>
+            </div>
+        </div>
+        
+        <!-- BIAYA KIRIM SECTION -->
+        <div id="biaya-kirim" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-shipping-fast"></i>
+                <h2>BIAYA PENGIRIMAN COD</h2>
+            </div>
+            
+            <div class="delivery-grid">
+                <div class="delivery-card">
+                    <div class="delivery-icon">
+                        <i class="fas fa-shopping-cart"></i>
+                    </div>
+                    <div class="delivery-title">Belanja ≥ Rp.250.000,-</div>
+                    <p>Mengacu pada SOP Biaya Pengiriman Barang No: SOP/RT/001/CS/FA/2017</p>
+                    <div class="amount-highlight" style="margin-top: 10px;">Gratis/Biaya Normal</div>
+                </div>
+                
+                <div class="delivery-card">
+                    <div class="delivery-icon">
+                        <i class="fas fa-truck"></i>
+                    </div>
+                    <div class="delivery-title">Belanja < Rp.250.000,-</div>
+                    <p>Dikenakan biaya pengiriman:</p>
+                    <div class="amount-warning" style="margin-top: 10px;">Rp.25.000,-</div>
+                    <p style="margin-top: 10px; font-size: 0.9rem;">Maksimal jarak 5 km (mobil/bentor)</p>
+                </div>
+                
+                <div class="delivery-card">
+                    <div class="delivery-icon">
+                        <i class="fas fa-motorcycle"></i>
+                    </div>
+                    <div class="delivery-title">Motor Toko</div>
+                    <p>Free biaya pengiriman</p>
+                    <div class="amount-highlight" style="margin-top: 10px;">GRATIS</div>
+                    <p style="margin-top: 10px; font-size: 0.9rem;">Mengacu SOP Kirim Barang No: SOP/RT/067/OP/FA/2019</p>
+                </div>
+            </div>
+            
+            <div class="content-box">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Ketentuan Biaya Pengiriman:</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Minimal transaksi COD:</strong> Tidak ada batasan minimal nilai transaksi</li>
+                    <li><strong>Biaya pengiriman:</strong> Disesuaikan dengan nilai belanja dan kendaraan yang digunakan</li>
+                    <li><strong>Jarak maksimal:</strong> 5 km untuk pengiriman dengan mobil/bentor dengan biaya Rp.25.000,-</li>
+                    <li><strong>Gratis biaya:</strong> Jika menggunakan motor toko, terlepas dari nilai belanja</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- DOKUMEN SECTION -->
+        <div id="dokumen" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-file-alt"></i>
+                <h2>DOKUMEN & REFERENSI</h2>
+            </div>
+            
+            <div class="content-box">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Dokumen yang Diperlukan:</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Struk Invoice:</strong> Dari transaksi POS kasir sebelum pengiriman</li>
+                    <li><strong>Surat Jalan:</strong> Dibuat CS dengan keterangan COD</li>
+                    <li><strong>Copy Draft EDC:</strong> Untuk transaksi kartu (jika applicable)</li>
+                    <li><strong>Form Setoran Kasir:</strong> Dengan catatan selisih antar shift (jika applicable)</li>
+                    <li><strong>Persetujuan Direktur:</strong> Untuk transaksi tunai di atas Rp.5.000.000,-</li>
+                </ul>
+            </div>
+            
+            <div class="content-box important">
+                <p><i class="fas fa-exclamation-circle"></i> <strong>Dokumen Referensi Terkait:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li><strong>SOP Transaksi Kartu Kredit dan Debit:</strong> No. SOP/RT/006/KSR/FA/2017</li>
+                    <li><strong>SOP Biaya Pengiriman Barang:</strong> No. SOP/RT/001/CS/FA/2017</li>
+                    <li><strong>SOP Kirim Barang:</strong> No. SOP/RT/067/OP/FA/2019</li>
+                </ul>
+            </div>
+            
+            <div class="content-box cod">
+                <p><i class="fas fa-users"></i> <strong>Struktur Pengambilan Pembayaran:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Minimal KaDiv:</strong> Yang boleh mengambil pembayaran tunai/kartu</li>
+                    <li><strong>Dilarang:</strong> Menitipkan pembayaran kepada supir</li>
+                    <li><strong>Pendampingan:</strong> Wajib ada staff pendamping jika menggunakan supir</li>
+                    <li><strong>Kendaraan:</strong> Gunakan motor toko untuk pendampingan</li>
+                </ul>
+            </div>
+            
+            <div class="content-box warning">
+                <p><i class="fas fa-clipboard-check"></i> <strong>Catatan Revisi:</strong></p>
+                <p>SOP ini akan ditinjau/diubah/diperbaharui bilamana di kemudian hari ditemukan ketidaksesuaian.</p>
+                <p><strong>Update Terakhir:</strong> 20 April 2020</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2024 PT GrandMitra - Retail Bahan Bangunan. All rights reserved.</p>
+            <p>Dokumen SOP/RT/076/OP/KSR/CS/FA/2019 | Update: 20-04-2020</p>
+            <p>Jl. Meruya Selatan No.19, Jakarta Barat | Telp: (021) 584 1404 / 5890 7754 | Email: renotop.ho@gmail.com</p>
+            <a href="https://sofyanmujid.web.app/" class="footer-link" target="_blank">https://sofyanmujid.web.app/</a>
+        </footer>
+    </div>
+
+    <script>
+        // Navigation Tabs
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.nav-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all content sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show selected content section
+                const targetId = this.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+        
+        // Print Function
+        function printDocument() {
+            window.print();
+        }
+    </script>
+</body>
+</html>

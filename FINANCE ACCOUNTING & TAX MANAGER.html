@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deskripsi Pekerjaan - Finance Accounting & Tax Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2d5aa0;
+            --secondary: #4a7c59;
+            --accent: #e53e3e;
+            --light: #f8f9fa;
+            --dark: #2d3748;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 70px;
+            margin-right: 20px;
+        }
+        
+        .header-text {
+            flex: 1;
+        }
+        
+        .doc-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .doc-subtitle {
+            font-size: 16px;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        
+        .doc-info {
+            text-align: right;
+        }
+        
+        .doc-details {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            flex-wrap: wrap;
+        }
+        
+        .nav-tab {
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 5px;
+        }
+        
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .nav-tab:hover:not(.active) {
+            background: rgba(45, 90, 160, 0.1);
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .section-title i {
+            margin-right: 12px;
+            font-size: 24px;
+        }
+        
+        .section-title h2 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        /* Content Boxes */
+        .content-box {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .content-box.warning {
+            border-left-color: var(--warning);
+            background: #fff9e6;
+        }
+        
+        .content-box.important {
+            border-left-color: var(--accent);
+            background: #fff4e6;
+        }
+        
+        .content-box.danger {
+            border-left-color: var(--danger);
+            background: #ffe6e6;
+        }
+        
+        /* Process Flow - Fixed Styles */
+        .process-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .process-step {
+            width: 90%;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            position: relative;
+            border-left: 5px solid var(--secondary);
+            transition: transform 0.3s ease;
+            opacity: 1 !important;
+            transform: translateX(0) !important;
+        }
+        
+        .process-step:hover {
+            transform: translateX(10px);
+        }
+        
+        .process-step::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: var(--secondary);
+        }
+        
+        .process-step:last-child::after {
+            display: none;
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 18px;
+        }
+        
+        /* Personnel Grid */
+        .personnel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .person-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--secondary);
+            transition: transform 0.3s ease;
+        }
+        
+        .person-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .person-card i {
+            font-size: 32px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        /* Document Flow */
+        .document-flow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .document-step {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--secondary);
+            transition: transform 0.3s ease;
+        }
+        
+        .document-step:hover {
+            transform: translateY(-5px);
+        }
+        
+        .document-step i {
+            font-size: 32px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        /* Approval Matrix */
+        .approval-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .approval-level {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--secondary);
+        }
+        
+        .approval-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .approval-header i {
+            font-size: 24px;
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        /* Timeline */
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .timeline-item {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-top: 3px solid var(--secondary);
+        }
+        
+        .timeline-item i {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .info-item {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--secondary);
+        }
+        
+        /* Organizational Chart */
+        .org-chart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 40px 0;
+        }
+        
+        .org-level {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            width: 100%;
+        }
+        
+        .org-node {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 2px solid var(--secondary);
+            position: relative;
+            min-width: 200px;
+            margin: 0 15px;
+        }
+        
+        .org-node.manager {
+            background: var(--primary);
+            color: white;
+            border: 2px solid var(--primary);
+        }
+        
+        .org-node.supervisor {
+            background: var(--secondary);
+            color: white;
+            border: 2px solid var(--secondary);
+        }
+        
+        .org-node.staff {
+            background: white;
+            color: var(--dark);
+            border: 2px solid #e0e0e0;
+        }
+        
+        .org-connector {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: var(--secondary);
+        }
+        
+        .org-children {
+            display: flex;
+            justify-content: center;
+            position: relative;
+            margin-top: 40px;
+        }
+        
+        .org-child-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 20px;
+            position: relative;
+        }
+        
+        .org-child-connector {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: var(--secondary);
+        }
+        
+        .org-horizontal-connector {
+            position: absolute;
+            top: -20px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--secondary);
+        }
+        
+        /* Print Button */
+        .print-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+        
+        .print-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .print-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        .footer-link {
+            color: var(--secondary);
+            text-decoration: none;
+            margin-top: 10px;
+            display: inline-block;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .doc-info {
+                text-align: center;
+                margin-top: 15px;
+            }
+            
+            .nav-tabs {
+                justify-content: center;
+            }
+            
+            .process-step {
+                width: 100%;
+            }
+            
+            .personnel-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .doc-title {
+                font-size: 22px;
+            }
+            
+            .print-container {
+                justify-content: center;
+            }
+            
+            .approval-matrix {
+                grid-template-columns: 1fr;
+            }
+            
+            .document-flow {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .org-level {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .org-node {
+                margin: 10px 0;
+            }
+            
+            .org-children {
+                flex-direction: column;
+            }
+            
+            .org-child-group {
+                margin: 10px 0;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            .nav-tabs, footer, .print-container {
+                display: none;
+            }
+            
+            .content-section {
+                display: block !important;
+                box-shadow: none;
+                margin-bottom: 20px;
+            }
+            
+            @page {
+                size: landscape;
+                margin: 1cm;
+            }
+            
+            body {
+                background: white;
+                font-size: 12pt;
+                line-height: 1.4;
+            }
+            
+            .container {
+                max-width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+            
+            header {
+                border-radius: 0;
+                box-shadow: none;
+                margin-bottom: 20px;
+                padding: 15px;
+                border-bottom: 2px solid var(--primary);
+            }
+            
+            .content-section {
+                border-radius: 0;
+                box-shadow: none;
+                padding: 15px;
+                margin-bottom: 15px;
+                page-break-inside: avoid;
+            }
+            
+            .section-title {
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+            }
+            
+            .content-box {
+                margin: 10px 0;
+                padding: 15px;
+            }
+            
+            .process-step {
+                width: 100%;
+                margin: 10px 0;
+                padding: 15px;
+                page-break-inside: avoid;
+            }
+            
+            .personnel-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            
+            .person-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="https://grandmitra.com/wp-content/uploads/2024/09/gm-1536x328.png" alt="GrandMitra Logo" class="logo">
+                <div class="header-text">
+                    <h1 class="doc-title">DESKRIPSI PEKERJAAN</h1>
+                    <p class="doc-subtitle">FINANCE ACCOUNTING & TAX MANAGER - DEPARTEMEN FINANCE ACCOUNTING & TAX</p>
+                </div>
+            </div>
+            <div class="doc-info">
+                <p class="doc-details"><strong>No. Dokumen:</strong> SOP-HRD-JD005</p>
+                <p class="doc-details"><strong>Tgl Berlaku:</strong> 1 Januari 2024</p>
+                <p class="doc-details"><strong>Revisi:</strong> 01</p>
+                <p class="doc-details"><strong>Halaman:</strong> 1/1</p>
+            </div>
+        </header>
+        
+        <!-- Tombol Cetak -->
+        <div class="print-container">
+            <button class="print-btn" onclick="printDocument()">
+                <i class="fas fa-print"></i>
+                Cetak Dokumen
+            </button>
+        </div>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-target="informasi"><i class="fas fa-info-circle"></i> INFORMASI POSISI</div>
+            <div class="nav-tab" data-target="tujuan"><i class="fas fa-bullseye"></i> TUJUAN PEKERJAAN</div>
+            <div class="nav-tab" data-target="struktur"><i class="fas fa-sitemap"></i> STRUKTUR ORGANISASI</div>
+            <div class="nav-tab" data-target="lingkup"><i class="fas fa-expand-arrows-alt"></i> LINGKUP ORGANISASI</div>
+            <div class="nav-tab" data-target="tanggungjawab"><i class="fas fa-tasks"></i> TANGGUNG JAWAB</div>
+            <div class="nav-tab" data-target="kualifikasi"><i class="fas fa-graduation-cap"></i> KUALIFIKASI</div>
+            <div class="nav-tab" data-target="validasi"><i class="fas fa-file-signature"></i> VALIDASI</div>
+        </div>
+        
+        <!-- INFORMASI POSISI SECTION -->
+        <div id="informasi" class="content-section active">
+            <div class="section-title">
+                <i class="fas fa-info-circle"></i>
+                <h2>INFORMASI POSISI</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3><i class="fas fa-user"></i> Nama</h3>
+                    <p>:</p>
+                </div>
+                <div class="info-item">
+                    <h3><i class="fas fa-briefcase"></i> Jabatan</h3>
+                    <p>: Manager FAT</p>
+                </div>
+                <div class="info-item">
+                    <h3><i class="fas fa-building"></i> Divisi/Departemen/Seksi/Unit</h3>
+                    <p>: Finance Accounting & Tax</p>
+                </div>
+                <div class="info-item">
+                    <h3><i class="fas fa-map-marker-alt"></i> Lokasi</h3>
+                    <p>: Head Office</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TUJUAN PEKERJAAN SECTION -->
+        <div id="tujuan" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-bullseye"></i>
+                <h2>TUJUAN PEKERJAAN</h2>
+            </div>
+            <div class="content-box">
+                <p>Posisi Finance Accounting & Tax Manager bertanggung jawab untuk:</p>
+                <ul style="margin: 15px 0 15px 20px;">
+                    <li>Mengawasi, memantau, dan mengevaluasi semua kegiatan accounting, finance & pajak</li>
+                    <li>Membuat rencana anggaran dan strategi keuangan</li>
+                    <li>Mengelola tim FAT & mengaudit keuangan</li>
+                </ul>
+            </div>
+            <div class="content-box important">
+                <p><i class="fas fa-exclamation-circle"></i> <strong>Penting:</strong> Finance Accounting & Tax Manager berperan kunci dalam pengelolaan keuangan perusahaan dan kepatuhan perpajakan.</p>
+            </div>
+        </div>
+        
+        <!-- STRUKTUR ORGANISASI SECTION -->
+        <div id="struktur" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-sitemap"></i>
+                <h2>POSISI DI DALAM STRUKTUR ORGANISASI</h2>
+            </div>
+            
+            <div class="org-chart">
+                <!-- Level 1: Direktur Utama -->
+                <div class="org-level">
+                    <div class="org-node manager">
+                        <h3>DIREKTUR UTAMA</h3>
+                        <p>Pimpinan Utama Perusahaan</p>
+                        <div class="org-connector"></div>
+                    </div>
+                </div>
+                
+                <!-- Level 2: FAT Manager -->
+                <div class="org-level">
+                    <div class="org-node manager">
+                        <h3>F A T MANAGER</h3>
+                        <p>Finance Accounting & Tax Manager</p>
+                        <div class="org-connector"></div>
+                    </div>
+                </div>
+                
+                <!-- Level 3: Finance Accounting & Tax -->
+                <div class="org-level">
+                    <div class="org-node staff">
+                        <h3>FINANCE ACCOUNTING & TAX</h3>
+                        <p>Departemen Keuangan & Pajak</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-box">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Keterangan Struktur:</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>DIREKTUR UTAMA:</strong> Pimpinan tertinggi perusahaan</li>
+                    <li><strong>F A T MANAGER:</strong> Bertanggung jawab atas seluruh operasional departemen Finance, Accounting & Tax</li>
+                    <li><strong>FINANCE ACCOUNTING & TAX:</strong> Departemen yang mengelola keuangan, akuntansi, dan perpajakan perusahaan</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- LINGKUP ORGANISASI SECTION -->
+        <div id="lingkup" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-expand-arrows-alt"></i>
+                <h2>LINGKUP ORGANISASI</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3><i class="fas fa-user-tie"></i> Bertanggung Jawab Kepada</h3>
+                    <p>: Direktur</p>
+                </div>
+                <div class="info-item">
+                    <h3><i class="fas fa-users"></i> Jumlah Bawahan Langsung</h3>
+                    <p>: Posisi</p>
+                </div>
+                <div class="info-item">
+                    <h3><i class="fas fa-user-friends"></i> Jumlah Bawahan Tidak Langsung</h3>
+                    <p>: Posisi</p>
+                </div>
+                <div class="info-item">
+                    <h3><i class="fas fa-handshake"></i> Unit Pemberi Kerja</h3>
+                    <p>: Direktur</p>
+                </div>
+                <div class="info-item">
+                    <h3><i class="fas fa-clipboard-check"></i> Unit Penerima Hasil Kerja</h3>
+                    <p>: RM, MD, SM, DSM</p>
+                </div>
+                <div class="info-item">
+                    <h3><i class="fas fa-handshake"></i> Hubungan Eksternal</h3>
+                    <p>: Supplier, investor</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TANGGUNG JAWAB SECTION -->
+        <div id="tanggungjawab" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-tasks"></i>
+                <h2>TANGGUNG JAWAB UMUM</h2>
+            </div>
+            
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">A</div>
+                        <div class="step-title">MANAJERIAL</div>
+                    </div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Melakukan evaluasi kinerja departemen dibawahnya dan departemen yang berhubungan</li>
+                        <li>Membuat rencana anggaran keuangan semua departement</li>
+                        <li>Membuat laporan profit & loss perusahaan agar dapat dianalisa oleh masing-masing departement yang berkaitan</li>
+                        <li>Melaporkan informasi keuangan kepada BOD</li>
+                        <li>Memberi nasihat keuangan kepada direktur dan membantu perencanaan bisnis serta pengembangannya agar lebih efektif dan efesien</li>
+                        <li>Mengelola perpajakan dan memberikan layanan pajak yang berkualitas untuk peningkatan reputasi perpajakan</li>
+                        <li>Melakukan pembagian tugas, pengawasan evaluasi kinerja tim</li>
+                        <li>Menyusun dan menganalisa pengajuan keuangan dari semua departement yang terkait</li>
+                        <li>Menyusun rencana kebutuhan (MPP-Man Power Planning) dan pengembangan (kualitas dan kuantitas) SDM di departemennya</li>
+                        <li>Membuat strategi pencapaian KPI di FAT</li>
+                        <li>Bertanggung jawab terhadap pelaksanaan SOP & PP di FAT</li>
+                    </ul>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">B</div>
+                        <div class="step-title">OPERASIONAL</div>
+                    </div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Mengelola dan mengawasi operasi harian FAT</li>
+                        <li>Melakukan analisa KPI FAT</li>
+                        <li>Memantau dan menganalisa data FAT dan menghasilkan laporan keuangan</li>
+                        <li>Mengkoordinasikan dan menyelesaikan audit bulanan / tahunan</li>
+                        <li>Memberikan rekomendasi kepada direktur atas hasil laporan keuangan</li>
+                        <li>Mengawasi laporan anggaran, persiapan anggaran, dan analisis anggaran</li>
+                        <li>Mengontrol perencanaan, pelaporan, serta pembayaran kewajiban pajak perusahaan agar tepat dan tepat waktu</li>
+                        <li>Mengontrol pengeluaran dari semua department</li>
+                        <li>Bersama-sama dengan Direksi membuat kebijakan-kebijakan keuangan</li>
+                        <li>Mengelola dan mengontrol hutang & piutang perusahaan agar tepat sasaran dan tepat waktu sehingga kondisi keuangan tetap stabil</li>
+                    </ul>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">C</div>
+                        <div class="step-title">KONTROL DAN KOORDINASI</div>
+                    </div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Mengikuti meeting bulanan manajer & BOD</li>
+                        <li>Memimpin meeting bulanan dengan team FAT</li>
+                        <li>Validasi dokumen personalia (izin, cuti, dll) sampai dengan level supervisor</li>
+                        <li>Validasi dokumen pengajuan keuangan departemen lain yang melebihi budget perusahaan dan telah di setujui oleh direktur (sesuai dengan besaran nominal yang sudah disepakati)</li>
+                        <li>Mengontrol cash flow perusahaan</li>
+                    </ul>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">D</div>
+                        <div class="step-title">ADMINISTRASI DAN PELAPORAN</div>
+                    </div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Membuat dan melaporkan profit & loss perusahaan</li>
+                        <li>Validasi pembayaran yang akan dilakukan oleh masing-masing department (gaji karyawan, tagihan supplier)</li>
+                        <li>Membuat laporan kondisi keuangan perusahaan</li>
+                        <li>Laporan rencana kerja & anggaran biaya all department kepada BOD</li>
+                        <li>Memberikan laporan performance all department</li>
+                    </ul>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">E</div>
+                        <div class="step-title">LAIN-LAIN</div>
+                    </div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Bekerja dengan nilai integritas, inovasi dan menghargai orang lain</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- KUALIFIKASI SECTION -->
+        <div id="kualifikasi" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>KUALIFIKASI JABATAN</h2>
+            </div>
+            
+            <div class="personnel-grid">
+                <div class="person-card">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>PENDIDIKAN FORMAL</h3>
+                    <p>S1 Ekonomi</p>
+                </div>
+                
+                <div class="person-card">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>PENGALAMAN</h3>
+                    <p>1) TAHUN, DI</p>
+                    <p>2) TAHUN, DI</p>
+                    <p>3) TAHUN, DI</p>
+                </div>
+                
+                <div class="person-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>KOMPETENSI MANAJERIAL</h3>
+                    <p>1)</p>
+                    <p>2)</p>
+                    <p>3)</p>
+                    <p>4)</p>
+                    <p>5)</p>
+                </div>
+                
+                <div class="person-card">
+                    <i class="fas fa-tools"></i>
+                    <h3>KOMPETENSI FUNGSIONAL / TEKNIKAL</h3>
+                    <p>1)</p>
+                    <p>2)</p>
+                    <p>3)</p>
+                    <p>4)</p>
+                    <p>5)</p>
+                    <p>6)</p>
+                    <p>7)</p>
+                </div>
+                
+                <div class="person-card">
+                    <i class="fas fa-certificate"></i>
+                    <h3>PENDIDIKAN INFORMAL DAN PELATIHAN</h3>
+                    <p>1)</p>
+                    <p>2)</p>
+                    <p>3)</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- VALIDASI SECTION -->
+        <div id="validasi" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-file-signature"></i>
+                <h2>VALIDASI</h2>
+            </div>
+            
+            <div class="document-flow">
+                <div class="document-step">
+                    <i class="fas fa-user-tie"></i>
+                    <h4>F A T MANAGER</h4>
+                    <p>(Nama)</p>
+                    <p>(Tanggal)</p>
+                </div>
+                
+                <div class="document-step">
+                    <i class="fas fa-user-shield"></i>
+                    <h4>DIREKTUR</h4>
+                    <p>(Nama)</p>
+                    <p>(Tanggal)</p>
+                </div>
+                
+                <div class="document-step">
+                    <i class="fas fa-user-check"></i>
+                    <h4>ANALIS</h4>
+                    <p>(Nama)</p>
+                    <p>(Tanggal)</p>
+                </div>
+            </div>
+            
+            <div class="content-box">
+                <p><strong>Catatan:</strong> Dokumen ini harus divalidasi dan ditandatangani oleh pihak-pihak terkait sebelum berlaku secara resmi.</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2024 GrandMitra - Retail Bahan Bangunan. All rights reserved.</p>
+            <p>Dokumen SOP-HRD-JD005 | Revisi: 01 | Berlaku sejak: 1 Januari 2024</p>
+            <a href="https://sofyanmujid.web.app/" class="footer-link" target="_blank">https://sofyanmujid.web.app/</a>
+        </footer>
+    </div>
+    
+    <script>
+        // Navigation Tabs Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navTabs = document.querySelectorAll('.nav-tab');
+            const contentSections = document.querySelectorAll('.content-section');
+            
+            navTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const targetId = this.getAttribute('data-target');
+                    
+                    // Remove active class from all tabs and sections
+                    navTabs.forEach(t => t.classList.remove('active'));
+                    contentSections.forEach(s => s.classList.remove('active'));
+                    
+                    // Add active class to clicked tab and target section
+                    this.classList.add('active');
+                    document.getElementById(targetId).classList.add('active');
+                });
+            });
+            
+            // Fix for process steps - ensure they're always visible
+            document.querySelectorAll('.process-step').forEach(step => {
+                step.style.opacity = '1';
+                step.style.transform = 'translateX(0)';
+            });
+        });
+        
+        // Print Functionality
+        function printDocument() {
+            // Create a new window for printing
+            const printWindow = window.open('', '_blank');
+            
+            // Get the current document content
+            const documentContent = document.documentElement.outerHTML;
+            
+            // Create the print document with landscape orientation
+            const printDocument = `
+            <!DOCTYPE html>
+            <html>
+            <head>
+                <title>Deskripsi Pekerjaan - Finance Accounting & Tax Manager</title>
+                <style>
+                    @page {
+                        size: landscape;
+                        margin: 1cm;
+                    }
+                    body {
+                        font-family: Arial, sans-serif;
+                        font-size: 12pt;
+                        line-height: 1.4;
+                        color: #000;
+                    }
+                    .nav-tabs, footer, .print-container {
+                        display: none !important;
+                    }
+                    .content-section {
+                        display: block !important;
+                        page-break-inside: avoid;
+                        margin-bottom: 20px;
+                    }
+                    header {
+                        border-bottom: 2px solid #2d5aa0;
+                        margin-bottom: 20px;
+                        padding: 15px;
+                    }
+                    .content-box {
+                        margin: 10px 0;
+                        padding: 15px;
+                    }
+                    .process-step {
+                        width: 100%;
+                        margin: 10px 0;
+                        padding: 15px;
+                        page-break-inside: avoid;
+                    }
+                    .personnel-grid {
+                        grid-template-columns: repeat(2, 1fr);
+                        gap: 10px;
+                    }
+                    .person-card {
+                        padding: 15px;
+                    }
+                    .document-flow {
+                        grid-template-columns: repeat(3, 1fr);
+                        gap: 10px;
+                    }
+                </style>
+            </head>
+            <body>
+                ${documentContent}
+            </body>
+            </html>
+            `;
+            
+            // Write the content and print
+            printWindow.document.open();
+            printWindow.document.write(printDocument);
+            printWindow.document.close();
+            
+            // Wait for content to load then print
+            printWindow.onload = function() {
+                printWindow.print();
+                printWindow.close();
+            };
+        }
+    </script>
+</body>
+</html>

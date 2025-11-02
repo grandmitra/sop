@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Mitra | Master SOP (Login)</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <style>
+        /* ====================================
+           CSS STYLES
+           ==================================== */
+
+        /* General Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            background-color: #f0f2f5;
+            color: #333;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1000px;
+            background-color: #fff;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+            display: none; /* Sembunyikan konten awal */
+            flex-direction: column;
+            gap: 20px;
+        }
+        
+        .container.show {
+            display: flex; /* Tampilkan setelah login berhasil */
+        }
+
+
+        /* Header */
+        .header {
+            display: flex;
+            align-items: center;
+            padding: 20px 30px;
+            background-color: #fff;
+            border-bottom: 1px solid #eee;
+            gap: 15px;
+        }
+
+        .header .logo {
+            height: 40px;
+            margin-right: 10px;
+        }
+
+        .header .title {
+            font-size: 1.8em;
+            font-weight: bold;
+            color: #333;
+        }
+
+        /* Navigasi Kategori (Horizontal Scroll) */
+        .category-nav {
+            display: flex;
+            overflow-x: auto; 
+            padding: 15px 30px;
+            background-color: #fff;
+            border-bottom: 1px solid #eee;
+            gap: 10px;
+            flex-wrap: nowrap; 
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        .category-nav::-webkit-scrollbar {
+            display: none;
+        }
+
+        .category-item {
+            flex-shrink: 0; 
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 10px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s ease-in-out;
+            min-width: 90px;
+            text-align: center;
+            color: #666;
+            text-decoration: none;
+        }
+
+        .category-item:hover {
+            background-color: #e6f2ff;
+            color: #0056b3;
+        }
+
+        .category-item.active {
+            background-color: #007bff; 
+            color: #fff;
+            box-shadow: 0 2px 8px rgba(0, 123, 255, 0.2);
+        }
+
+        .category-item .icon {
+            font-size: 1.8em;
+            margin-bottom: 8px;
+            color: #999;
+        }
+
+        .category-item.active .icon {
+            color: #fff;
+        }
+
+        .category-item .text {
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        /* Search & Filter Section */
+        .search-filter-section {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 30px;
+            background-color: #fff;
+            border-bottom: 1px solid #eee;
+            flex-wrap: wrap;
+        }
+
+        .search-input-wrapper {
+            flex-grow: 1;
+            position: relative;
+        }
+
+        .search-input-wrapper i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 12px 12px 12px 45px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+        
+        .bottom-search-row {
+            display: flex;
+            gap: 15px;
+        }
+
+        .reset-button {
+            padding: 10px 20px;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.95em;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .display-options {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .display-select {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 0.95em;
+            appearance: none;
+            background: url('data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23007bff%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-6.5%200-13%202.2-13%205.4C1.8%2072.5%200%2078%200%2084.2c0%206.3%202.2%2011.8%206.4%2015.4l127.9%20127.9c3.2%203.2%208.3%203.2%2011.6%200l127.9-127.9c3.2-3.6%206.4-9.1%206.4-15.4-.1-6.2-2.3-11.7-6.5-15.3z%22%2F%3E%3C%2Fsvg%3E') no-repeat right 10px center;
+            background-size: 12px;
+            padding-right: 30px;
+        }
+        
+        /* SOP List Section */
+        .sop-list-section {
+            background-color: #fff;
+            padding: 20px 30px;
+        }
+
+        .sop-list-header {
+            font-size: 1.2em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .sop-items-wrapper {
+            max-height: 400px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+        
+        .sop-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap; 
+            background-color: #fcfcfc;
+            border: 1px solid #eee;
+            border-radius: 8px;
+            padding: 15px 20px;
+            margin-bottom: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .sop-item .sop-title {
+            flex-basis: 90%; 
+            font-weight: 500;
+            color: #333;
+        }
+        
+        .sop-item .external-link-icon {
+            flex-basis: 10%; 
+            text-align: right;
+            color: #007bff;
+            font-size: 1.1em;
+        }
+
+
+        /* ====================================
+           MEDIA QUERIES (Responsif - Perbaikan Tampilan HP)
+           ==================================== */
+        
+        @media (max-width: 768px) {
+            body {
+                padding: 10px;
+            }
+            .header, .sop-list-section {
+                padding: 15px 20px;
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            /* Stacking elemen search bar agar tidak tumpang tindih */
+            .search-filter-section {
+                flex-direction: column; 
+                align-items: stretch;
+                gap: 10px;
+                padding: 15px 20px;
+            }
+            .search-input-wrapper {
+                order: -1; 
+                width: 100%;
+            }
+            /* Baris bawah (Reset dan Tampilkan) */
+            .bottom-search-row {
+                width: 100%;
+                justify-content: space-between;
+            }
+            .reset-button {
+                flex-grow: 1; 
+            }
+            .display-options {
+                flex-shrink: 0; 
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                border-radius: 0;
+                box-shadow: none;
+            }
+            .category-nav { padding: 10px 15px; }
+            .category-item { min-width: 65px; padding: 8px 5px; }
+            .category-item .icon { font-size: 1.3em; }
+            .category-item .text { font-size: 0.7em; }
+            .sop-item { padding: 12px 15px; }
+            
+            .sop-item .sop-title {
+                font-size: 0.9em; 
+                flex-basis: 85%;
+            }
+            .sop-item .external-link-icon {
+                flex-basis: 15%; 
+                font-size: 0.9em;
+            }
+            
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container" id="mainContent">
+        
+        <div class="header">
+            <img src="https://grandmitra.com/wp-content/uploads/2024/09/gm-1536x328.png" alt="Grand Mitra Logo" class="logo">
+            <div class="title">Master SOP</div>
+        </div>
+
+        <div class="category-nav">
+            <a href="#" class="category-item active" data-category="HRD_GA">
+                <i class="fas fa-users icon"></i>
+                <span class="text">HRD & GA</span>
+            </a>
+            <a href="#" class="category-item" data-category="FIN_ACC">
+                <i class="fas fa-wallet icon"></i>
+                <span class="text">Finance & Akunting</span>
+            </a>
+            <a href="#" class="category-item" data-category="OPS">
+                <i class="fas fa-cogs icon"></i>
+                <span class="text">Operasional</span>
+            </a>
+            <a href="#" class="category-item" data-category="MERCH">
+                <i class="fas fa-box-open icon"></i>
+                <span class="text">Merchandising</span>
+            </a>
+            <a href="#" class="category-item" data-category="PROYEK">
+                <i class="fas fa-hard-hat icon"></i>
+                <span class="text">Proyek</span>
+            </a>
+            <a href="#" class="category-item" data-category="MKT">
+                <i class="fas fa-bullhorn icon"></i>
+                <span class="text">Marketing</span>
+            </a>
+            <a href="#" class="category-item" data-category="VM">
+                <i class="fas fa-store icon"></i>
+                <span class="text">VM</span>
+            </a>
+            <a href="#" class="category-item" data-category="SQ">
+                <i class="fas fa-shield-alt icon"></i>
+                <span class="text">SQ</span>
+            </a>
+            <a href="#" class="category-item" data-category="MEMO">
+                <i class="fas fa-file-alt icon"></i>
+                <span class="text">Memo</span>
+            </a>
+        </div>
+
+        <div class="search-filter-section">
+            <div class="search-input-wrapper">
+                <i class="fas fa-search"></i>
+                <input type="text" class="search-input" id="searchInput" placeholder="Cari SOP berdasarkan judul...">
+            </div>
+            
+            <div class="bottom-search-row">
+                <button class="reset-button" id="resetButton">
+                    <i class="fas fa-redo-alt"></i> Reset
+                </button>
+                <div class="display-options">
+                    <label for="display-count">Tampilkan:</label>
+                    <select id="display-count" class="display-select">
+                        <option value="10">10</option>
+                        <option value="25">25</option>
+                        <option value="50">50</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="sop-list-section">
+            <div class="sop-list-header">Daftar Standard Operating Procedure</div>
+            <div class="sop-items-wrapper" id="sopListContainer">
+                <p style="text-align: center; color: #999; padding: 20px;">Memuat daftar SOP...</p>
+            </div>
+        </div>
+    </div>
+
+    
+    <script>
+        // 1. AUTENTIKASI PASSWORD
+        const CORRECT_PASSWORD = "gmb123"; // <-- GANTI DENGAN PASSWORD PILIHAN ANDA
+        const mainContent = document.getElementById('mainContent');
+
+        function checkPassword() {
+            let enteredPassword = prompt("Masukkan kata sandi untuk mengakses Master SOP:");
+
+            if (enteredPassword === CORRECT_PASSWORD) {
+                mainContent.classList.add('show');
+                renderSOPList(); 
+            } else if (enteredPassword !== null) {
+                alert("Kata sandi salah. Akses ditolak.");
+                checkPassword(); 
+            } 
+        }
+
+        
+        // 2. DUMMY DATA SOP
+        const allSOPData = [
+            // HRD & GA
+            { category: "HRD_GA", code: "SOP-HRD-R001", title: "Perencanaan Tenaga Kerja (Manpower Planning)", filename: "sop-hrd-001.html" },
+            { category: "HRD_GA", code: "SOP-HRD-R002", title: "Analisis & Evaluasi Jabatan (Job Analysis & Evaluation)", filename: "sop-hrd-002.html" },
+            { category: "HRD_GA", code: "SOP-HRD-R003", title: "Permintaan & Pembukaan Lowongan Pekerjaan", filename: "sop-hrd-003.html" },
+            { category: "HRD_GA", code: "SOP-HRD-R004", title: "Proses Rekrutmen & Seleksi Karyawan Baru", filename: "sop-hrd-004.html" },
+            { category: "HRD_GA", code: "SOP-GA-001", title: "Pengelolaan Aset Kantor dan Inventaris", filename: "sop-ga-001.html" },
+            // Finance & Akunting
+            { category: "FIN_ACC", code: "SOP-FIN-A001", title: "Prosedur Pembayaran Invoice Vendor", filename: "sop-fin-001.html" },
+            { category: "FIN_ACC", code: "SOP-FIN-A002", title: "Rekonsiliasi Bank dan Kas Kecil", filename: "sop-fin-002.html" },
+            { category: "FIN_ACC", code: "SOP-ACC-001", title: "Pencatatan Transaksi Harian dan Jurnal Umum", filename: "sop-acc-001.html" },
+            { category: "FIN_ACC", code: "SOP-FIN-A003", title: "Penerbitan Faktur Penjualan", filename: "sop-fin-003.html" },
+            // Operasional
+            { category: "OPS", code: "SOP-OPS-P001", title: "Penanganan Keluhan dan Feedback Pelanggan", filename: "sop-ops-001.html" },
+            { category: "OPS", code: "SOP-OPS-P002", title: "Prosedur Check-in & Check-out Barang Gudang", filename: "sop-ops-002.html" },
+            { category: "OPS", code: "SOP-OPS-P003", title: "Pengawasan Mutu Produk (Quality Control)", filename: "sop-ops-003.html" },
+            // Merchandising
+            { category: "MERCH", code: "SOP-MCH-001", title: "Perencanaan dan Pembelian Produk (Buying Plan)", filename: "sop-mch-001.html" },
+            { category: "MERCH", code: "SOP-MCH-002", title: "Manajemen Harga Jual (Pricing Strategy)", filename: "sop-mch-002.html" },
+            // Proyek
+            { category: "PROYEK", code: "SOP-PRJ-001", title: "Inisiasi dan Perencanaan Proyek Baru", filename: "sop-prj-001.html" },
+            { category: "PROYEK", code: "SOP-PRJ-002", title: "Pengadaan Material Proyek", filename: "sop-prj-002.html" },
+            // Marketing
+            { category: "MKT", code: "SOP-MKT-C001", title: "Pembuatan dan Distribusi Materi Promosi Digital", filename: "sop-mkt-001.html" },
+            { category: "MKT", code: "SOP-MKT-C002", title: "Pelaksanaan Kampanye Iklan Berbayar (Ads Campaign)", filename: "sop-mkt-002.html" },
+            // VM
+            { category: "VM", code: "SOP-VM-001", title: "Standar Display Produk dan Tata Letak Toko", filename: "sop-vm-001.html" },
+            // SQ
+            { category: "SQ", code: "SOP-SQ-001", title: "Audit Kepatuhan Internal (Internal Compliance Audit)", filename: "sop-sq-001.html" },
+            // Memo
+            { category: "MEMO", code: "MEMO-HRD-2024", title: "Memo Kenaikan Tunjangan Transportasi", filename: "memo-hrd-2024.html" },
+            { category: "MEMO", code: "MEMO-FIN-003", title: "Memo Perubahan Prosedur Klaim Reimbursement", filename: "memo-fin-003.html" },
+            { category: "MEMO", code: "MEMO-OPS-005", title: "Memo Jam Operasional Selama Bulan Ramadhan", filename: "memo-ops-005.html" },
+        ];
+
+        let currentCategory = "HRD_GA"; 
+        let currentSearchTerm = "";
+        const sopContainer = document.getElementById('sopListContainer');
+
+        // 3. FUNGSI UTAMA: MENAMPILKAN DAFTAR SOP
+        function renderSOPList() {
+            let filteredSOPs = allSOPData.filter(sop => sop.category === currentCategory);
+
+            if (currentSearchTerm) {
+                const searchLower = currentSearchTerm.toLowerCase();
+                filteredSOPs = filteredSOPs.filter(sop => 
+                    sop.code.toLowerCase().includes(searchLower) || 
+                    sop.title.toLowerCase().includes(searchLower)
+                );
+            }
+
+            if (filteredSOPs.length === 0) {
+                sopContainer.innerHTML = `<p style="text-align: center; color: #999; padding: 20px;">Tidak ada SOP yang ditemukan untuk kategori ini.</p>`;
+                return;
+            }
+
+            // Memastikan link terbuka di tab baru (target="_blank")
+            const sopHTML = filteredSOPs.map(sop => `
+                <a href="${sop.filename}" class="sop-item" target="_blank">
+                    <span class="sop-title"><strong>${sop.code}</strong> - ${sop.title}</span>
+                    <i class="fas fa-external-link-alt external-link-icon"></i>
+                </a>
+            `).join('');
+
+            sopContainer.innerHTML = sopHTML;
+        }
+
+        // 4. EVENT HANDLERS (Navigasi Kategori)
+        document.querySelectorAll('.category-item').forEach(item => {
+            item.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                document.querySelectorAll('.category-item').forEach(nav => nav.classList.remove('active'));
+                this.classList.add('active');
+                
+                currentCategory = this.getAttribute('data-category');
+                renderSOPList();
+            });
+        });
+
+        // 5. EVENT HANDLERS (Pencarian & Reset)
+        document.getElementById('searchInput').addEventListener('keyup', function() {
+            currentSearchTerm = this.value;
+            renderSOPList();
+        });
+
+        document.getElementById('resetButton').addEventListener('click', function() {
+            document.getElementById('searchInput').value = '';
+            currentSearchTerm = "";
+            renderSOPList();
+        });
+
+        // 6. INISIALISASI
+        document.addEventListener('DOMContentLoaded', () => {
+            checkPassword();
+        });
+    </script>
+</body>
+</html>

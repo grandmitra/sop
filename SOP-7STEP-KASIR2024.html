@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOP 7 Step Kasir - Retail Bahan Bangunan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d5aa0;
+            --accent: #e53e3e;
+            --light: #f8f9fa;
+            --dark: #2d3748;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --info: #3182ce;
+            --cashier: #2d5aa0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 70px;
+            margin-right: 20px;
+        }
+        
+        .header-text {
+            flex: 1;
+        }
+        
+        .doc-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .doc-subtitle {
+            font-size: 16px;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        
+        .doc-info {
+            text-align: right;
+        }
+        
+        .doc-details {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            flex-wrap: wrap;
+        }
+        
+        .nav-tab {
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 5px;
+            white-space: nowrap;
+        }
+        
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .nav-tab:hover:not(.active) {
+            background: rgba(26, 54, 93, 0.1);
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .section-title i {
+            margin-right: 12px;
+            font-size: 24px;
+        }
+        
+        .section-title h2 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        /* Content Boxes */
+        .content-box {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .content-box.warning {
+            border-left-color: var(--warning);
+            background: #fff9e6;
+        }
+        
+        .content-box.important {
+            border-left-color: var(--accent);
+            background: #fff4e6;
+        }
+        
+        .content-box.info {
+            border-left-color: var(--info);
+            background: #ebf8ff;
+        }
+        
+        .content-box.success {
+            border-left-color: var(--success);
+            background: #f0fff4;
+        }
+        
+        .content-box.cashier {
+            border-left-color: var(--cashier);
+            background: #e6f0ff;
+        }
+        
+        /* Print Button */
+        .print-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+        
+        .print-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .print-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        .footer-link {
+            color: var(--secondary);
+            text-decoration: none;
+            margin-top: 10px;
+            display: inline-block;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .doc-info {
+                text-align: center;
+                margin-top: 15px;
+            }
+            
+            .nav-tabs {
+                justify-content: center;
+            }
+            
+            .doc-title {
+                font-size: 22px;
+            }
+            
+            .print-container {
+                justify-content: center;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            .nav-tabs, footer, .print-container {
+                display: none;
+            }
+            
+            .content-section {
+                display: block !important;
+                box-shadow: none;
+                margin-bottom: 20px;
+                page-break-inside: avoid;
+            }
+            
+            @page {
+                margin: 1cm;
+            }
+            
+            body {
+                background: white;
+                font-size: 12pt;
+                line-height: 1.4;
+            }
+            
+            .container {
+                max-width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+            
+            header {
+                border-radius: 0;
+                box-shadow: none;
+                margin-bottom: 20px;
+                padding: 15px;
+                border-bottom: 2px solid var(--primary);
+            }
+            
+            .content-section {
+                border-radius: 0;
+                box-shadow: none;
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+            
+            .section-title {
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+            }
+            
+            .content-box {
+                margin: 10px 0;
+                padding: 15px;
+            }
+        }
+
+        /* Step Styles */
+        .step-container {
+            margin: 30px 0;
+        }
+        
+        .step-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--cashier);
+            transition: transform 0.3s ease;
+        }
+        
+        .step-card:hover {
+            transform: translateX(5px);
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .step-number {
+            background: var(--cashier);
+            color: white;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 20px;
+        }
+        
+        .step-content {
+            line-height: 1.8;
+        }
+        
+        .script-box {
+            background: #f8f9fa;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-style: italic;
+            line-height: 1.7;
+            border-left: 4px solid var(--success);
+        }
+        
+        .procedure-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .procedure-table th {
+            background: var(--primary);
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .procedure-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .procedure-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .checklist {
+            margin: 15px 0;
+        }
+        
+        .checklist-item {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            padding: 8px 0;
+        }
+        
+        .checklist-icon {
+            color: var(--success);
+            margin-right: 10px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="https://grandmitra.com/wp-content/uploads/2024/09/gm-1536x328.png" alt="GrandMitra Logo" class="logo">
+                <div class="header-text">
+                    <h1 class="doc-title">WORK INSTRUCTIONS</h1>
+                    <p class="doc-subtitle">7 LANGKAH KASIR - RETAIL BAHAN BANGUNAN</p>
+                </div>
+            </div>
+            <div class="doc-info">
+                <p class="doc-details"><strong>No. Dokumen:</strong> SOP-7STEP-KASIR/2024</p>
+                <p class="doc-details"><strong>Tgl Berlaku:</strong> 2024</p>
+                <p class="doc-details"><strong>Update:</strong> -</p>
+                <p class="doc-details"><strong>Halaman:</strong> 1/1</p>
+            </div>
+        </header>
+        
+        <!-- Tombol Cetak -->
+        <div class="print-container">
+            <button class="print-btn" onclick="printDocument()">
+                <i class="fas fa-print"></i>
+                Cetak Dokumen
+            </button>
+        </div>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-target="step1"><i class="fas fa-1"></i> STEP 1</div>
+            <div class="nav-tab" data-target="step2"><i class="fas fa-2"></i> STEP 2</div>
+            <div class="nav-tab" data-target="step3"><i class="fas fa-3"></i> STEP 3</div>
+            <div class="nav-tab" data-target="step4"><i class="fas fa-4"></i> STEP 4</div>
+            <div class="nav-tab" data-target="step5"><i class="fas fa-5"></i> STEP 5</div>
+            <div class="nav-tab" data-target="step6"><i class="fas fa-6"></i> STEP 6</div>
+            <div class="nav-tab" data-target="step7"><i class="fas fa-7"></i> STEP 7</div>
+            <div class="nav-tab" data-target="tambahan"><i class="fas fa-clipboard-check"></i> TAMBAHAN</div>
+        </div>
+        
+        <!-- STEP 1 SECTION -->
+        <div id="step1" class="content-section active">
+            <div class="section-title">
+                <i class="fas fa-1"></i>
+                <h2>STEP 1 - SAMBUTAN DAN GREETING</h2>
+            </div>
+            
+            <table class="procedure-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Urutan Prosedur</th>
+                        <th>Pelaksana</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1</td>
+                        <td>Melayani customer dengan ramah dan sopan (7 step kasir)</td>
+                        <td>KASIR</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="step-container">
+                <div class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Sambutan dan Greeting Customer</div>
+                    </div>
+                    <div class="step-content">
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <div class="checklist-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>Tersenyum dan selalu kontak mata saat customer datang menghampiri</div>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>Menyilangkan tangan kanan di dada kiri dengan sedikit menunduk sambil ucapkan salam</div>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>Memperkenalkan diri, dan menawarkan bantuan, sambil meraih barang yang dibeli customer</div>
+                            </div>
+                        </div>
+                        
+                        <div class="script-box">
+                            <strong>Script untuk Customer Belum Dikenal:</strong><br><br>
+                            "Selamat …….(sesuai dengan periode waktu salam)<br>
+                            Pak / Bu, Saya ………..(sebutkan nama kasir), mari saya bantu"<br>
+                            (sambil meraih barang belanjaan customer)
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- STEP 2 SECTION -->
+        <div id="step2" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-2"></i>
+                <h2>STEP 2 - KONFIRMASI MEMBER</h2>
+            </div>
+            
+            <table class="procedure-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Urutan Prosedur</th>
+                        <th>Pelaksana</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>2</td>
+                        <td>Menanyakan member Grand Mitra Bangunan ke customer, sebelum dilakukan scan transaksi di POS</td>
+                        <td>KASIR</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="step-container">
+                <div class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Konfirmasi dan Penawaran Member</div>
+                    </div>
+                    <div class="step-content">
+                        <div class="script-box">
+                            <strong>Konfirmasi Member:</strong><br><br>
+                            "Bpk / Ibu punya member Grand Mitra Bangunan?"<br>
+                            <em>(Jika ada: Terima dengan dua tangan)</em>
+                        </div>
+                        
+                        <div class="content-box info">
+                            <p><i class="fas fa-info-circle"></i> <strong>Penawaran Member Baru:</strong></p>
+                            <p>Jika tidak ada member, tawarkan pembuatan Member Grand Mitra Bangunan dengan menyebutkan benefitnya:</p>
+                            <ul style="margin-left: 20px; margin-top: 10px;">
+                                <li>Discount member 2% all item (kecuali item promo)</li>
+                                <li>Informasi promo bulanan</li>
+                                <li>Gratis pembuatan member untuk belanja 1 juta</li>
+                                <li>Registrasi Rp 50.000 (jika tidak memenuhi syarat gratis)</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="content-box important">
+                            <p><i class="fas fa-users"></i> <strong>Kondisi Antrian:</strong></p>
+                            <ul style="margin-left: 20px;">
+                                <li><strong>3 customer atau kurang:</strong> Jelaskan benefit member secara detail</li>
+                                <li><strong>4 customer atau lebih:</strong> Langsung arahkan ke customer service</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="script-box">
+                            <strong>Script Penanganan:</strong><br><br>
+                            "Silahkan Bpk/ Ibu ke customer service untuk pembuatannya"<br>
+                            <em>(Jika customer tertarik dan setuju buat member)</em>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- STEP 3 SECTION -->
+        <div id="step3" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-3"></i>
+                <h2>STEP 3 - KONFIRMASI METODE PEMBAYARAN</h2>
+            </div>
+            
+            <table class="procedure-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Urutan Prosedur</th>
+                        <th>Pelaksana</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>3</td>
+                        <td>Menanyakan metode pembayaran customer (Cash/Debit/Credit Card)</td>
+                        <td>KASIR</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="step-container">
+                <div class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Konfirmasi Metode Pembayaran</div>
+                    </div>
+                    <div class="step-content">
+                        <p>Melanjutkan pertanyaan untuk pembayaran customer melalui:</p>
+                        <ul style="margin-left: 20px; margin-top: 10px;">
+                            <li><strong>Cash</strong></li>
+                            <li><strong>Debit Card</strong></li>
+                            <li><strong>Credit Card</strong></li>
+                        </ul>
+                        
+                        <div class="content-box info">
+                            <p><i class="fas fa-info-circle"></i> <strong>Catatan:</strong> Jika ada promo kartu kredit, lanjutkan dengan penawaran promo sebelum scan item dilakukan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- STEP 4 SECTION -->
+        <div id="step4" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-4"></i>
+                <h2>STEP 4 - PENAWARAN PROMO KARTU KREDIT</h2>
+            </div>
+            
+            <table class="procedure-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Urutan Prosedur</th>
+                        <th>Pelaksana</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>4</td>
+                        <td>Menawarkan promo kartu kredit yang sedang berlangsung</td>
+                        <td>KASIR</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="step-container">
+                <div class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">4</div>
+                        <div class="step-title">Penawaran Promo Kartu Kredit</div>
+                    </div>
+                    <div class="step-content">
+                        <div class="script-box">
+                            <strong>Script Promo Kartu Kredit:</strong><br><br>
+                            "Bpk / Ibu punya kartu kredit......(bank penerbit),<br>
+                            bisa dapat ......(sesuai dengan mekanisme marketing misal discount, cashback)"
+                        </div>
+                        
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <div class="checklist-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div><strong>Jika ada:</strong> Terima dengan dua tangan, scan item dan transaksikan</div>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div><strong>Jika tidak ada:</strong> Lanjutkan transaksi sesuai SOP Transaksi Tunai / Kredit</div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-box warning">
+                            <p><i class="fas fa-clock"></i> <strong>Timing Penting:</strong> Penawaran promo kartu kredit dilakukan <strong>sebelum scan item</strong> dimulai.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- STEP 5 SECTION -->
+        <div id="step5" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-5"></i>
+                <h2>STEP 5 - KONFIRMASI ITEM & UPSELLING</h2>
+            </div>
+            
+            <table class="procedure-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Urutan Prosedur</th>
+                        <th>Pelaksana</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>5</td>
+                        <td>Konfirmasi jumlah item yang dibeli customer dan tawarkan upselling</td>
+                        <td>KASIR</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="step-container">
+                <div class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">5</div>
+                        <div class="step-title">Konfirmasi Item & Upselling</div>
+                    </div>
+                    <div class="step-content">
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <div class="checklist-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>Konfirmasi jumlah item yang dibeli customer apakah sesuai dengan yang tertera pada monitor kasir</div>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>Lakukan setelah semua barang yang dibeli terinput di POS</div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-box success">
+                            <p><i class="fas fa-chart-line"></i> <strong>Upselling Opportunity:</strong></p>
+                            <p>Jika ada promo point dengan kelipatan belanja, tawarkan tambahan item belanja untuk mendapatkan point:</p>
+                        </div>
+                        
+                        <div class="script-box">
+                            <strong>Script Upselling:</strong><br><br>
+                            "Bpk / ibu bisa menambah item belanja menjadi Rp……… (dibulatkan sesuai dengan promo)<br>
+                            akan mendapatkan satu……… (point/stamp/voucher/dll)"
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- STEP 6 SECTION -->
+        <div id="step6" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-6"></i>
+                <h2>STEP 6 - PROSES PEMBAYARAN</h2>
+            </div>
+            
+            <table class="procedure-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Urutan Prosedur</th>
+                        <th>Pelaksana</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>6</td>
+                        <td>Proses pembayaran dan konfirmasi nominal</td>
+                        <td>KASIR</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="step-container">
+                <div class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">6</div>
+                        <div class="step-title">Proses Pembayaran</div>
+                    </div>
+                    <div class="step-content">
+                        <div class="script-box">
+                            <strong>Sebutkan Total Transaksi:</strong><br><br>
+                            "Total transaksi......(sebutkan jumlah valuenya)"
+                        </div>
+                        
+                        <div class="content-box">
+                            <h4 style="color: var(--primary); margin-bottom: 10px;">Pembayaran Tunai:</h4>
+                            <div class="checklist">
+                                <div class="checklist-item">
+                                    <div class="checklist-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div>Terima uang customer dengan dua tangan</div>
+                                </div>
+                                <div class="checklist-item">
+                                    <div class="checklist-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div>Hitung jumlah uang yang diterima</div>
+                                </div>
+                                <div class="checklist-item">
+                                    <div class="checklist-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div>Sebutkan total nilainya: "Uangnya senilai ......"</div>
+                                </div>
+                                <div class="checklist-item">
+                                    <div class="checklist-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div>Cek keaslian uang menggunakan money detector</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-box">
+                            <h4 style="color: var(--primary); margin-bottom: 10px;">Pembayaran Kartu Kredit/Debit:</h4>
+                            <div class="checklist">
+                                <div class="checklist-item">
+                                    <div class="checklist-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div>Terima kartu kredit/debit customer dengan dua tangan</div>
+                                </div>
+                                <div class="checklist-item">
+                                    <div class="checklist-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div>Swipe di EDC sambil menyebutkan total yang diinput</div>
+                                </div>
+                                <div class="checklist-item">
+                                    <div class="checklist-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div>Minta PIN/tanda tangan customer</div>
+                                </div>
+                            </div>
+                            
+                            <div class="script-box" style="margin-top: 15px;">
+                                "Total Rp......(sesuai dengan yang ada di POS)<br>
+                                silahkan tanda tangan slip (untuk Credit Card)<br>
+                                silahkan PIN (untuk Debit Card)"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- STEP 7 SECTION -->
+        <div id="step7" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-7"></i>
+                <h2>STEP 7 - AKHIR TRANSAKSI</h2>
+            </div>
+            
+            <table class="procedure-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Urutan Prosedur</th>
+                        <th>Pelaksana</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>7</td>
+                        <td>Akhir transaksi dan penyerahan dokumen</td>
+                        <td>KASIR</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="step-container">
+                <div class="step-card">
+                    <div class="step-header">
+                        <div class="step-number">7</div>
+                        <div class="step-title">Akhir Transaksi</div>
+                    </div>
+                    <div class="step-content">
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <div class="checklist-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div>Cetak nota/invoice</div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-box">
+                            <h4 style="color: var(--primary); margin-bottom: 10px;">Transaksi Tunai/Debit:</h4>
+                            <div class="checklist">
+                                <div class="checklist-item">
+                                    <div class="checklist-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div>Serahkan nota/invoice dan uang kembalian (jika ada) serta debit card customer</div>
+                                </div>
+                            </div>
+                            
+                            <div class="script-box">
+                                "Bpk/ibu silahkan ke pick up checker untuk konfirmasi pengambilan barang<br>
+                                (jika ada pembelian barang non floor),<br>
+                                Terimakasih (dengan tangan kanan di dada kiri)<br>
+                                Kami Tunggu Kedatangannya Kembali"
+                            </div>
+                        </div>
+                        
+                        <div class="content-box">
+                            <h4 style="color: var(--primary); margin-bottom: 10px;">Transaksi Credit Card:</h4>
+                            <div class="checklist">
+                                <div class="checklist-item">
+                                    <div class="checklist-icon">
+                                        <i class="fas fa-check-circle"></i>
+                                    </div>
+                                    <div>Serahkan nota/invoice, struk dan kartu kredit dengan dua tangan</div>
+                                </div>
+                            </div>
+                            
+                            <div class="script-box">
+                                "Bpk/ibu......(sebutkan nama sesuai dengan kartu kredit)<br>
+                                silahkan ke Pick up checker untuk konfirmasi pengambilan barang<br>
+                                (jika ada pembelian non floor),<br>
+                                Terimakasih (dengan tangan kanan di dada kiri)<br>
+                                Kami Tunggu Kedatangannya Kembali"
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TAMBAHAN SECTION -->
+        <div id="tambahan" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-clipboard-check"></i>
+                <h2>PROSEDUR TAMBAHAN</h2>
+            </div>
+            
+            <table class="procedure-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Urutan Prosedur</th>
+                        <th>Pelaksana</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>-</td>
+                        <td>Prosedur tambahan untuk kelengkapan pelayanan</td>
+                        <td>KASIR</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="step-container">
+                <div class="step-card">
+                    <div class="step-header">
+                        <div class="step-number"><i class="fas fa-plus"></i></div>
+                        <div class="step-title">Prosedur Tambahan</div>
+                    </div>
+                    <div class="step-content">
+                        <div class="checklist">
+                            <div class="checklist-item">
+                                <div class="checklist-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div><strong>Periksa barang</strong> yang di input dengan teliti kode QRcode/Barcode dan item barangnya sesuai</div>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div><strong>Memberitahukan nominal</strong> yang harus dibayar sesuai yang tertera pada system</div>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div><strong>Menyebutkan jumlah uang</strong> yang diterima dari pelanggan apabila pembayaran cash, kemudian Mengecek keaslian uang menggunakan money detector</div>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div><strong>Tanyakan</strong> apakah penjualan barang akan dibawa atau dikirim</div>
+                            </div>
+                            <div class="checklist-item">
+                                <div class="checklist-icon">
+                                    <i class="fas fa-check-circle"></i>
+                                </div>
+                                <div><strong>Jika barang dikirim,</strong> arahkan customer ke customer service untuk mengetahui prosedur pengiriman barang</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-box important">
+                <p><i class="fas fa-lightbulb"></i> <strong>Tips Pelayanan:</strong> Selalu utamakan keramahan, ketelitian, dan profesionalisme dalam melayani setiap customer.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2024 PT GrandMitra - Retail Bahan Bangunan. All rights reserved.</p>
+            <p>Dokumen SOP-7STEP-KASIR/2024 | Update: -</p>
+            <p>Jl. Meruya Selatan No.19, Jakarta Barat | Telp: (021) 584 1404 / 5890 7754 | Email: renotop.ho@gmail.com</p>
+            <a href="https://grandmitra.com/" class="footer-link" target="_blank">https://grandmitra.com/</a>
+        </footer>
+    </div>
+
+    <script>
+        // Navigation Tabs
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.nav-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all content sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show selected content section
+                const targetId = this.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+        
+        // Print Function
+        function printDocument() {
+            window.print();
+        }
+    </script>
+</body>
+</html>

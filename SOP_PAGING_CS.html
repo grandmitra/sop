@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOP Standard Paging CS - Retail Bahan Bangunan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d5aa0;
+            --accent: #e53e3e;
+            --light: #f8f9fa;
+            --dark: #2d3748;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --info: #3182ce;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 70px;
+            margin-right: 20px;
+        }
+        
+        .header-text {
+            flex: 1;
+        }
+        
+        .doc-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .doc-subtitle {
+            font-size: 16px;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        
+        .doc-info {
+            text-align: right;
+        }
+        
+        .doc-details {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            flex-wrap: wrap;
+            overflow-x: auto;
+        }
+        
+        .nav-tab {
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .nav-tab:hover:not(.active) {
+            background: rgba(26, 54, 93, 0.1);
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .section-title i {
+            margin-right: 12px;
+            font-size: 24px;
+        }
+        
+        .section-title h2 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        /* Content Boxes */
+        .content-box {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .content-box.warning {
+            border-left-color: var(--warning);
+            background: #fff9e6;
+        }
+        
+        .content-box.important {
+            border-left-color: var(--accent);
+            background: #fff4e6;
+        }
+        
+        .content-box.info {
+            border-left-color: var(--info);
+            background: #ebf8ff;
+        }
+        
+        .content-box.success {
+            border-left-color: var(--success);
+            background: #f0fff4;
+        }
+        
+        /* Print Button */
+        .print-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+        
+        .print-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .print-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        .footer-link {
+            color: var(--secondary);
+            text-decoration: none;
+            margin-top: 10px;
+            display: inline-block;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .doc-info {
+                text-align: center;
+                margin-top: 15px;
+            }
+            
+            .nav-tabs {
+                justify-content: flex-start;
+            }
+            
+            .doc-title {
+                font-size: 22px;
+            }
+            
+            .print-container {
+                justify-content: center;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            .nav-tabs, footer, .print-container {
+                display: none;
+            }
+            
+            .content-section {
+                display: block !important;
+                box-shadow: none;
+                margin-bottom: 20px;
+                page-break-inside: avoid;
+            }
+            
+            @page {
+                margin: 1cm;
+            }
+            
+            body {
+                background: white;
+                font-size: 12pt;
+                line-height: 1.4;
+            }
+            
+            .container {
+                max-width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+            
+            header {
+                border-radius: 0;
+                box-shadow: none;
+                margin-bottom: 20px;
+                padding: 15px;
+                border-bottom: 2px solid var(--primary);
+            }
+            
+            .content-section {
+                border-radius: 0;
+                box-shadow: none;
+                padding: 15px;
+                margin-bottom: 15px;
+            }
+            
+            .section-title {
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+            }
+            
+            .content-box {
+                margin: 10px 0;
+                padding: 15px;
+            }
+        }
+
+        /* Paging Styles */
+        .paging-container {
+            margin: 25px 0;
+        }
+        
+        .paging-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-left: 5px solid var(--info);
+        }
+        
+        .paging-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eaeaea;
+        }
+        
+        .paging-icon {
+            font-size: 28px;
+            color: var(--info);
+            margin-right: 15px;
+            width: 50px;
+            height: 50px;
+            background: #ebf8ff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .paging-title {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 20px;
+        }
+        
+        .paging-content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 15px 0;
+            font-family: 'Inter', sans-serif;
+            line-height: 1.8;
+        }
+        
+        .paging-script {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+            font-style: italic;
+            line-height: 1.7;
+        }
+        
+        .procedure-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .procedure-table th {
+            background: var(--primary);
+            color: white;
+            padding: 12px 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .procedure-table td {
+            padding: 12px 15px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+        
+        .procedure-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .code-list {
+            background: #f7fafc;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        
+        .code-item {
+            display: flex;
+            margin-bottom: 8px;
+            padding: 5px 0;
+        }
+        
+        .code-name {
+            font-weight: 600;
+            color: var(--primary);
+            min-width: 180px;
+        }
+        
+        .note-box {
+            background: #fffaf0;
+            border: 1px solid #fed7aa;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="https://grandmitra.com/wp-content/uploads/2024/09/gm-1536x328.png" alt="GrandMitra Logo" class="logo">
+                <div class="header-text">
+                    <h1 class="doc-title">WORK INSTRUCTIONS</h1>
+                    <p class="doc-subtitle">STANDAR PAGING CUSTOMER SERVICE - RETAIL BAHAN BANGUNAN</p>
+                </div>
+            </div>
+            <div class="doc-info">
+                <p class="doc-details"><strong>No. Dokumen:</strong> SOP-PAGING-CS/2024</p>
+                <p class="doc-details"><strong>Tgl Berlaku:</strong> 2024</p>
+                <p class="doc-details"><strong>Update:</strong> -</p>
+                <p class="doc-details"><strong>Halaman:</strong> 1/1</p>
+            </div>
+        </header>
+        
+        <!-- Tombol Cetak -->
+        <div class="print-container">
+            <button class="print-btn" onclick="printDocument()">
+                <i class="fas fa-print"></i>
+                Cetak Dokumen
+            </button>
+        </div>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-target="prosedur-umum"><i class="fas fa-list-alt"></i> PROSEDUR UMUM</div>
+            <div class="nav-tab" data-target="panggilan-customer"><i class="fas fa-user-friends"></i> PANGGILAN CUSTOMER</div>
+            <div class="nav-tab" data-target="anak-hilang"><i class="fas fa-child"></i> ANAK HILANG</div>
+            <div class="nav-tab" data-target="paging-karyawan"><i class="fas fa-users"></i> PANGGILAN KARYAWAN</div>
+            <div class="nav-tab" data-target="operasional"><i class="fas fa-store"></i> OPERASIONAL TOKO</div>
+            <div class="nav-tab" data-target="paging-member"><i class="fas fa-id-card"></i> PAGING MEMBER</div>
+            <div class="nav-tab" data-target="kendaraan"><i class="fas fa-motorcycle"></i> KENDARAAN</div>
+            <div class="nav-tab" data-target="technical"><i class="fas fa-cogs"></i> TECHNICAL PROBLEM</div>
+            <div class="nav-tab" data-target="keamanan"><i class="fas fa-shield-alt"></i> KEAMANAN</div>
+            <div class="nav-tab" data-target="promo"><i class="fas fa-bullhorn"></i> PROMO</div>
+            <div class="nav-tab" data-target="kenyamanan"><i class="fas fa-comfort"></i> KENYAMANAN</div>
+            <div class="nav-tab" data-target="demo-produk"><i class="fas fa-desktop"></i> DEMO PRODUK</div>
+        </div>
+        
+        <!-- PROSEDUR UMUM SECTION -->
+        <div id="prosedur-umum" class="content-section active">
+            <div class="section-title">
+                <i class="fas fa-list-alt"></i>
+                <h2>PROSEDUR UMUM PAGING</h2>
+            </div>
+            
+            <table class="procedure-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Urutan Prosedur</th>
+                        <th>Pelaksana</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1.</td>
+                        <td>CS menerima laporan untuk pemanggilan customer</td>
+                        <td>User</td>
+                    </tr>
+                    <tr>
+                        <td>2.</td>
+                        <td>
+                            - Mencatat identitas pada log book untuk pemanggilan dengan paging<br>
+                            - Bacakan paging sesuai dengan standar paging yang telah ditentukan
+                        </td>
+                        <td>CS</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="content-box info">
+                <p><i class="fas fa-info-circle"></i> <strong>Standar Pembukaan Paging:</strong> Selalu gunakan salam sesuai waktu (Selamat pagi/siang/sore/malam...) di awal setiap paging.</p>
+            </div>
+            
+            <div class="content-box important">
+                <p><i class="fas fa-clipboard-check"></i> <strong>Dokumentasi Wajib:</strong> Setiap paging harus dicatat dalam log book dengan identitas lengkap sebelum disampaikan.</p>
+            </div>
+        </div>
+        
+        <!-- PANGGILAN CUSTOMER SECTION -->
+        <div id="panggilan-customer" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-user-friends"></i>
+                <h2>PAGING PANGGILAN CUSTOMER</h2>
+            </div>
+            
+            <table class="procedure-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Urutan Prosedur</th>
+                        <th>Pelaksana</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>-</td>
+                        <td>Adanya permintaan customer untuk pemanggilan keluarganya</td>
+                        <td>CS</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="paging-container">
+                <div class="paging-card">
+                    <div class="paging-header">
+                        <div class="paging-icon">
+                            <i class="fas fa-user-friends"></i>
+                        </div>
+                        <div class="paging-title">Script Paging Panggilan Customer</div>
+                    </div>
+                    <div class="paging-script">
+                        "Selamat pagi/siang/sore/malam...<br><br>
+                        Mohon perhatian pada pengunjung Grand Mitra Bangunan ...... (sebutkan nama lokasi toko),<br>
+                        atas nama Bpk/Ibu/Sdr...... (sebut nama dipanggil), dari...... (alamat),<br>
+                        saat ini Bpk/Ibu/Sdr...... (sebut nama yang memanggil), sedang menunggu anda di Customer Service Counter Kami."
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ANAK HILANG SECTION -->
+        <div id="anak-hilang" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-child"></i>
+                <h2>PAGING PEMANGGILAN ANAK HILANG</h2>
+            </div>
+            
+            <table class="procedure-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Urutan Prosedur</th>
+                        <th>Pelaksana</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>-</td>
+                        <td>Dibaca ketika adanya penemuan anak yang terpisah dari orang tua/keluarga, dan mendapat laporan dari security</td>
+                        <td>CS</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="paging-container">
+                <div class="paging-card">
+                    <div class="paging-header">
+                        <div class="paging-icon">
+                            <i class="fas fa-child"></i>
+                        </div>
+                        <div class="paging-title">Script Paging Anak Hilang</div>
+                    </div>
+                    <div class="paging-script">
+                        "Selamat pagi/siang/sore/malam...<br><br>
+                        Pelanggan setia Grand Mitra Bangunan ...... (sebutkan nama lokasi toko),<br>
+                        Bahwa telah ditemukan seorang anak laki/perempuan (pilih salah satu):<br><br>
+                        - Nama anak: ...... (tanyakan kepada anak)<br>
+                        - Usia: ...... (tanyakan kepada anak/perkirakan)<br>
+                        - Nama Orang Tua: ...... (tanyakan kepada anak)<br>
+                        - Memakai baju: ...... (kemeja/Kaos & motif/warna)<br>
+                        - Memakai alas kaki: ...... (sepatu/sandal & motif/warna)<br>
+                        - Alamat: ...... (jika anak mengetahui)<br><br>
+                        Bagi anda yang telah terpisah dengan putra/putri anda, dapat menghubungi customer service kami.<br><br>
+                        Demikian informasi dari kami, terima kasih dan silahkan melanjutkan aktifitas berbelanja anda."
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-box warning">
+                <p><i class="fas fa-exclamation-triangle"></i> <strong>Penting:</strong> Pastikan untuk menanyakan informasi dengan sopan kepada anak dan mencatat semua detail yang diberikan.</p>
+            </div>
+        </div>
+        
+        <!-- PANGGILAN KARYAWAN SECTION -->
+        <div id="paging-karyawan" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-users"></i>
+                <h2>PAGING PANGGILAN KARYAWAN</h2>
+            </div>
+            
+            <table class="procedure-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Urutan Prosedur</th>
+                        <th>Pelaksana</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>-</td>
+                        <td>Pemanggilan karyawan untuk keperluan operasional</td>
+                        <td>CS</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="paging-container">
+                <div class="paging-card">
+                    <div class="paging-header">
+                        <div class="paging-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="paging-title">Script Paging Karyawan</div>
+                    </div>
+                    <div class="paging-script">
+                        "Selamat pagi/siang/sore/malam kepada rekan kerja<br><br>
+                        Kami informasikan (kode staff) Delta (Kode Area ditunggu kedatangannya)<br>
+                        Terimakasih"
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-box">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Contoh Paging:</h3>
+                <div class="paging-script">
+                    "Kami informasikan DSM 01 delta customer service, terimakasih"<br>
+                    "Kami informasikan SM01 delta kasir, terimakasih"
+                </div>
+            </div>
+            
+            <div class="code-list">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Kode Staff:</h3>
+                <div class="code-item">
+                    <div class="code-name">Store Manager</div>
+                    <div class="code-desc">SM01</div>
+                </div>
+                <div class="code-item">
+                    <div class="code-name">Deputy SM</div>
+                    <div class="code-desc">DSM01, 02, dst</div>
+                </div>
+                <div class="code-item">
+                    <div class="code-name">Kadiv</div>
+                    <div class="code-desc">K01, 02, dst</div>
+                </div>
+                <div class="code-item">
+                    <div class="code-name">Stock Control</div>
+                    <div class="code-desc">SC01, 02, 03 dst</div>
+                </div>
+                <div class="code-item">
+                    <div class="code-name">Kasir</div>
+                    <div class="code-desc">KS01, 02, 03 dst</div>
+                </div>
+                <div class="code-item">
+                    <div class="code-name">Customer Service</div>
+                    <div class="code-desc">CS01, 02, 03 dst</div>
+                </div>
+                <div class="code-item">
+                    <div class="code-name">Checker</div>
+                    <div class="code-desc">CK01, 02, 03 dst</div>
+                </div>
+                <div class="code-item">
+                    <div class="code-name">Admin</div>
+                    <div class="code-desc">A01, 02, 03 dst</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- OPERASIONAL TOKO SECTION -->
+        <div id="operasional" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-store"></i>
+                <h2>PAGING OPERASIONAL TOKO</h2>
+            </div>
+            
+            <!-- Paging Buka Toko -->
+            <div class="paging-card">
+                <div class="paging-header">
+                    <div class="paging-icon">
+                        <i class="fas fa-door-open"></i>
+                    </div>
+                    <div class="paging-title">Paging Sebelum Buka Toko</div>
+                </div>
+                <div class="paging-script">
+                    "Selamat Pagi kepada seluruh rekan kerja Grand Mitra Bangunan<br><br>
+                    Beberapa saat lagi toko akan segera dibuka untuk umum<br>
+                    Pastikan kita siap dan rapih dengan segala atribut yang benar.<br>
+                    Jagalah Kebersihan barang dan area kerja. Persiapkan diri Kita di departemen masing-masing<br>
+                    Berikan Service terbaik Kita untuk hari ini.<br>
+                    Sambut dan berikan pelayanan pelanggan yang terbaik untuk hari ini terimakasih dan selamat bekerja"
+                </div>
+            </div>
+            
+            <!-- Paging Tutup Toko -->
+            <div class="paging-card">
+                <div class="paging-header">
+                    <div class="paging-icon">
+                        <i class="fas fa-door-closed"></i>
+                    </div>
+                    <div class="paging-title">Paging Tutup Toko</div>
+                </div>
+                <div class="paging-script">
+                    "Selamat Malam kepada Pelanggan Setia Grand Mitra Bangunan<br><br>
+                    Kami informasikan bahwa beberapa saat lagi toko akan segera ditutup untuk umum<br>
+                    Bagi Anda yang belum menyelesaikan transaksi belanja, kami persilahkan menuju kasir kami yang berada di pintu utama<br>
+                    Terima kasih atas perhatian dan kunjungan anda, kami menantikan kunjungan anda kembali<br>
+                    Selamat malam dan terimakasih"
+                </div>
+            </div>
+            
+            <!-- Paging Akhir Hari -->
+            <div class="paging-card">
+                <div class="paging-header">
+                    <div class="paging-icon">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <div class="paging-title">Paging Akhir Hari</div>
+                </div>
+                <div class="paging-script">
+                    "Selamat Malam kepada seluruh rekan kerja Grand Mitra Bangunan<br><br>
+                    Aktifitas hari ini akan segera berakhir<br>
+                    Terimakasih atas kerja keras dan service yang telah diberikan kepada customer hari ini.<br>
+                    Mari Kita lakukan perapihan di departemen masing-masing<br>
+                    Seluruh divisi harap memastikan proses closing berjalan dengan baik. Kita bisa memberikan pelayanan yang lebih optimal untuk esok hari"
+                </div>
+            </div>
+        </div>
+
+        <!-- PAGING MEMBER SECTION -->
+        <div id="paging-member" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-id-card"></i>
+                <h2>PAGING MEMBER</h2>
+            </div>
+            
+            <table class="procedure-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Urutan Prosedur</th>
+                        <th>Pelaksana</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>-</td>
+                        <td>Promosi keanggotaan member Grand Mitra Bangunan</td>
+                        <td>CS</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="paging-container">
+                <div class="paging-card">
+                    <div class="paging-header">
+                        <div class="paging-icon">
+                            <i class="fas fa-id-card"></i>
+                        </div>
+                        <div class="paging-title">Script Paging Member</div>
+                    </div>
+                    <div class="paging-script">
+                        "Selamat pagi/siang/sore/malam... Pelanggan Setia Grand Mitra Bangunan<br><br>
+                        Untuk Melengkapi Kemudahan dan keuntungan anda dalam berbelanja, Milikilah kartu keanggotaan Grand Mitra Bangunan.<br>
+                        Dapatkan Point Rewards untuk setiap transaksi kelipatan seratus ribu rupiah serta pilihan barang dengan harga khusus.<br><br>
+                        Tukarkan point anda dengan pilihan produk menarik dan voucher yang tersedia.<br><br>
+                        Keuntungan Lain untuk fasilitas penggiriman, info promo dan keikutsertaan dalam acara kami juga bisa anda dapatkan.<br><br>
+                        Bagi anda para rekan kerja professional, nikmati penawaran khusus uang kembali / cashback dengan menjadi member professional.<br><br>
+                        Keterangan lebih lanjut, silahkan menghubungi customer service kami.<br>
+                        Terimakasih atas perhatiannya dan selamat menikmati aktifitas belanja anda."
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KENDARAAN SECTION -->
+        <div id="kendaraan" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-motorcycle"></i>
+                <h2>PAGING KENDARAAN BERMOTOR</h2>
+            </div>
+            
+            <table class="procedure-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Urutan Prosedur</th>
+                        <th>Pelaksana</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>-</td>
+                        <td>Mendapat pemberitahuan tentang kondisi kendaraan yang diparkir dari security atau customer</td>
+                        <td>CS</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="paging-container">
+                <div class="paging-card">
+                    <div class="paging-header">
+                        <div class="paging-icon">
+                            <i class="fas fa-motorcycle"></i>
+                        </div>
+                        <div class="paging-title">Script Paging Kendaraan Bermotor</div>
+                    </div>
+                    <div class="paging-script">
+                        "Selamat pagi/siang/sore/malam...<br><br>
+                        Pelanggan setia Grand Mitra Bangunan ...... (sebutkan nama lokasi toko),<br>
+                        Mohon perhatiannya, bagi anda pemilik kendaraan:<br><br>
+                        - Dengan nomor polisi: ......<br>
+                        - Jenis: ......<br>
+                        - Warna: ......<br><br>
+                        Untuk dapat memeriksa kendaraan anda, karena kendaraan anda dalam keadaan ......<br>
+                        (lampu menyala/kendaraan tidak terkunci/ jendela terbuka/ menghalangi kendaraan lain/ alarm menyala/ dll)<br><br>
+                        Demikian informasi dari kami, terima kasih dan silahkan melanjutkan aktifitas berbelanja kembali."
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- TECHNICAL PROBLEM SECTION -->
+        <div id="technical" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-cogs"></i>
+                <h2>PAGING TECHNICAL PROBLEM</h2>
+            </div>
+            
+            <table class="procedure-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Urutan Prosedur</th>
+                        <th>Pelaksana</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>-</td>
+                        <td>Mendapat pemberitahuan tentang adanya Gempa, Kebakaran, Ancaman Bom</td>
+                        <td>CS</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="paging-container">
+                <div class="paging-card">
+                    <div class="paging-header">
+                        <div class="paging-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div class="paging-title">Script Paging Technical Problem</div>
+                    </div>
+                    <div class="paging-script">
+                        "Selamat pagi/siang/sore/malam pelanggan setia Grand Mitra Bangunan.....<br><br>
+                        Kami mohon maaf bahwa saat ini toko kami sedang mengalami gangguan teknis,<br>
+                        Staff kami akan membantu anda untuk meningkatkan area toko melalui pintu utama/pintu darurat dengan tenang.<br><br>
+                        Demikian informasi dari kami terimakasih atas perhatiannya."
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-box important">
+                <p><i class="fas fa-exclamation-circle"></i> <strong>Prosedur Darurat:</strong> Dalam situasi darurat, utamakan keselamatan customer dan karyawan. Gunakan nada suara yang tenang dan meyakinkan.</p>
+            </div>
+        </div>
+
+        <!-- KEAMANAN SECTION -->
+        <div id="keamanan" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-shield-alt"></i>
+                <h2>PAGING KEAMANAN CUSTOMER</h2>
+            </div>
+            
+            <table class="procedure-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Urutan Prosedur</th>
+                        <th>Pelaksana</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>-</td>
+                        <td>Lakukan paging customer tentang keamanan toko, dalam kondisi toko ramai, ini dilakukan dari pengamatan customer service</td>
+                        <td>CS</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="paging-container">
+                <div class="paging-card">
+                    <div class="paging-header">
+                        <div class="paging-icon">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div class="paging-title">Script Paging Keamanan Customer</div>
+                    </div>
+                    <div class="paging-script">
+                        "Selamat pagi/siang/sore/malam...<br><br>
+                        Pelanggan setia Grand Mitra Bangunan...... (sebutkan nama lokasi toko),<br>
+                        Demi kenyamanan dan keamanan berbelanja, kami mohon untuk tidak meletakan dompet/handphone/ dan barang beharga lainnya diatas trolley atau keranjang belanjaan, serta tetap perhatikan putra/putri anda.<br><br>
+                        Untuk informasi dan pelayanan dapat menghubungi staff dan customer service kami.<br><br>
+                        Demikian informasi dari kami, terima kasih dan silahkan melanjutkan aktifitas berbelanja kembali."
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROMO SECTION -->
+        <div id="promo" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-bullhorn"></i>
+                <h2>PAGING PROMO</h2>
+            </div>
+            
+            <table class="procedure-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Urutan Prosedur</th>
+                        <th>Pelaksana</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>-</td>
+                        <td>Pengumuman promo dan program khusus toko</td>
+                        <td>CS</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="paging-container">
+                <div class="paging-card">
+                    <div class="paging-header">
+                        <div class="paging-icon">
+                            <i class="fas fa-bullhorn"></i>
+                        </div>
+                        <div class="paging-title">Script Paging Promo</div>
+                    </div>
+                    <div class="paging-script">
+                        "Selamat pagi/siang/sore/malam... Pelanggan Setia Grand Mitra Bangunan<br><br>
+                        Nikmati promo menarik kami dalam program...(sebut nama programnya) yang berlangsung sampai dengan tanggal.....<br>
+                        Dapatkan....(sebutkan keuntungannya)<br><br>
+                        Untuk informasi lebih lanjut, Anda bisa menghubungi customer service atau sales consultant kami yang terdekat dengan Anda.<br><br>
+                        Selamat menikmati belanja anda."
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- KENYAMANAN SECTION -->
+        <div id="kenyamanan" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-comfort"></i>
+                <h2>PAGING GANGGUAN KENYAMANAN CUSTOMER</h2>
+            </div>
+            
+            <table class="procedure-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Urutan Prosedur</th>
+                        <th>Pelaksana</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>-</td>
+                        <td>Paging ini dilakukan hanya pada saat gangguan teknis, atau kalau ada renovasi/remodelling bisa dilakukan pada saat customer ramai dan diulang setiap 2 jam sekali</td>
+                        <td>CS</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="paging-container">
+                <div class="paging-card">
+                    <div class="paging-header">
+                        <div class="paging-icon">
+                            <i class="fas fa-comfort"></i>
+                        </div>
+                        <div class="paging-title">Script Paging Gangguan Kenyamanan</div>
+                    </div>
+                    <div class="paging-script">
+                        "Selamat pagi/siang/sore/malam...<br><br>
+                        Pelanggan setia Grand Mitra Bangunan ……… (sebutkan nama lokasi toko),<br><br>
+                        Kami mohon maaf atas ketidaknyamanan anda, karena saat ini, toko kami sedang ada………<br>
+                        (gangguan teknis computer/listrik/pendingin/ under renovation/ remodeling/ dll).<br><br>
+                        Kami mohon kesabaran anda, atas adanya gangguan ini, kami berusaha memperbaiki, agar kami kembali dapat melayani anda.<br><br>
+                        Demikian informasi dari kami, terima kasih dan silahkan melanjutkan aktifitas berbelanja kembali."
+                    </div>
+                </div>
+            </div>
+            
+            <div class="note-box">
+                <p><strong>Catatan:</strong> Paging ini diulang setiap 2 jam sekali selama gangguan berlangsung atau selama renovasi/remodelling berlangsung.</p>
+            </div>
+        </div>
+
+        <!-- DEMO PRODUK SECTION -->
+        <div id="demo-produk" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-desktop"></i>
+                <h2>PAGING DEMO PRODUK</h2>
+            </div>
+            
+            <table class="procedure-table">
+                <thead>
+                    <tr>
+                        <th>No</th>
+                        <th>Urutan Prosedur</th>
+                        <th>Pelaksana</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>-</td>
+                        <td>Paging ini hanya dilakukan saat ada demo produk di dalam selling area, dan kondisi toko rame, diulang setiap 2 jam sekali</td>
+                        <td>CS</td>
+                    </tr>
+                </tbody>
+            </table>
+            
+            <div class="paging-container">
+                <div class="paging-card">
+                    <div class="paging-header">
+                        <div class="paging-icon">
+                            <i class="fas fa-desktop"></i>
+                        </div>
+                        <div class="paging-title">Script Paging Demo Produk</div>
+                    </div>
+                    <div class="paging-script">
+                        "Selamat pagi/siang/sore/malam...<br><br>
+                        Pelanggan setia Grand Mitra Bangunan ……….. (sebutkan nama lokasi toko),<br><br>
+                        Saat ini kami sedang mengadakan demo produk: Produk ……….., keunggulan ………..<br><br>
+                        Anda akan menerima penjelasan lebih lanjut untuk produk……….. dengan staff kami yang bertugas.<br><br>
+                        Demikian informasi dari kami, terima kasih dan silahkan melanjutkan aktifitas berbelanja kembali."
+                    </div>
+                </div>
+            </div>
+            
+            <div class="note-box">
+                <p><strong>Catatan:</strong> Paging demo produk diulang setiap 2 jam sekali selama acara demo berlangsung.</p>
+            </div>
+        </div>
+
+        <footer>
+            <p>© 2024 PT GrandMitra - Retail Bahan Bangunan. All rights reserved.</p>
+            <p>Dokumen SOP-PAGING-CS/2024 | Update: -</p>
+            <p>Jl. Meruya Selatan No.19, Jakarta Barat | Telp: (021) 584 1404 / 5890 7754 | Email: renotop.ho@gmail.com</p>
+            <a href="https://grandmitra.com/" class="footer-link" target="_blank">https://grandmitra.com/</a>
+        </footer>
+    </div>
+
+    <script>
+        // Navigation Tabs
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.nav-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all content sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show selected content section
+                const targetId = this.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+        
+        // Print Function
+        function printDocument() {
+            window.print();
+        }
+    </script>
+</body>
+</html>

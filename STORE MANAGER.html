@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deskripsi Pekerjaan - Store Manager</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2d5aa0;
+            --secondary: #4a7c59;
+            --accent: #e53e3e;
+            --light: #f8f9fa;
+            --dark: #2d3748;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 70px;
+            margin-right: 20px;
+        }
+        
+        .header-text {
+            flex: 1;
+        }
+        
+        .doc-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .doc-subtitle {
+            font-size: 16px;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        
+        .doc-info {
+            text-align: right;
+        }
+        
+        .doc-details {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            flex-wrap: wrap;
+        }
+        
+        .nav-tab {
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 5px;
+        }
+        
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .nav-tab:hover:not(.active) {
+            background: rgba(45, 90, 160, 0.1);
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .section-title i {
+            margin-right: 12px;
+            font-size: 24px;
+        }
+        
+        .section-title h2 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        /* Content Boxes */
+        .content-box {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .content-box.warning {
+            border-left-color: var(--warning);
+            background: #fff9e6;
+        }
+        
+        .content-box.important {
+            border-left-color: var(--accent);
+            background: #fff4e6;
+        }
+        
+        .content-box.danger {
+            border-left-color: var(--danger);
+            background: #ffe6e6;
+        }
+        
+        /* Process Flow - Fixed Styles */
+        .process-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .process-step {
+            width: 90%;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            position: relative;
+            border-left: 5px solid var(--secondary);
+            transition: transform 0.3s ease;
+            opacity: 1 !important;
+            transform: translateX(0) !important;
+        }
+        
+        .process-step:hover {
+            transform: translateX(10px);
+        }
+        
+        .process-step::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: var(--secondary);
+        }
+        
+        .process-step:last-child::after {
+            display: none;
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 18px;
+        }
+        
+        /* Personnel Grid */
+        .personnel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .person-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--secondary);
+            transition: transform 0.3s ease;
+        }
+        
+        .person-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .person-card i {
+            font-size: 32px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        /* Document Flow */
+        .document-flow {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .document-step {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--secondary);
+            transition: transform 0.3s ease;
+        }
+        
+        .document-step:hover {
+            transform: translateY(-5px);
+        }
+        
+        .document-step i {
+            font-size: 32px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        /* Approval Matrix */
+        .approval-matrix {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .approval-level {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--secondary);
+        }
+        
+        .approval-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+        
+        .approval-header i {
+            font-size: 24px;
+            margin-right: 10px;
+            color: var(--secondary);
+        }
+        
+        /* Timeline */
+        .timeline {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 25px 0;
+        }
+        
+        .timeline-item {
+            background: white;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+            border-top: 3px solid var(--secondary);
+        }
+        
+        .timeline-item i {
+            font-size: 20px;
+            margin-bottom: 10px;
+            color: var(--secondary);
+        }
+        
+        /* Info Grid */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .info-item {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--secondary);
+        }
+        
+        /* Organizational Chart */
+        .org-chart {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 40px 0;
+        }
+        
+        .org-level {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 40px;
+            width: 100%;
+        }
+        
+        .org-node {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border: 2px solid var(--secondary);
+            position: relative;
+            min-width: 200px;
+            margin: 0 15px;
+        }
+        
+        .org-node.manager {
+            background: var(--primary);
+            color: white;
+            border: 2px solid var(--primary);
+        }
+        
+        .org-node.supervisor {
+            background: var(--secondary);
+            color: white;
+            border: 2px solid var(--secondary);
+        }
+        
+        .org-node.staff {
+            background: white;
+            color: var(--dark);
+            border: 2px solid #e0e0e0;
+        }
+        
+        .org-connector {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: var(--secondary);
+        }
+        
+        .org-children {
+            display: flex;
+            justify-content: center;
+            position: relative;
+            margin-top: 40px;
+        }
+        
+        .org-child-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 0 20px;
+            position: relative;
+        }
+        
+        .org-child-connector {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: var(--secondary);
+        }
+        
+        .org-horizontal-connector {
+            position: absolute;
+            top: -20px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: var(--secondary);
+        }
+        
+        /* Print Button */
+        .print-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+        
+        .print-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .print-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        .footer-link {
+            color: var(--secondary);
+            text-decoration: none;
+            margin-top: 10px;
+            display: inline-block;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .doc-info {
+                text-align: center;
+                margin-top: 15px;
+            }
+            
+            .nav-tabs {
+                justify-content: center;
+            }
+            
+            .process-step {
+                width: 100%;
+            }
+            
+            .personnel-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .doc-title {
+                font-size: 22px;
+            }
+            
+            .print-container {
+                justify-content: center;
+            }
+            
+            .approval-matrix {
+                grid-template-columns: 1fr;
+            }
+            
+            .document-flow {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline {
+                grid-template-columns: 1fr;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .org-level {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .org-node {
+                margin: 10px 0;
+            }
+            
+            .org-children {
+                flex-direction: column;
+            }
+            
+            .org-child-group {
+                margin: 10px 0;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            .nav-tabs, footer, .print-container {
+                display: none;
+            }
+            
+            .content-section {
+                display: block !important;
+                box-shadow: none;
+                margin-bottom: 20px;
+            }
+            
+            @page {
+                size: landscape;
+                margin: 1cm;
+            }
+            
+            body {
+                background: white;
+                font-size: 12pt;
+                line-height: 1.4;
+            }
+            
+            .container {
+                max-width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+            
+            header {
+                border-radius: 0;
+                box-shadow: none;
+                margin-bottom: 20px;
+                padding: 15px;
+                border-bottom: 2px solid var(--primary);
+            }
+            
+            .content-section {
+                border-radius: 0;
+                box-shadow: none;
+                padding: 15px;
+                margin-bottom: 15px;
+                page-break-inside: avoid;
+            }
+            
+            .section-title {
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+            }
+            
+            .content-box {
+                margin: 10px 0;
+                padding: 15px;
+            }
+            
+            .process-step {
+                width: 100%;
+                margin: 10px 0;
+                padding: 15px;
+                page-break-inside: avoid;
+            }
+            
+            .personnel-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            
+            .person-card {
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="https://grandmitra.com/wp-content/uploads/2024/09/gm-1536x328.png" alt="GrandMitra Logo" class="logo">
+                <div class="header-text">
+                    <h1 class="doc-title">DESKRIPSI PEKERJAAN</h1>
+                    <p class="doc-subtitle">STORE MANAGER - DEPARTEMEN OPERATIONAL</p>
+                </div>
+            </div>
+            <div class="doc-info">
+                <p class="doc-details"><strong>No. Dokumen:</strong> SOP-HRD-JD001</p>
+                <p class="doc-details"><strong>Tgl Berlaku:</strong> 1 Januari 2024</p>
+                <p class="doc-details"><strong>Revisi:</strong> 01</p>
+                <p class="doc-details"><strong>Halaman:</strong> 1/1</p>
+            </div>
+        </header>
+        
+        <!-- Tombol Cetak -->
+        <div class="print-container">
+            <button class="print-btn" onclick="printDocument()">
+                <i class="fas fa-print"></i>
+                Cetak Dokumen
+            </button>
+        </div>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-target="informasi"><i class="fas fa-info-circle"></i> INFORMASI POSISI</div>
+            <div class="nav-tab" data-target="tujuan"><i class="fas fa-bullseye"></i> TUJUAN PEKERJAAN</div>
+            <div class="nav-tab" data-target="struktur"><i class="fas fa-sitemap"></i> STRUKTUR ORGANISASI</div>
+            <div class="nav-tab" data-target="lingkup"><i class="fas fa-expand-arrows-alt"></i> LINGKUP ORGANISASI</div>
+            <div class="nav-tab" data-target="tanggungjawab"><i class="fas fa-tasks"></i> TANGGUNG JAWAB</div>
+            <div class="nav-tab" data-target="kualifikasi"><i class="fas fa-graduation-cap"></i> KUALIFIKASI</div>
+            <div class="nav-tab" data-target="validasi"><i class="fas fa-file-signature"></i> VALIDASI</div>
+        </div>
+        
+        <!-- INFORMASI POSISI SECTION -->
+        <div id="informasi" class="content-section active">
+            <div class="section-title">
+                <i class="fas fa-info-circle"></i>
+                <h2>INFORMASI POSISI</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3><i class="fas fa-user"></i> Nama</h3>
+                    <p>:</p>
+                </div>
+                <div class="info-item">
+                    <h3><i class="fas fa-briefcase"></i> Jabatan</h3>
+                    <p>: Store Manager</p>
+                </div>
+                <div class="info-item">
+                    <h3><i class="fas fa-building"></i> Divisi/Departemen/Seksi/Unit</h3>
+                    <p>: Operational</p>
+                </div>
+                <div class="info-item">
+                    <h3><i class="fas fa-map-marker-alt"></i> Lokasi</h3>
+                    <p>:</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TUJUAN PEKERJAAN SECTION -->
+        <div id="tujuan" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-bullseye"></i>
+                <h2>TUJUAN PEKERJAAN</h2>
+            </div>
+            <div class="content-box">
+                <p>Posisi Store Manager bertanggung jawab untuk mengelola seluruh operasional toko:</p>
+                <ul style="margin: 15px 0 15px 20px;">
+                    <li>Mencapai target sales yang ditetapkan oleh management</li>
+                    <li>Bertanggung jawab atas kelancaran operasional toko sesuai Store General Operation & SOP NETPOS</li>
+                    <li>Bertanggung jawab atas pengembangan SDM Store</li>
+                </ul>
+            </div>
+            <div class="content-box important">
+                <p><i class="fas fa-exclamation-circle"></i> <strong>Penting:</strong> Store Manager berperan kunci dalam pencapaian target penjualan dan pengembangan SDM toko.</p>
+            </div>
+        </div>
+        
+        <!-- STRUKTUR ORGANISASI SECTION -->
+        <div id="struktur" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-sitemap"></i>
+                <h2>POSISI DI DALAM STRUKTUR ORGANISASI</h2>
+            </div>
+            
+            <div class="org-chart">
+                <!-- Level 1: Direktur -->
+                <div class="org-level">
+                    <div class="org-node manager">
+                        <h3>DIREKTUR</h3>
+                        <p>Pimpinan Perusahaan</p>
+                        <div class="org-connector"></div>
+                    </div>
+                </div>
+                
+                <!-- Level 2: General Manager -->
+                <div class="org-level">
+                    <div class="org-node manager">
+                        <h3>GENERAL MANAGER</h3>
+                        <p>Manajer Umum</p>
+                        <div class="org-connector"></div>
+                    </div>
+                </div>
+                
+                <!-- Level 3: Store Manager -->
+                <div class="org-level">
+                    <div class="org-node manager">
+                        <h3>STORE MANAGER</h3>
+                        <p>Manajer Toko</p>
+                        <div class="org-connector"></div>
+                    </div>
+                </div>
+                
+                <!-- Level 4: DSM Commercial & DSM Support -->
+                <div class="org-level">
+                    <div class="org-child-group">
+                        <div class="org-node supervisor">
+                            <h3>DSM COMMERCIAL</h3>
+                            <p>Department Store Manager Commercial</p>
+                            <div class="org-connector"></div>
+                        </div>
+                        <div class="org-horizontal-connector"></div>
+                    </div>
+                    
+                    <div class="org-child-group">
+                        <div class="org-node supervisor">
+                            <h3>DSM SUPPORT</h3>
+                            <p>Department Store Manager Support</p>
+                            <div class="org-connector"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Level 5: Supervisor -->
+                <div class="org-level">
+                    <div class="org-child-group">
+                        <div class="org-node staff">
+                            <h3>SPV SUPPORT</h3>
+                            <p>Supervisor Support</p>
+                            <div class="org-connector"></div>
+                        </div>
+                        <div class="org-horizontal-connector"></div>
+                    </div>
+                    
+                    <div class="org-child-group">
+                        <div class="org-node staff">
+                            <h3>SPV COMMERCIAL</h3>
+                            <p>Supervisor Commercial</p>
+                            <div class="org-connector"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="org-child-group">
+                        <div class="org-node staff">
+                            <h3>HRD</h3>
+                            <p>Human Resources Department</p>
+                            <div class="org-connector"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-box">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Keterangan Struktur:</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>DIREKTUR:</strong> Pimpinan tertinggi perusahaan</li>
+                    <li><strong>GENERAL MANAGER:</strong> Bertanggung jawab atas seluruh operasional perusahaan</li>
+                    <li><strong>STORE MANAGER:</strong> Pimpinan tertinggi di toko, bertanggung jawab atas seluruh operasional toko</li>
+                    <li><strong>DSM COMMERCIAL:</strong> Bertanggung jawab atas operasional departemen commercial dan pencapaian target penjualan</li>
+                    <li><strong>DSM SUPPORT:</strong> Bertanggung jawab atas dukungan operasional, administrasi, dan sistem di toko</li>
+                    <li><strong>SPV SUPPORT:</strong> Supervisor yang mengawasi operasional support</li>
+                    <li><strong>SPV COMMERCIAL:</strong> Supervisor yang mengawasi operasional commercial</li>
+                    <li><strong>HRD:</strong> Departemen Sumber Daya Manusia</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- LINGKUP ORGANISASI SECTION -->
+        <div id="lingkup" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-expand-arrows-alt"></i>
+                <h2>LINGKUP ORGANISASI</h2>
+            </div>
+            <div class="info-grid">
+                <div class="info-item">
+                    <h3><i class="fas fa-user-tie"></i> Bertanggung Jawab Kepada</h3>
+                    <p>: General Manager</p>
+                </div>
+                <div class="info-item">
+                    <h3><i class="fas fa-users"></i> Jumlah Bawahan Langsung</h3>
+                    <p>: 2 Posisi</p>
+                </div>
+                <div class="info-item">
+                    <h3><i class="fas fa-user-friends"></i> Jumlah Bawahan Tidak Langsung</h3>
+                    <p>: 6 Posisi</p>
+                </div>
+                <div class="info-item">
+                    <h3><i class="fas fa-handshake"></i> Unit Pemberi Kerja</h3>
+                    <p>: General Manager, Direksi</p>
+                </div>
+                <div class="info-item">
+                    <h3><i class="fas fa-clipboard-check"></i> Unit Penerima Hasil Kerja</h3>
+                    <p>: Staff di semua toko</p>
+                </div>
+                <div class="info-item">
+                    <h3><i class="fas fa-handshake"></i> Hubungan Eksternal</h3>
+                    <p>: Supplier, lingkungan sekitar, Government, Aparat</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- TANGGUNG JAWAB SECTION -->
+        <div id="tanggungjawab" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-tasks"></i>
+                <h2>TANGGUNG JAWAB UMUM</h2>
+            </div>
+            
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">A</div>
+                        <div class="step-title">MANAJERIAL</div>
+                    </div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Melakukan evaluasi kinerja departemen operasional periode sebelumnya</li>
+                        <li>Membuat program-program kerja departemen operasional</li>
+                        <li>Membantu General Manager dalam membuat anggaran tahunan departemen SM</li>
+                        <li>Melakukan pembagian tugas, pengawasan dan evaluasi kinerja staf di departemen operasional</li>
+                        <li>Membuat rekomendasi mengenai reward, award, punishment, mutasi, promosi dan demosi staf departemen operasional</li>
+                        <li>Menyusun rencana kebutuhan (MPP) dan pengembangan (kualitas dan kuantitas) SDM Departemen operasional</li>
+                        <li>Melakukan pengawasan pelaksanaan SOP & Sistem ACCURATE dan Peraturan Perusahaan di internal departemen SM</li>
+                    </ul>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">B</div>
+                        <div class="step-title">OPERASIONAL</div>
+                    </div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Memastikan SOP Sistem berjalan dengan baik (sesuai dengan tujuan perusahaan & benar (sesuai dengan sisdur yang ada)</li>
+                        <li>Melakukan pengecekan kinerja staf departemen commercial melalui cek list SOP, Sistem ACCURATE dan service Score Card</li>
+                        <li>Menganalisa & mengevaluasi pencapaian Sales / divisi setiap bulan</li>
+                        <li>Menganalisa dan mengevaluasi pencapaian master brand yang terdapat di toko</li>
+                        <li>Memonitor dan follow-up pengadaan barang melalui replenishment system</li>
+                        <li>Melakukan pengawasan inventory (barang yang terdapat di toko) di masing-masing divisi setiap bulan</li>
+                        <li>Memastikan jam tutup & buka toko sesuai dengan peraturan perusahaan yang disesuaikan dengan lokasi toko</li>
+                        <li>Membuat laporan-laporan kerja departemen</li>
+                        <li>Melakukan pengawasan & monitor kinerja DSM Commercial, DSM Support, dan Kepala Divisi</li>
+                        <li>Melakukan pengecekan & pengawasan secara berkala kepada karyawan (sidak loker)</li>
+                        <li>Melakukan pengawasan profit & loss setiap bulan</li>
+                        <li>Melakukan pengawasan setoran omset per shift & per hari ke Finance</li>
+                        <li>Menjaga hubungan baik dengan lingkungan sekitarnya</li>
+                        <li>Menjaga hubungan baik dengan supplier-supplier serta pemerintah</li>
+                        <li>Mensosialisasikan dan menginformasikan kepada karyawan untuk kebijakan- kebijakan yang dijalankan oleh management</li>
+                        <li>Membantu HRD dalam melakukan interview penerimaan karyawan baru untuk dapat di tempatkan di toko</li>
+                        <li>Dapat memberikan otoritasi diskon 5 % untuk homebrand. Untuk Lokal product komunikasi dengan MD</li>
+                        <li>Dapat melakukan otoritas pengeluaran Kas Kecil maksimum sebesar Rp. 3 Juta dan selanjutnya koordinasi dengan GM</li>
+                    </ul>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">C</div>
+                        <div class="step-title">KONTROL DAN KOORDINASI</div>
+                    </div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Mengikuti briefing pagi dan siang</li>
+                        <li>Memimpin meeting koordinasi DSM dan semua Kepala Divisi</li>
+                        <li>Mengikuti meeting koordinasi dengan para Manager setiap bulan</li>
+                        <li>Mengikuti meeting koordinasi bulanan di head office (semua departemen & divisi)</li>
+                        <li>Melakukan kontroling replenishment di toko setiap hari</li>
+                        <li>Berkoordinasi dengan GM dan divisi terkait mengenai pelaksanaan operasional toko</li>
+                        <li>Menjaga barang-barang ditoko dari kerusakan & kehilangan (LP)</li>
+                        <li>Validasi dokumen personalia</li>
+                        <li>Validasi dokumen keuangan internal departemen SM</li>
+                        <li>Validasi dokumen-dokumen operasional kerja internal departemen SM dalam bentuk berita acara</li>
+                    </ul>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">D</div>
+                        <div class="step-title">ADMINISTRASI DAN PELAPORAN</div>
+                    </div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Laporan evaluasi kinerja, rencana kerja dan anggaran departemen SM</li>
+                        <li>Laporan kinerja supplier overdue</li>
+                        <li>Laporan hasil keikutsertaan program training/pelatihan</li>
+                        <li>Mengecek laporan Transfer Out / Transfer In setiap hari (antara toko dengan toko, antara toko dengan Distric Center)</li>
+                        <li>Laporan penjualan di toko setiap hari</li>
+                        <li>Laporan KPI</li>
+                        <li>Laporan barang breakage / Good Issue</li>
+                        <li>Laporan Clearance</li>
+                        <li>Laporan MPP</li>
+                        <li>Laporan pemakaian barang toko</li>
+                        <li>Laporan & data lembar proses gaji karyawan untuk dapat diserahkan kepada div. Finance</li>
+                        <li>Laporan insentive store untuk product</li>
+                        <li>File Surat Jalan / Delivery Confirmation, Receiving (penerimaan barang), invoice / Receipt, faktur pajak, validasi cek, B2b dll</li>
+                    </ul>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">E</div>
+                        <div class="step-title">LAIN-LAIN</div>
+                    </div>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Bekerja berdasarkan integritas, inovasi dan menghargai orang lain</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- KUALIFIKASI SECTION -->
+        <div id="kualifikasi" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-graduation-cap"></i>
+                <h2>KUALIFIKASI JABATAN</h2>
+            </div>
+            
+            <div class="personnel-grid">
+                <div class="person-card">
+                    <i class="fas fa-user-graduate"></i>
+                    <h3>PENDIDIKAN FORMAL</h3>
+                    <p>Minimal D3/S1 semua jurusan</p>
+                </div>
+                
+                <div class="person-card">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>PENGALAMAN KERJA</h3>
+                    <p>Minimal 3 tahun di posisi yang sama</p>
+                </div>
+                
+                <div class="person-card">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>PENGETAHUAN</h3>
+                    <p>Retail Management, Inventory Management, People Management</p>
+                </div>
+                
+                <div class="person-card">
+                    <i class="fas fa-tools"></i>
+                    <h3>KETERAMPILAN</h3>
+                    <p>Leadership, Communication, Problem Solving, Decision Making</p>
+                </div>
+            </div>
+            
+            <div class="content-box">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Pengetahuan dan Keterampilan Khusus:</h3>
+                <ul style="margin-left: 20px;">
+                    <li>Memahami konsep dan operasional retail modern</li>
+                    <li>Memahami sistem replenishment dan inventory control</li>
+                    <li>Memahami sistem ACCURATE</li>
+                    <li>Memahami SOP operasional toko</li>
+                    <li>Memahami sistem NETPOS</li>
+                    <li>Memahami konsep dan teknik penjualan</li>
+                    <li>Memahami konsep dan teknik pengembangan SDM</li>
+                    <li>Memahami konsep dan teknik pengelolaan keuangan toko</li>
+                    <li>Memahami konsep dan teknik pengelolaan hubungan dengan supplier</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- VALIDASI SECTION -->
+        <div id="validasi" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-file-signature"></i>
+                <h2>VALIDASI DOKUMEN</h2>
+            </div>
+            
+            <div class="approval-matrix">
+                <div class="approval-level">
+                    <div class="approval-header">
+                        <i class="fas fa-user-check"></i>
+                        <h3>DIBUAT OLEH</h3>
+                    </div>
+                    <p>Store Manager</p>
+                    <p style="margin-top: 20px;">________________________</p>
+                    <p style="margin-top: 5px;">Nama & Tanda Tangan</p>
+                </div>
+                
+                <div class="approval-level">
+                    <div class="approval-header">
+                        <i class="fas fa-user-check"></i>
+                        <h3>DIPERIKSA OLEH</h3>
+                    </div>
+                    <p>General Manager</p>
+                    <p style="margin-top: 20px;">________________________</p>
+                    <p style="margin-top: 5px;">Nama & Tanda Tangan</p>
+                </div>
+                
+                <div class="approval-level">
+                    <div class="approval-header">
+                        <i class="fas fa-user-check"></i>
+                        <h3>DISETUJUI OLEH</h3>
+                    </div>
+                    <p>Direktur</p>
+                    <p style="margin-top: 20px;">________________________</p>
+                    <p style="margin-top: 5px;">Nama & Tanda Tangan</p>
+                </div>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <i class="fas fa-calendar-alt"></i>
+                    <h4>Tanggal Berlaku</h4>
+                    <p>1 Januari 2024</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <i class="fas fa-file-alt"></i>
+                    <h4>No. Dokumen</h4>
+                    <p>SOP-HRD-JD001</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <i class="fas fa-sync-alt"></i>
+                    <h4>Revisi</h4>
+                    <p>01</p>
+                </div>
+                
+                <div class="timeline-item">
+                    <i class="fas fa-file-pdf"></i>
+                    <h4>Format</h4>
+                    <p>PDF</p>
+                </div>
+            </div>
+            
+            <div class="content-box warning">
+                <p><i class="fas fa-exclamation-triangle"></i> <strong>Penting:</strong> Dokumen ini harus ditinjau ulang setiap 2 tahun atau ketika terjadi perubahan signifikan dalam struktur organisasi atau tanggung jawab posisi.</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>&copy; 2024 GrandMitra - Departemen Sumber Daya Manusia</p>
+            <a href="#" class="footer-link">Kebijakan Privasi</a> | 
+            <a href="#" class="footer-link">Syarat dan Ketentuan</a>
+        </footer>
+    </div>
+
+    <script>
+        // Fungsi untuk navigasi tab
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Hapus kelas active dari semua tab
+                document.querySelectorAll('.nav-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Tambah kelas active ke tab yang diklik
+                this.classList.add('active');
+                
+                // Sembunyikan semua section
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Tampilkan section yang sesuai
+                const targetId = this.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+        
+        // Fungsi untuk mencetak dokumen
+        function printDocument() {
+            window.print();
+        }
+        
+        // Animasi untuk elemen saat scroll
+        window.addEventListener('scroll', function() {
+            const elements = document.querySelectorAll('.process-step, .person-card, .document-step, .approval-level, .timeline-item, .info-item');
+            
+            elements.forEach(element => {
+                const position = element.getBoundingClientRect().top;
+                const screenPosition = window.innerHeight / 1.2;
+                
+                if(position < screenPosition) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        });
+        
+        // Inisialisasi animasi
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.process-step, .person-card, .document-step, .approval-level, .timeline-item, .info-item');
+            
+            elements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(20px)';
+                element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+            
+            // Trigger scroll event setelah halaman dimuat
+            setTimeout(() => {
+                window.dispatchEvent(new Event('scroll'));
+            }, 100);
+        });
+    </script>
+</body>
+</html>

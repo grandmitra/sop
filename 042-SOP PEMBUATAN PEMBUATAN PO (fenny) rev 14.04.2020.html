@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOP Pembuatan Permintaan Barang dari Toko - Retail Bahan Bangunan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d5aa0;
+            --accent: #e53e3e;
+            --light: #f8f9fa;
+            --dark: #2d3748;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --procurement: #2b6cb0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 70px;
+            margin-right: 20px;
+        }
+        
+        .header-text {
+            flex: 1;
+        }
+        
+        .doc-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .doc-subtitle {
+            font-size: 16px;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        
+        .doc-info {
+            text-align: right;
+        }
+        
+        .doc-details {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            flex-wrap: wrap;
+        }
+        
+        .nav-tab {
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 5px;
+        }
+        
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .nav-tab:hover:not(.active) {
+            background: rgba(26, 54, 93, 0.1);
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .section-title i {
+            margin-right: 12px;
+            font-size: 24px;
+        }
+        
+        .section-title h2 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        /* Content Boxes */
+        .content-box {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .content-box.warning {
+            border-left-color: var(--warning);
+            background: #fff9e6;
+        }
+        
+        .content-box.important {
+            border-left-color: var(--accent);
+            background: #fff4e6;
+        }
+        
+        .content-box.procurement {
+            border-left-color: var(--procurement);
+            background: #ebf8ff;
+        }
+        
+        /* Process Flow */
+        .process-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .process-step {
+            width: 90%;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            position: relative;
+            border-left: 5px solid var(--secondary);
+            transition: transform 0.3s ease;
+            opacity: 1 !important;
+            transform: translateX(0) !important;
+        }
+        
+        .process-step:hover {
+            transform: translateX(10px);
+        }
+        
+        .process-step::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: var(--secondary);
+        }
+        
+        .process-step:last-child::after {
+            display: none;
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 18px;
+        }
+        
+        /* Print Button */
+        .print-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+        
+        .print-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .print-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        .footer-link {
+            color: var(--secondary);
+            text-decoration: none;
+            margin-top: 10px;
+            display: inline-block;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .doc-info {
+                text-align: center;
+                margin-top: 15px;
+            }
+            
+            .nav-tabs {
+                justify-content: center;
+            }
+            
+            .process-step {
+                width: 100%;
+            }
+            
+            .doc-title {
+                font-size: 22px;
+            }
+            
+            .print-container {
+                justify-content: center;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            .nav-tabs, footer, .print-container {
+                display: none;
+            }
+            
+            .content-section {
+                display: block !important;
+                box-shadow: none;
+                margin-bottom: 20px;
+            }
+            
+            @page {
+                size: landscape;
+                margin: 1cm;
+            }
+            
+            body {
+                background: white;
+                font-size: 12pt;
+                line-height: 1.4;
+            }
+            
+            .container {
+                max-width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+            
+            header {
+                border-radius: 0;
+                box-shadow: none;
+                margin-bottom: 20px;
+                padding: 15px;
+                border-bottom: 2px solid var(--primary);
+            }
+            
+            .content-section {
+                border-radius: 0;
+                box-shadow: none;
+                padding: 15px;
+                margin-bottom: 15px;
+                page-break-inside: avoid;
+            }
+            
+            .section-title {
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+            }
+            
+            .content-box {
+                margin: 10px 0;
+                padding: 15px;
+            }
+            
+            .process-step {
+                width: 100%;
+                margin: 10px 0;
+                padding: 15px;
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Division Grid */
+        .division-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .division-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--procurement);
+        }
+        
+        .division-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .division-header i {
+            font-size: 28px;
+            margin-right: 15px;
+            color: var(--procurement);
+        }
+        
+        .division-list {
+            margin-left: 20px;
+        }
+        
+        .division-list li {
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+        
+        /* Timeline Styles */
+        .timeline-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin: 20px 0;
+        }
+        
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            margin-top: 20px;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .timeline-marker {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--procurement);
+            flex-shrink: 0;
+            margin-right: 15px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .timeline-content {
+            flex: 1;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .timeline-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .timeline-item:not(:last-child) .timeline-marker::after {
+            content: '';
+            position: absolute;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 25px;
+            background: var(--procurement);
+        }
+        
+        /* Book Record Styles */
+        .book-record {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin: 20px 0;
+        }
+        
+        .record-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .record-table th {
+            background: var(--primary);
+            color: white;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .record-table td {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .record-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="https://grandmitra.com/wp-content/uploads/2024/09/gm-1536x328.png" alt="GrandMitra Logo" class="logo">
+                <div class="header-text">
+                    <h1 class="doc-title">STANDARD OPERATING PROCEDURE</h1>
+                    <p class="doc-subtitle">PEMBUATAN PERMINTAAN BARANG (PB) DARI TOKO - RETAIL BAHAN BANGUNAN</p>
+                </div>
+            </div>
+            <div class="doc-info">
+                <p class="doc-details"><strong>No. Dokumen:</strong> SOP/RT/042/OP/FA/MD/2017</p>
+                <p class="doc-details"><strong>Tgl Berlaku:</strong> 2017</p>
+                <p class="doc-details"><strong>Revisi:</strong> 14-04-2020</p>
+                <p class="doc-details"><strong>Halaman:</strong> 1/1</p>
+            </div>
+        </header>
+        
+        <!-- Tombol Cetak -->
+        <div class="print-container">
+            <button class="print-btn" onclick="printDocument()">
+                <i class="fas fa-print"></i>
+                Cetak Dokumen
+            </button>
+        </div>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-target="tujuan"><i class="fas fa-bullseye"></i> TUJUAN</div>
+            <div class="nav-tab" data-target="jenis-barang"><i class="fas fa-boxes"></i> JENIS BARANG</div>
+            <div class="nav-tab" data-target="alur-proses"><i class="fas fa-project-diagram"></i> ALUR PROSES</div>
+            <div class="nav-tab" data-target="divisi-email"><i class="fas fa-envelope"></i> DIVISI & EMAIL</div>
+            <div class="nav-tab" data-target="monitoring"><i class="fas fa-clipboard-list"></i> MONITORING</div>
+        </div>
+        
+        <!-- TUJUAN SECTION -->
+        <div id="tujuan" class="content-section active">
+            <div class="section-title">
+                <i class="fas fa-bullseye"></i>
+                <h2>TUJUAN</h2>
+            </div>
+            <div class="content-box">
+                <p>Prosedur ini bertujuan untuk menstandarisasikan proses pembuatan Permintaan Barang (PB) dari toko, dengan memastikan:</p>
+                <ul style="margin: 15px 0 15px 20px;">
+                    <li>Pengelolaan stok barang yang optimal di toko</li>
+                    <li>Proses permintaan barang yang terstruktur dan terencana</li>
+                    <li>Koordinasi yang efektif antara toko dan merchandiser (MD)</li>
+                    <li>Pemenuhan kebutuhan stok untuk barang fast moving dan slow moving</li>
+                    <li>Monitoring yang sistematis terhadap permintaan barang</li>
+                </ul>
+            </div>
+            <div class="content-box important">
+                <p><i class="fas fa-exclamation-circle"></i> <strong>Cakupan Form PB:</strong> Form permintaan barang hanya untuk barang-barang non konsinyasi/beli putus yang direceiving stok barang, dan barang konsinyasi yang tidak ada SPG/SPB.</p>
+            </div>
+            <div class="content-box procurement">
+                <p><i class="fas fa-tasks"></i> <strong>Prinsip Utama:</strong> Setiap permintaan barang harus melalui proses yang terstruktur mulai dari identifikasi kebutuhan, pembuatan PB, hingga monitoring kedatangan barang.</p>
+            </div>
+        </div>
+        
+        <!-- JENIS BARANG SECTION -->
+        <div id="jenis-barang" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-boxes"></i>
+                <h2>JENIS BARANG & KRITERIA STOK</h2>
+            </div>
+            
+            <div class="content-box">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Pengecekan Stok Mingguan:</h3>
+                <p>Sales/Staff toko mengecek display barang setiap minggu-nya dan jika didapati ada barang kosong atau stok kurang:</p>
+                <ul style="margin: 15px 0 15px 20px;">
+                    <li><strong>Barang FMI (Fast Moving):</strong> Stok kurang dari 1 bulan</li>
+                    <li><strong>Barang SM (Slow Moving):</strong> Stok kurang dari quantity 3</li>
+                </ul>
+            </div>
+            
+            <div class="content-box warning">
+                <p><i class="fas fa-info-circle"></i> <strong>Penanganan Ketidaksesuaian Stok:</strong> Jika terjadi fisik barang dengan data di POS tidak sesuai maka divisi dapat menggunakan adjustment stok kepada team Stock Control untuk ditindaklanjuti.</p>
+            </div>
+            
+            <div class="division-grid">
+                <div class="division-card">
+                    <div class="division-header">
+                        <i class="fas fa-bolt"></i>
+                        <h3>Barang FMI (Fast Moving)</h3>
+                    </div>
+                    <p><strong>Kriteria:</strong> Stok kurang dari 1 bulan</p>
+                    <p><strong>Karakteristik:</strong></p>
+                    <ul class="division-list">
+                        <li>Barang dengan perputaran cepat</li>
+                        <li>Permintaan customer tinggi</li>
+                        <li>Prioritas utama untuk restocking</li>
+                        <li>Dapat menyebabkan lost sales jika kosong</li>
+                    </ul>
+                </div>
+                
+                <div class="division-card">
+                    <div class="division-header">
+                        <i class="fas fa-walking"></i>
+                        <h3>Barang SM (Slow Moving)</h3>
+                    </div>
+                    <p><strong>Kriteria:</strong> Stok kurang dari quantity 3</p>
+                    <p><strong>Karakteristik:</strong></p>
+                    <ul class="division-list">
+                        <li>Barang dengan perputaran lambat</li>
+                        <li>Permintaan customer terbatas</li>
+                        <li>Restocking dengan quantity kecil</li>
+                        <li>Minimalisir overstock</li>
+                    </ul>
+                </div>
+                
+                <div class="division-card">
+                    <div class="division-header">
+                        <i class="fas fa-clipboard-check"></i>
+                        <h3>Tanggung Jawab MD</h3>
+                    </div>
+                    <p><strong>Untuk Barang FMI Kosong:</strong></p>
+                    <ul class="division-list">
+                        <li>MD bertanggung jawab melakukan pembelian</li>
+                        <li>Melalui supplier atau TO/TI antar cabang</li>
+                        <li>Toko tidak lagi melakukan analisa FMI kosong</li>
+                        <li>Toko wajib mengingatkan MD via WhatsApp grup</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ALUR PROSES SECTION -->
+        <div id="alur-proses" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-project-diagram"></i>
+                <h2>ALUR PROSES PEMBUATAN PERMINTAAN BARANG</h2>
+            </div>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Pengecekan Stok Mingguan</div>
+                    </div>
+                    <p>Sales/Staff toko mengecek display barang setiap minggu-nya</p>
+                    <div class="content-box warning">
+                        <p><i class="fas fa-info-circle"></i> <strong>Kriteria stok minimum:</strong> FMI kurang dari 1 bulan, SM kurang dari qty 3</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Identifikasi Kebutuhan</div>
+                    </div>
+                    <p>Mengidentifikasi barang yang stoknya kurang dari yang seharusnya</p>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Verifikasi fisik barang dengan data POS</li>
+                        <li>Gunakan adjustment stok jika ada ketidaksesuaian</li>
+                        <li>Koordinasi dengan team Stock Control jika diperlukan</li>
+                    </ul>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Pembuatan Permintaan Barang</div>
+                    </div>
+                    <p>Sales/Staff toko membuat permintaan barang yang ditujukan kepada buyer</p>
+                    <div class="content-box">
+                        <p><strong>Proses:</strong> Data barang diberikan kepada KaDiv untuk dibuatkan PB</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">4</div>
+                        <div class="step-title">Pembuatan PB oleh KaDiv</div>
+                    </div>
+                    <p>KaDiv membuat PB di komputer dan di-email ke MD sesuai divisinya</p>
+                    <div class="content-box important">
+                        <p><i class="fas fa-exclamation-circle"></i> <strong>Email harus sesuai divisi:</strong> Pastikan mengirim ke email MD divisi yang tepat</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">5</div>
+                        <div class="step-title">Pencatatan di Buku Data List PB</div>
+                    </div>
+                    <p>KaDiv menuliskan PB ke buku Data List PB setelah mengirim email</p>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Tanggal pembuatan PB</li>
+                        <li>Nama supplier</li>
+                        <li>Tanggal dan penerima MD</li>
+                        <li>Deadline datang barang</li>
+                        <li>Checklist ketika barang sudah datang</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="content-box procurement">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Fungsi Buku Data List PB:</h3>
+                <ul style="margin-left: 20px;">
+                    <li>Memudahkan pengecekan PB yang sudah dibuka</li>
+                    <li>SM/ASM dapat membantu kontrol melalui buku tersebut</li>
+                    <li>Tracking status permintaan barang</li>
+                    <li>Monitoring kedatangan barang</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- DIVISI EMAIL SECTION -->
+        <div id="divisi-email" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-envelope"></i>
+                <h2>DIVISI & ALAMAT EMAIL MD</h2>
+            </div>
+            
+            <div class="division-grid">
+                <div class="division-card">
+                    <div class="division-header">
+                        <i class="fas fa-layer-group"></i>
+                        <h3>Divisi 1</h3>
+                    </div>
+                    <p><strong>Kategori Barang:</strong></p>
+                    <ul class="division-list">
+                        <li>Floor & Wall</li>
+                        <li>Electrical & Lighting</li>
+                        <li>Tools</li>
+                    </ul>
+                    <div class="content-box" style="margin-top: 15px;">
+                        <p><strong>Email MD:</strong></p>
+                        <p style="font-weight: 600; color: var(--primary);">renotop.POdiv1@gmail.com</p>
+                    </div>
+                </div>
+                
+                <div class="division-card">
+                    <div class="division-header">
+                        <i class="fas fa-hard-hat"></i>
+                        <h3>Divisi 2</h3>
+                    </div>
+                    <p><strong>Kategori Barang:</strong></p>
+                    <ul class="division-list">
+                        <li>Building Material</li>
+                        <li>Paint Sundries</li>
+                    </ul>
+                    <div class="content-box" style="margin-top: 15px;">
+                        <p><strong>Email MD:</strong></p>
+                        <p style="font-weight: 600; color: var(--primary);">renotop.POdiv2@gmail.com</p>
+                    </div>
+                </div>
+                
+                <div class="division-card">
+                    <div class="division-header">
+                        <i class="fas fa-bath"></i>
+                        <h3>Divisi 3</h3>
+                    </div>
+                    <p><strong>Kategori Barang:</strong></p>
+                    <ul class="division-list">
+                        <li>Bathroom & Sink</li>
+                        <li>Plumbing</li>
+                        <li>Machinery</li>
+                        <li>Household & Hobbies</li>
+                        <li>Appliances</li>
+                    </ul>
+                    <div class="content-box" style="margin-top: 15px;">
+                        <p><strong>Email MD:</strong></p>
+                        <p style="font-weight: 600; color: var(--primary);">renotop.POdiv3@gmail.com</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-box important">
+                <p><i class="fas fa-exclamation-circle"></i> <strong>Penting:</strong> Pastikan mengirim email PB ke alamat MD divisi yang sesuai dengan kategori barang. Pengiriman ke divisi yang salah dapat menyebabkan keterlambatan proses.</p>
+            </div>
+        </div>
+        
+        <!-- MONITORING SECTION -->
+        <div id="monitoring" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-clipboard-list"></i>
+                <h2>MONITORING & FOLLOW UP</h2>
+            </div>
+            
+            <div class="timeline-container">
+                <h3 style="color: var(--primary); margin-bottom: 20px;">Timeline Monitoring Permintaan Barang</h3>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Hari ke-0</div>
+                            <p>PB dibuat dan di-email ke MD divisi terkait</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Hari ke-7</div>
+                            <p>Jika barang belum sampai, KaDiv wajib menanyakan langsung kepada MD divisi bersangkutan</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Hari ke-14</div>
+                            <p>Jika barang belum sampai, KaDiv wajib menginformasikan ke grup toko masing-masing agar segera ditindaklanjuti</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="book-record">
+                <h3 style="color: var(--primary); margin-bottom: 20px;">Format Buku Data List PB</h3>
+                
+                <table class="record-table">
+                    <thead>
+                        <tr>
+                            <th>Tanggal</th>
+                            <th>Keterangan (Supplier)</th>
+                            <th>Diterima MD</th>
+                            <th>Deadline Datang</th>
+                            <th>Barang Datang</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Tanggal dibuat PB</td>
+                            <td>Nama supplier</td>
+                            <td>Tanggal & siapa yang menjawab email</td>
+                            <td>Perkiraan barang datang (lihat service level)</td>
+                            <td>Checklist jika sudah datang</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="content-box procurement">
+                <p><i class="fas fa-sync-alt"></i> <strong>Alternatif Pengisian Stok:</strong> Untuk barang yang sedang dipesan dan belum datang, toko diperbolehkan melihat stok di toko lain yang qty stoknya berlebihan dan meminta barang antar cabang (TO/TI) untuk mengisi kekosongan barang.</p>
+            </div>
+            
+            <div class="content-box warning">
+                <p><i class="fas fa-clipboard-check"></i> <strong>Catatan Revisi:</strong></p>
+                <p>SOP ini akan ditinjau/diubah/diperbaharui bilamana di kemudian hari ditemukan ketidaksesuaian.</p>
+                <p><strong>Revisi Terakhir:</strong> 14 April 2020</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2024 PT GrandMitra - Retail Bahan Bangunan. All rights reserved.</p>
+            <p>Dokumen SOP/RT/042/OP/FA/MD/2017 | Revisi: 14-04-2020</p>
+            <p>Jl. Meruya Selatan No.19, Jakarta Barat | Telp: (021) 584 1404 / 5890 7754 | Email: renotop.ho@gmail.com</p>
+            <a href="https://sofyanmujid.web.app/" class="footer-link" target="_blank">https://sofyanmujid.web.app/</a>
+        </footer>
+    </div>
+
+    <script>
+        // Navigation Tabs
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.nav-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all content sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show selected content section
+                const targetId = this.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+        
+        // Print Function
+        function printDocument() {
+            window.print();
+        }
+    </script>
+</body>
+</html>

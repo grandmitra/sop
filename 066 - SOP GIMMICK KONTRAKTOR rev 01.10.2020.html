@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOP Gimmick Kontraktor - Retail Bahan Bangunan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d5aa0;
+            --accent: #e53e3e;
+            --light: #f8f9fa;
+            --dark: #2d3748;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --reward: #9b59b6;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 70px;
+            margin-right: 20px;
+        }
+        
+        .header-text {
+            flex: 1;
+        }
+        
+        .doc-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .doc-subtitle {
+            font-size: 16px;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        
+        .doc-info {
+            text-align: right;
+        }
+        
+        .doc-details {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            flex-wrap: wrap;
+        }
+        
+        .nav-tab {
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 5px;
+        }
+        
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .nav-tab:hover:not(.active) {
+            background: rgba(26, 54, 93, 0.1);
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .section-title i {
+            margin-right: 12px;
+            font-size: 24px;
+        }
+        
+        .section-title h2 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        /* Content Boxes */
+        .content-box {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .content-box.warning {
+            border-left-color: var(--warning);
+            background: #fff9e6;
+        }
+        
+        .content-box.important {
+            border-left-color: var(--accent);
+            background: #fff4e6;
+        }
+        
+        .content-box.reward {
+            border-left-color: var(--reward);
+            background: #f4e6ff;
+        }
+        
+        /* Process Flow */
+        .process-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .process-step {
+            width: 90%;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            position: relative;
+            border-left: 5px solid var(--secondary);
+            transition: transform 0.3s ease;
+            opacity: 1 !important;
+            transform: translateX(0) !important;
+        }
+        
+        .process-step:hover {
+            transform: translateX(10px);
+        }
+        
+        .process-step::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: var(--secondary);
+        }
+        
+        .process-step:last-child::after {
+            display: none;
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 18px;
+        }
+        
+        /* Personnel Grid */
+        .personnel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .person-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+            border-top: 4px solid var(--secondary);
+            transition: transform 0.3s ease;
+        }
+        
+        .person-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .person-card i {
+            font-size: 32px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        /* Criteria Table */
+        .criteria-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .criteria-table th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .criteria-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .criteria-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .criteria-table tr:hover {
+            background: #f0f7fc;
+        }
+        
+        .score {
+            display: inline-block;
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 14px;
+        }
+        
+        .score-high {
+            background: #e8f5e8;
+            color: var(--success);
+        }
+        
+        .score-medium {
+            background: #fff4e6;
+            color: var(--warning);
+        }
+        
+        .score-low {
+            background: #ffe6e6;
+            color: var(--danger);
+        }
+        
+        /* Reward Grid */
+        .reward-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .reward-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            text-align: center;
+            border-top: 4px solid var(--reward);
+            transition: transform 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .reward-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .reward-badge {
+            position: absolute;
+            top: 15px;
+            right: -30px;
+            background: var(--reward);
+            color: white;
+            padding: 5px 30px;
+            transform: rotate(45deg);
+            font-size: 12px;
+            font-weight: 600;
+        }
+        
+        .reward-icon {
+            font-size: 48px;
+            color: var(--reward);
+            margin-bottom: 15px;
+        }
+        
+        .reward-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .reward-value {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--reward);
+            margin-bottom: 15px;
+        }
+        
+        .reward-description {
+            color: #666;
+            margin-bottom: 15px;
+        }
+        
+        .reward-items {
+            text-align: left;
+            margin-top: 15px;
+        }
+        
+        .reward-items li {
+            margin-bottom: 8px;
+            padding-left: 20px;
+            position: relative;
+        }
+        
+        .reward-items li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--success);
+            font-weight: bold;
+        }
+        
+        /* Print Button */
+        .print-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+        
+        .print-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .print-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        .footer-link {
+            color: var(--secondary);
+            text-decoration: none;
+            margin-top: 10px;
+            display: inline-block;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .doc-info {
+                text-align: center;
+                margin-top: 15px;
+            }
+            
+            .nav-tabs {
+                justify-content: center;
+            }
+            
+            .process-step {
+                width: 100%;
+            }
+            
+            .personnel-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .doc-title {
+                font-size: 22px;
+            }
+            
+            .print-container {
+                justify-content: center;
+            }
+            
+            .reward-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            .nav-tabs, footer, .print-container {
+                display: none;
+            }
+            
+            .content-section {
+                display: block !important;
+                box-shadow: none;
+                margin-bottom: 20px;
+            }
+            
+            @page {
+                size: landscape;
+                margin: 1cm;
+            }
+            
+            body {
+                background: white;
+                font-size: 12pt;
+                line-height: 1.4;
+            }
+            
+            .container {
+                max-width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+            
+            header {
+                border-radius: 0;
+                box-shadow: none;
+                margin-bottom: 20px;
+                padding: 15px;
+                border-bottom: 2px solid var(--primary);
+            }
+            
+            .content-section {
+                border-radius: 0;
+                box-shadow: none;
+                padding: 15px;
+                margin-bottom: 15px;
+                page-break-inside: avoid;
+            }
+            
+            .section-title {
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+            }
+            
+            .content-box {
+                margin: 10px 0;
+                padding: 15px;
+            }
+            
+            .process-step {
+                width: 100%;
+                margin: 10px 0;
+                padding: 15px;
+                page-break-inside: avoid;
+            }
+            
+            .personnel-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            
+            .person-card {
+                padding: 15px;
+            }
+            
+            .criteria-table {
+                font-size: 10pt;
+            }
+            
+            .criteria-table th, .criteria-table td {
+                padding: 10px;
+            }
+            
+            .reward-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .reward-card {
+                padding: 15px;
+            }
+        }
+
+        /* Form Styles */
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin: 20px 0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+        
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .submit-btn {
+            background-color: var(--success);
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: 20px;
+            width: 100%;
+            justify-content: center;
+            transition: background-color 0.3s;
+        }
+        
+        .submit-btn:hover {
+            background-color: #27ae60;
+        }
+        
+        /* Incentive Calculator */
+        .calculator-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin: 20px 0;
+        }
+        
+        .calc-result {
+            background: var(--light);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            margin-top: 20px;
+            border-left: 4px solid var(--reward);
+        }
+        
+        .calc-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        .calc-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--reward);
+        }
+        
+        .calc-note {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="https://grandmitra.com/wp-content/uploads/2024/09/gm-1536x328.png" alt="GrandMitra Logo" class="logo">
+                <div class="header-text">
+                    <h1 class="doc-title">STANDARD OPERATING PROCEDURE</h1>
+                    <p class="doc-subtitle">GIMMICK KONTRAKTOR / PROJECT - RETAIL BAHAN BANGUNAN</p>
+                </div>
+            </div>
+            <div class="doc-info">
+                <p class="doc-details"><strong>No. Dokumen:</strong> SOP/RT/066/OP/Mkt/Ksr/FA2019</p>
+                <p class="doc-details"><strong>Tgl Berlaku:</strong> 01 Oktober 2020</p>
+                <p class="doc-details"><strong>Revisi:</strong> 01.10.2020</p>
+                <p class="doc-details"><strong>Halaman:</strong> 1/2</p>
+            </div>
+        </header>
+        
+        <!-- Tombol Cetak -->
+        <div class="print-container">
+            <button class="print-btn" onclick="printDocument()">
+                <i class="fas fa-print"></i>
+                Cetak Dokumen
+            </button>
+        </div>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-target="tujuan"><i class="fas fa-bullseye"></i> TUJUAN</div>
+            <div class="nav-tab" data-target="ruang-lingkup"><i class="fas fa-expand-arrows-alt"></i> RUANG LINGKUP</div>
+            <div class="nav-tab" data-target="definisi"><i class="fas fa-book"></i> DEFINISI</div>
+            <div class="nav-tab" data-target="alur-proses"><i class="fas fa-project-diagram"></i> ALUR PROSES</div>
+            <div class="nav-tab" data-target="hadiah"><i class="fas fa-gift"></i> HADIAH & REWARD</div>
+            <div class="nav-tab" data-target="dokumen"><i class="fas fa-file-alt"></i> DOKUMEN</div>
+        </div>
+        
+        <!-- TUJUAN SECTION -->
+        <div id="tujuan" class="content-section active">
+            <div class="section-title">
+                <i class="fas fa-bullseye"></i>
+                <h2>TUJUAN</h2>
+            </div>
+            <div class="content-box">
+                <p>Prosedur ini bertujuan untuk menstandarisasikan program gimmick kontraktor/project guna memastikan:</p>
+                <ul style="margin: 15px 0 15px 20px;">
+                    <li>Peningkatan loyalitas dan retensi customer kontraktor</li>
+                    <li>Stimulasi pembelian dengan nilai transaksi yang lebih tinggi</li>
+                    <li>Motivasi sales project untuk aktif mencari dan mengelola kontraktor</li>
+                    <li>Pengelolaan hadiah yang sistematis dan terstruktur</li>
+                    <li>Transparansi dalam penyaluran reward dan insentif</li>
+                    <li>Dokumentasi yang lengkap untuk audit dan evaluasi program</li>
+                </ul>
+            </div>
+            <div class="content-box important">
+                <p><i class="fas fa-exclamation-circle"></i> <strong>Penting:</strong> Program gimmick yang terstruktur dapat meningkatkan penjualan project hingga 25% dan retensi kontraktor hingga 40%.</p>
+            </div>
+        </div>
+        
+        <!-- RUANG LINGKUP SECTION -->
+        <div id="ruang-lingkup" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-expand-arrows-alt"></i>
+                <h2>RUANG LINGKUP</h2>
+            </div>
+            <div class="content-box">
+                <p>Prosedur ini mencakup seluruh aspek program gimmick untuk kontraktor/project:</p>
+                <div class="personnel-grid">
+                    <div class="person-card">
+                        <i class="fas fa-hard-hat"></i>
+                        <h3>Kontraktor</h3>
+                        <p>Customer kontraktor yang melakukan pembelian untuk proyek</p>
+                    </div>
+                    <div class="person-card">
+                        <i class="fas fa-user-tie"></i>
+                        <h3>Sales Project</h3>
+                        <p>Tim sales yang menangani customer project/kontraktor</p>
+                    </div>
+                    <div class="person-card">
+                        <i class="fas fa-gifts"></i>
+                        <h3>Hadiah Kontraktor</h3>
+                        <p>Program pemberian hadiah berdasarkan nilai transaksi</p>
+                    </div>
+                    <div class="person-card">
+                        <i class="fas fa-money-bill-wave"></i>
+                        <h3>Insentif Sales</h3>
+                        <p>Reward untuk sales yang berhasil mencapai target</p>
+                    </div>
+                </div>
+            </div>
+            <div class="content-box">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Penanggung Jawab:</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Sales Project:</strong> Pengisian Form Visit, Pendataan kontraktor, Klaim hadiah</li>
+                    <li><strong>Kasir:</strong> Transaksi dengan nama sales "PROJECT"</li>
+                    <li><strong>Customer Service (CS):</strong> Rekap data project, Dokumentasi gimmick</li>
+                    <li><strong>Finance HO:</strong> Verifikasi invoice, Perhitungan insentif, Pembayaran reward</li>
+                    <li><strong>Admin Finance:</strong> Pengecekan data di sistem, Monitoring performa</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- DEFINISI SECTION -->
+        <div id="definisi" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-book"></i>
+                <h2>DEFINISI</h2>
+            </div>
+            <div class="content-box">
+                <div class="personnel-grid">
+                    <div class="person-card">
+                        <i class="fas fa-hard-hat"></i>
+                        <h3>Kontraktor</h3>
+                        <p>Customer yang melakukan pembelian untuk keperluan proyek konstruksi</p>
+                    </div>
+                    <div class="person-card">
+                        <i class="fas fa-file-signature"></i>
+                        <h3>Form Visit Sales Project</h3>
+                        <p>Dokumen pendataan kunjungan dan informasi kontraktor</p>
+                    </div>
+                    <div class="person-card">
+                        <i class="fas fa-gift"></i>
+                        <h3>Gimmick</h3>
+                        <p>Program pemberian hadiah berdasarkan nilai transaksi</p>
+                    </div>
+                    <div class="person-card">
+                        <i class="fas fa-award"></i>
+                        <h3>Insentif Sales</h3>
+                        <p>Reward 0,75% untuk sales yang mencapai 5 kontraktor dalam 2 bulan</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- ALUR PROSES SECTION -->
+        <div id="alur-proses" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-project-diagram"></i>
+                <h2>ALUR PROSES GIMMICK KONTRAKTOR</h2>
+            </div>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Pengisian Form Visit Sales Project</div>
+                    </div>
+                    <p>Sales Project mengisi Form Visit Sales Project untuk setiap kontraktor yang dikunjungi</p>
+                    <div class="content-box warning">
+                        <p><i class="fas fa-info-circle"></i> <strong>Data yang dicatat:</strong> Nama kontraktor, Perusahaan, Alamat proyek, Contact person, Telepon/email, Potensi nilai transaksi, Timeline proyek</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Pembelian oleh Kontraktor</div>
+                    </div>
+                    <p>Kontraktor melakukan pembelian sesuai dengan nilai transaksi tertentu</p>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Transaksi harus sesuai dengan data di Form Visit</li>
+                        <li>Pembelian dapat dilakukan secara bertahap</li>
+                        <li>Nilai kumulatif pembelian menentukan hadiah</li>
+                        <li>Invoice harus jelas mencantumkan data kontraktor</li>
+                    </ul>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Klaim Hadiah oleh Kontraktor</div>
+                    </div>
+                    <p>Kontraktor dapat mengklaim hadiah sesuai dengan range nilai transaksi</p>
+                    <div class="content-box">
+                        <p><strong>Syarat klaim:</strong> Form Visit Sales Project asli, Form Member (jika ada), Invoice pemotongan stok hadiah, Bukti pembelian lengkap</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">4</div>
+                        <div class="step-title">Transaksi oleh Kasir</div>
+                    </div>
+                    <p>Kasir melakukan transaksi dengan nama sales diganti "PROJECT"</p>
+                    <div class="content-box important">
+                        <p><i class="fas fa-exclamation-circle"></i> <strong>Penting:</strong> Pastikan nama sales diubah menjadi "PROJECT" untuk memudahkan tracking dan perhitungan insentif</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">5</div>
+                        <div class="step-title">Rekap Data oleh CS Toko</div>
+                    </div>
+                    <p>Customer Service merekap data project yang mendapatkan gimmick</p>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Mencatat di list kunjungan project</li>
+                        <li>Menulis nomor invoice terkait</li>
+                        <li>Memastikan kelengkapan dokumentasi</li>
+                        <li>Update status klaim hadiah</li>
+                    </ul>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">6</div>
+                        <div class="step-title">Pengiriman Rekap ke Finance HO</div>
+                    </div>
+                    <p>Rekap project diberikan ke Finance HO maksimal tanggal 5 setiap 2 bulan</p>
+                    <div class="content-box">
+                        <p><strong>Syarat pengiriman:</strong> Minimal ada 5 project, Data lengkap dan valid, Dilampiri dokumentasi pendukung, Disampaikan tepat waktu</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">7</div>
+                        <div class="step-title">Verifikasi oleh Admin Finance</div>
+                    </div>
+                    <p>Admin Finance mengecek invoice project di sistem dan menarik data untuk perhitungan</p>
+                    <div class="content-box warning">
+                        <p><i class="fas fa-info-circle"></i> <strong>Proses verifikasi:</strong> Cross-check data di sistem, Validasi invoice dan transaksi, Konfirmasi dengan toko jika diperlukan, Perhitungan insentif sesuai ketentuan</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">8</div>
+                        <div class="step-title">Pembayaran Insentif</div>
+                    </div>
+                    <p>Pembayaran insentif dilakukan setiap tanggal 20 untuk data yang sudah diverifikasi</p>
+                    <div class="content-box">
+                        <p><strong>Mekanisme pembayaran:</strong> Transfer ke rekening sales, Disertai slip gaji detail, Dilaporkan ke management, Arsip untuk audit</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- HADIAH & REWARD SECTION -->
+        <div id="hadiah" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-gift"></i>
+                <h2>HADIAH KONTRAKTOR & REWARD SALES</h2>
+            </div>
+            
+            <!-- Hadiah untuk Kontraktor -->
+            <h3 style="color: var(--primary); margin-bottom: 20px;">Range Hadiah untuk Kontraktor</h3>
+            <div class="reward-grid">
+                <div class="reward-card">
+                    <div class="reward-badge">LEVEL 1</div>
+                    <div class="reward-icon">
+                        <i class="fas fa-id-card"></i>
+                    </div>
+                    <div class="reward-title">Paket Basic</div>
+                    <div class="reward-value">Rp 1-4,999 Juta</div>
+                    <div class="reward-description">Untuk transaksi menengah</div>
+                    <div class="reward-items">
+                        <ul>
+                            <li>1 pcs RENOTOP CARD</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="reward-card">
+                    <div class="reward-badge">LEVEL 2</div>
+                    <div class="reward-icon">
+                        <i class="fas fa-wine-bottle"></i>
+                    </div>
+                    <div class="reward-title">Paket Silver</div>
+                    <div class="reward-value">Rp 5-10 Juta</div>
+                    <div class="reward-description">Untuk transaksi signifikan</div>
+                    <div class="reward-items">
+                        <ul>
+                            <li>1 pcs RENOTOP CARD</li>
+                            <li>1 pcs Botol Minum Kaca RENOTOP</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="reward-card">
+                    <div class="reward-badge">LEVEL 3</div>
+                    <div class="reward-icon">
+                        <i class="fas fa-umbrella"></i>
+                    </div>
+                    <div class="reward-title">Paket Gold</div>
+                    <div class="reward-value">>Rp 10-20 Juta</div>
+                    <div class="reward-description">Untuk transaksi besar</div>
+                    <div class="reward-items">
+                        <ul>
+                            <li>1 pcs RENOTOP CARD</li>
+                            <li>1 pcs Payung Standart RENOTOP</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="reward-card">
+                    <div class="reward-badge">LEVEL 4</div>
+                    <div class="reward-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <div class="reward-title">Paket Platinum</div>
+                    <div class="reward-value">>Rp 20 Juta</div>
+                    <div class="reward-description">Untuk transaksi premium</div>
+                    <div class="reward-items">
+                        <ul>
+                            <li>1 pcs RENOTOP CARD</li>
+                            <li>1 pcs Botol Minum Kaca RENOTOP</li>
+                            <li>1 pcs Payung Lipat RENOTOP</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Reward untuk Sales -->
+            <div class="content-box reward">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Reward untuk Sales Project</h3>
+                <p><strong>Kriteria:</strong> Sales yang berhasil meng-goal-kan 5 Kontraktor dalam waktu 2 bulan</p>
+                <p><strong>Reward:</strong> Insentif penjualan sebesar 0,75% dari total pembelanjaan</p>
+                <p><strong>Mekanisme:</strong> Dihitung berdasarkan total transaksi semua kontraktor yang berhasil di-goal-kan</p>
+            </div>
+            
+            <!-- Kalkulator Insentif -->
+            <div class="calculator-container">
+                <h3 style="color: var(--primary); margin-bottom: 20px;">Kalkulator Insentif Sales</h3>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="total-transaksi">Total Transaksi (Rp)</label>
+                        <input type="number" id="total-transaksi" placeholder="Masukkan total transaksi">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="jumlah-kontraktor">Jumlah Kontraktor</label>
+                        <input type="number" id="jumlah-kontraktor" placeholder="Masukkan jumlah kontraktor">
+                    </div>
+                </div>
+                
+                <button class="submit-btn" id="hitung-insentif">
+                    <i class="fas fa-calculator"></i>
+                    Hitung Insentif
+                </button>
+                
+                <div class="calc-result" id="hasil-insentif" style="display: none;">
+                    <div class="calc-title">Total Insentif yang Didapatkan</div>
+                    <div class="calc-value" id="nilai-insentif">-</div>
+                    <div class="calc-note" id="keterangan-insentif">-</div>
+                </div>
+            </div>
+            
+            <div class="content-box important">
+                <p><i class="fas fa-info-circle"></i> <strong>Ketentuan Penting:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li>Hadiah hanya dapat diklaim setelah pembelian dilakukan</li>
+                    <li>Form Visit harus dilampirkan saat klaim hadiah</li>
+                    <li>Insentif sales hanya berlaku untuk minimal 5 kontraktor dalam 2 bulan</li>
+                    <li>Perhitungan insentif berdasarkan total pembelanjaan semua kontraktor</li>
+                    <li>Pembayaran insentif dilakukan setiap tanggal 20</li>
+                    <li>Data rekap harus diserahkan ke Finance HO maksimal tanggal 5</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- DOKUMEN SECTION -->
+        <div id="dokumen" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-file-alt"></i>
+                <h2>DOKUMEN TERKAIT & TEMPLATE</h2>
+            </div>
+            
+            <div class="content-box">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Dokumen Wajib:</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Form Visit Sales Project:</strong> Dokumen pendataan kunjungan ke kontraktor</li>
+                    <li><strong>Form Member:</strong> Form keanggotaan untuk kontraktor (jika applicable)</li>
+                    <li><strong>Invoice Pemotongan Stok Hadiah:</strong> Dokumen pengeluaran hadiah dari gudang</li>
+                    <li><strong>List Kunjungan Project:</strong> Rekap data project oleh CS toko</li>
+                    <li><strong>Rekap Insentif Sales:</strong> Dokumen perhitungan reward untuk sales</li>
+                </ul>
+            </div>
+            
+            <div class="content-box warning">
+                <p><i class="fas fa-clock"></i> <strong>Timeline & Deadline:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Pengisian Form Visit:</strong> Setiap kunjungan ke kontraktor</li>
+                    <li><strong>Klaim Hadiah:</strong> Setelah pembelian dilakukan</li>
+                    <li><strong>Rekap Data oleh CS:</strong> Setiap akhir bulan</li>
+                    <li><strong>Pengiriman ke Finance HO:</strong> Maksimal tanggal 5 setiap 2 bulan</li>
+                    <li><strong>Verifikasi Finance:</strong> Tanggal 6-15</li>
+                    <li><strong>Pembayaran Insentif:</strong> Tanggal 20</li>
+                </ul>
+            </div>
+            
+            <div class="content-box">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">KPI (Key Performance Indicator):</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Jumlah Kontraktor Baru:</strong> ≥ 5 per sales dalam 2 bulan</li>
+                    <li><strong>Nilai Transaksi Project:</strong> ≥ Target yang ditetapkan</li>
+                    <li><strong>Conversion Rate Kunjungan:</strong> ≥ 30%</li>
+                    <li><strong>Kepuasan Kontraktor:</strong> ≥ 85%</li>
+                    <li><strong>Retensi Kontraktor:</strong> ≥ 60%</li>
+                    <li><strong>Ketepatan Waktu Rekap:</strong> 100% sebelum deadline</li>
+                    <li><strong>Akurasi Data:</strong> ≥ 95%</li>
+                    <li><strong>Efektivitas Program:</strong> ROI ≥ 150%</li>
+                </ul>
+            </div>
+            
+            <div class="content-box important">
+                <p><i class="fas fa-exclamation-circle"></i> <strong>Penting untuk Diingat:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li>Pastikan semua form diisi dengan lengkap dan benar</li>
+                    <li>Lampirkan semua dokumen pendukung saat klaim hadiah</li>
+                    <li>Ganti nama sales menjadi "PROJECT" pada saat transaksi</li>
+                    <li>Rekap data harus diserahkan tepat waktu ke Finance HO</li>
+                    <li>Komunikasikan program gimmick dengan jelas ke kontraktor</li>
+                    <li>Monitor stok hadiah dan lakukan pengadaan tepat waktu</li>
+                </ul>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2024 PT GrandMitra - Retail Bahan Bangunan. All rights reserved.</p>
+            <p>Dokumen SOP/RT/066/OP/Mkt/Ksr/FA2019 | Revisi: 01.10.2020 | Berlaku sejak: 01 Oktober 2020</p>
+            <p>Jl. Meruya Selatan No.19, Jakarta Barat | Telp: (021) 584 1404 / 5890 7754 | Email: renotop.ho@gmail.com</p>
+            <a href="https://sofyanmujid.web.app/" class="footer-link" target="_blank">https://sofyanmujid.web.app/</a>
+        </footer>
+    </div>
+
+    <script>
+        // Navigation Tabs
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.nav-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all content sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show selected content section
+                const targetId = this.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+        
+        // Print Function
+        function printDocument() {
+            window.print();
+        }
+        
+        // Kalkulator Insentif
+        document.getElementById('hitung-insentif').addEventListener('click', function() {
+            const totalTransaksi = parseFloat(document.getElementById('total-transaksi').value) || 0;
+            const jumlahKontraktor = parseInt(document.getElementById('jumlah-kontraktor').value) || 0;
+            
+            if (totalTransaksi <= 0 || jumlahKontraktor <= 0) {
+                alert('Harap masukkan nilai transaksi dan jumlah kontraktor yang valid!');
+                return;
+            }
+            
+            // Hitung insentif
+            const insentif = totalTransaksi * 0.0075; // 0.75%
+            
+            // Tampilkan hasil
+            document.getElementById('nilai-insentif').textContent = 'Rp ' + insentif.toLocaleString('id-ID');
+            
+            // Berikan keterangan
+            let keterangan = '';
+            if (jumlahKontraktor >= 5) {
+                keterangan = 'Selamat! Anda memenuhi syarat untuk mendapatkan insentif.';
+            } else {
+                keterangan = 'Catatan: Anda perlu mencapai minimal 5 kontraktor dalam 2 bulan untuk mendapatkan insentif.';
+            }
+            
+            document.getElementById('keterangan-insentif').textContent = keterangan;
+            document.getElementById('hasil-insentif').style.display = 'block';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOP Barang Rusak / Tidak Lengkap - Retail Bahan Bangunan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d5aa0;
+            --accent: #e53e3e;
+            --light: #f8f9fa;
+            --dark: #2d3748;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --damaged: #e53e3e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 70px;
+            margin-right: 20px;
+        }
+        
+        .header-text {
+            flex: 1;
+        }
+        
+        .doc-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .doc-subtitle {
+            font-size: 16px;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        
+        .doc-info {
+            text-align: right;
+        }
+        
+        .doc-details {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            flex-wrap: wrap;
+        }
+        
+        .nav-tab {
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 5px;
+        }
+        
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .nav-tab:hover:not(.active) {
+            background: rgba(26, 54, 93, 0.1);
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .section-title i {
+            margin-right: 12px;
+            font-size: 24px;
+        }
+        
+        .section-title h2 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        /* Content Boxes */
+        .content-box {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .content-box.warning {
+            border-left-color: var(--warning);
+            background: #fff9e6;
+        }
+        
+        .content-box.important {
+            border-left-color: var(--accent);
+            background: #fff4e6;
+        }
+        
+        .content-box.damaged {
+            border-left-color: var(--damaged);
+            background: #ffe6e6;
+        }
+        
+        /* Process Flow */
+        .process-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .process-step {
+            width: 90%;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            position: relative;
+            border-left: 5px solid var(--secondary);
+            transition: transform 0.3s ease;
+            opacity: 1 !important;
+            transform: translateX(0) !important;
+        }
+        
+        .process-step:hover {
+            transform: translateX(10px);
+        }
+        
+        .process-step::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: var(--secondary);
+        }
+        
+        .process-step:last-child::after {
+            display: none;
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 18px;
+        }
+        
+        /* Print Button */
+        .print-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+        
+        .print-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .print-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        .footer-link {
+            color: var(--secondary);
+            text-decoration: none;
+            margin-top: 10px;
+            display: inline-block;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .doc-info {
+                text-align: center;
+                margin-top: 15px;
+            }
+            
+            .nav-tabs {
+                justify-content: center;
+            }
+            
+            .process-step {
+                width: 100%;
+            }
+            
+            .doc-title {
+                font-size: 22px;
+            }
+            
+            .print-container {
+                justify-content: center;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            .nav-tabs, footer, .print-container {
+                display: none;
+            }
+            
+            .content-section {
+                display: block !important;
+                box-shadow: none;
+                margin-bottom: 20px;
+            }
+            
+            @page {
+                size: landscape;
+                margin: 1cm;
+            }
+            
+            body {
+                background: white;
+                font-size: 12pt;
+                line-height: 1.4;
+            }
+            
+            .container {
+                max-width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+            
+            header {
+                border-radius: 0;
+                box-shadow: none;
+                margin-bottom: 20px;
+                padding: 15px;
+                border-bottom: 2px solid var(--primary);
+            }
+            
+            .content-section {
+                border-radius: 0;
+                box-shadow: none;
+                padding: 15px;
+                margin-bottom: 15px;
+                page-break-inside: avoid;
+            }
+            
+            .section-title {
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+            }
+            
+            .content-box {
+                margin: 10px 0;
+                padding: 15px;
+            }
+            
+            .process-step {
+                width: 100%;
+                margin: 10px 0;
+                padding: 15px;
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Form Styles */
+        .form-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin: 20px 0;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary);
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .form-group input:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: var(--secondary);
+        }
+        
+        /* Role Grid */
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .role-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+            border-top: 4px solid var(--damaged);
+        }
+        
+        .role-icon {
+            font-size: 36px;
+            color: var(--damaged);
+            margin-bottom: 15px;
+        }
+        
+        .role-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* Email Badge */
+        .email-badge {
+            display: inline-block;
+            padding: 8px 16px;
+            background: var(--primary);
+            color: white;
+            border-radius: 6px;
+            font-weight: 600;
+            margin: 5px 0;
+            font-family: monospace;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="https://grandmitra.com/wp-content/uploads/2024/09/gm-1536x328.png" alt="GrandMitra Logo" class="logo">
+                <div class="header-text">
+                    <h1 class="doc-title">STANDARD OPERATING PROCEDURE</h1>
+                    <p class="doc-subtitle">BARANG RUSAK / TIDAK LENGKAP - RETAIL BAHAN BANGUNAN</p>
+                </div>
+            </div>
+            <div class="doc-info">
+                <p class="doc-details"><strong>No. Dokumen:</strong> SOP/RT/056/OP/FA/ADM/GR/2018</p>
+                <p class="doc-details"><strong>Tgl Berlaku:</strong> 2018</p>
+                <p class="doc-details"><strong>Update:</strong> 29-01-2019</p>
+                <p class="doc-details"><strong>Halaman:</strong> 1/1</p>
+            </div>
+        </header>
+        
+        <!-- Tombol Cetak -->
+        <div class="print-container">
+            <button class="print-btn" onclick="printDocument()">
+                <i class="fas fa-print"></i>
+                Cetak Dokumen
+            </button>
+        </div>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-target="tujuan"><i class="fas fa-bullseye"></i> TUJUAN</div>
+            <div class="nav-tab" data-target="proses"><i class="fas fa-project-diagram"></i> PROSES PENANGANAN</div>
+            <div class="nav-tab" data-target="formulir"><i class="fas fa-clipboard-list"></i> FORMULIR</div>
+            <div class="nav-tab" data-target="pelaporan"><i class="fas fa-file-export"></i> PELAPORAN</div>
+            <div class="nav-tab" data-target="tanggung-jawab"><i class="fas fa-users"></i> TANGGUNG JAWAB</div>
+        </div>
+        
+        <!-- TUJUAN SECTION -->
+        <div id="tujuan" class="content-section active">
+            <div class="section-title">
+                <i class="fas fa-bullseye"></i>
+                <h2>TUJUAN</h2>
+            </div>
+            <div class="content-box">
+                <p>Prosedur ini bertujuan untuk menstandarisasikan penanganan barang rusak dan tidak lengkap di toko, dengan memastikan:</p>
+                <ul style="margin: 15px 0 15px 20px;">
+                    <li>Proses identifikasi dan pelaporan yang terstruktur</li>
+                    <li>Dokumentasi yang lengkap untuk setiap barang rusak</li>
+                    <li>Koordinasi yang efektif antara toko dan merchandiser</li>
+                    <li>Proses retur/perbaikan yang tepat waktu</li>
+                    <li>Akuntabilitas dalam pengelolaan barang bermasalah</li>
+                </ul>
+            </div>
+            <div class="content-box important">
+                <p><i class="fas fa-exclamation-circle"></i> <strong>Cakupan Barang:</strong> SOP ini berlaku untuk barang rusak karena di toko dan barang yang tidak lengkap (missing parts/aksesoris).</p>
+            </div>
+            <div class="content-box damaged">
+                <p><i class="fas fa-tools"></i> <strong>Prinsip Utama:</strong> Setiap barang rusak/tidak lengkap harus melalui proses pelaporan yang standar menggunakan Form Barang Rusak sebelum diproses lebih lanjut.</p>
+            </div>
+        </div>
+        
+        <!-- PROSES SECTION -->
+        <div id="proses" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-project-diagram"></i>
+                <h2>PROSES PENANGANAN BARANG RUSAK</h2>
+            </div>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Identifikasi Barang Rusak</div>
+                    </div>
+                    <p>Staff toko mengidentifikasi barang yang rusak atau tidak lengkap di cabang</p>
+                    <div class="content-box warning">
+                        <p><i class="fas fa-info-circle"></i> <strong>Jenis Barang:</strong> Barang rusak fisik, barang tidak lengkap aksesoris, barang cacat produksi</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Penyerahan ke Admin Toko</div>
+                    </div>
+                    <p>Staff toko menyerahkan barang rusak tersebut kepada Admin Toko</p>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Barang harus diserahkan dalam kondisi asli</li>
+                        <li>Lengkapi dengan semua bagian/aksesoris yang tersisa</li>
+                        <li>Jangan membuang kemasan/bukti pembelian</li>
+                    </ul>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Pengisian Form Barang Rusak</div>
+                    </div>
+                    <p>Staff toko mengisi Form Barang Rusak yang lengkap</p>
+                    <div class="content-box">
+                        <p><strong>Kelengkapan Form:</strong> Pastikan semua data terisi dengan benar dan dilampiri foto kerusakan</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">4</div>
+                        <div class="step-title">Penerimaan oleh Admin</div>
+                    </div>
+                    <p>Admin Toko menerima barang rusak dan form yang sudah diisi</p>
+                    <div class="content-box important">
+                        <p><i class="fas fa-exclamation-circle"></i> <strong>Verifikasi:</strong> Admin memverifikasi kelengkapan form dan kondisi barang sebelum menerima</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">5</div>
+                        <div class="step-title">Pelaporan ke Team MD</div>
+                    </div>
+                    <p>Admin melaporkan barang rusak kepada Team MD untuk diproses retur/perbaikan</p>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Laporan dibuat secara tertulis</li>
+                        <li>Disertai form barang rusak yang lengkap</li>
+                        <li>CC ke Team Stock Control via email</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- FORMULIR SECTION -->
+        <div id="formulir" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-clipboard-list"></i>
+                <h2>FORMULIR BARANG RUSAK</h2>
+            </div>
+            
+            <div class="form-container">
+                <h3 style="color: var(--primary); margin-bottom: 20px;">Data yang Harus Diisi dalam Form Barang Rusak:</h3>
+                
+                <div class="form-group">
+                    <label for="tanggal">Tanggal <span style="color: var(--danger);">*</span></label>
+                    <input type="date" id="tanggal" placeholder="Pilih tanggal identifikasi">
+                </div>
+                
+                <div class="form-group">
+                    <label for="nama-barang">Nama Barang <span style="color: var(--danger);">*</span></label>
+                    <input type="text" id="nama-barang" placeholder="Masukkan nama barang lengkap">
+                </div>
+                
+                <div class="form-group">
+                    <label for="barcode">Barcode Barang <span style="color: var(--danger);">*</span></label>
+                    <input type="text" id="barcode" placeholder="Scan atau masukkan barcode">
+                </div>
+                
+                <div class="form-group">
+                    <label for="keterangan">Keterangan Kerusakan <span style="color: var(--danger);">*</span></label>
+                    <textarea id="keterangan" rows="4" placeholder="Jelaskan secara detail jenis kerusakan atau ketidaklengkapan"></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="foto">Foto Kerusakan Barang <span style="color: var(--danger);">*</span></label>
+                    <input type="file" id="foto" accept="image/*">
+                    <small style="color: #666;">Unggah foto yang jelas menunjukkan kerusakan/ketidaklengkapan</small>
+                </div>
+            </div>
+            
+            <div class="content-box damaged">
+                <p><i class="fas fa-camera"></i> <strong>Pentingnya Dokumentasi Foto:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li>Foto harus jelas dan menunjukkan area kerusakan</li>
+                    <li>Amil foto dari beberapa sudut jika diperlukan</li>
+                    <li>Pastikan barcode/nama barang terlihat dalam foto</li>
+                    <li>Foto menjadi bukti visual untuk proses retur</li>
+                </ul>
+            </div>
+            
+            <div class="content-box warning">
+                <p><i class="fas fa-clipboard-check"></i> <strong>Kelengkapan Form:</strong> Form Barang Rusak tidak akan diproses jika tidak dilengkapi dengan semua data yang diperlukan, termasuk foto kerusakan.</p>
+            </div>
+        </div>
+        
+        <!-- PELAPORAN SECTION -->
+        <div id="pelaporan" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-file-export"></i>
+                <h2>PROSES PELAPORAN</h2>
+            </div>
+            
+            <div class="role-grid">
+                <div class="role-card">
+                    <div class="role-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="role-title">Admin Toko</div>
+                    <p>Menerima barang rusak dan form, kemudian melaporkan ke Team MD</p>
+                </div>
+                
+                <div class="role-card">
+                    <div class="role-icon">
+                        <i class="fas fa-people-carry"></i>
+                    </div>
+                    <div class="role-title">Team MD</div>
+                    <p>Memproses laporan untuk retur atau perbaikan barang</p>
+                </div>
+                
+                <div class="role-card">
+                    <div class="role-icon">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div class="role-title">Stock Control</div>
+                    <p>Monitoring dan validasi laporan barang rusak</p>
+                </div>
+            </div>
+            
+            <div class="content-box important">
+                <p><i class="fas fa-envelope"></i> <strong>Email Pelaporan:</strong> Setiap laporan barang rusak harus ditembuskan ke Team Stock Control melalui email:</p>
+                <div class="email-badge">renotop.fa@gmail.com</div>
+            </div>
+            
+            <div class="content-box">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Alur Pelaporan:</h3>
+                <ol style="margin-left: 20px;">
+                    <li><strong>Admin Toko</strong> menerima barang dan form lengkap</li>
+                    <li><strong>Admin Toko</strong> melaporkan ke Team MD divisi terkait</li>
+                    <li><strong>Team MD</strong> memproses untuk retur/perbaikan</li>
+                    <li><strong>CC Email</strong> ke Stock Control untuk monitoring</li>
+                    <li><strong>Stock Control</strong> melakukan validasi dan tracking</li>
+                </ol>
+            </div>
+            
+            <div class="content-box damaged">
+                <p><i class="fas fa-sync-alt"></i> <strong>Proses Retur/Perbaikan:</strong> Setelah laporan diterima, Team MD akan memproses barang rusak melalui mekanisme retur ke supplier atau perbaikan internal sesuai dengan kebijakan yang berlaku.</p>
+            </div>
+        </div>
+        
+        <!-- TANGGUNG JAWAB SECTION -->
+        <div id="tanggung-jawab" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-users"></i>
+                <h2>TANGGUNG JAWAB & AKUNTABILITAS</h2>
+            </div>
+            
+            <div class="content-box">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Struktur Tanggung Jawab:</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Staff Toko:</strong> Identifikasi barang rusak, pengisian form, penyerahan ke admin</li>
+                    <li><strong>Admin Toko:</strong> Penerimaan barang, verifikasi form, pelaporan ke MD</li>
+                    <li><strong>Team MD:</strong> Proses retur/perbaikan, koordinasi dengan supplier</li>
+                    <li><strong>Stock Control:</strong> Monitoring laporan, validasi data, tracking proses</li>
+                    <li><strong>Manager Operasional:</strong> Supervisi overall proses penanganan</li>
+                </ul>
+            </div>
+            
+            <div class="content-box warning">
+                <p><i class="fas fa-exclamation-triangle"></i> <strong>Dokumentasi Wajib:</strong> Setiap barang rusak/tidak lengkap harus disertai dengan Form Barang Rusak yang lengkap. Tanpa form yang lengkap, barang tidak akan diproses untuk retur/perbaikan.</p>
+            </div>
+            
+            <div class="content-box important">
+                <p><i class="fas fa-clock"></i> <strong>Timeline Penanganan:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Identifikasi:</strong> Segera setelah ditemukan barang rusak</li>
+                    <li><strong>Pengisian Form:</strong> Maksimal 1 hari setelah identifikasi</li>
+                    <li><strong>Pelaporan:</strong> Maksimal 1 hari kerja setelah form lengkap</li>
+                    <li><strong>Proses MD:</strong> Sesuai dengan kebijakan supplier dan perusahaan</li>
+                </ul>
+            </div>
+            
+            <div class="content-box damaged">
+                <p><i class="fas fa-archive"></i> <strong>Penyimpanan Barang:</strong> Barang rusak yang sudah dilaporkan harus disimpan di area khusus yang ditentukan, dengan label yang jelas menandakan status "Dalam Proses Retur/Perbaikan".</p>
+            </div>
+            
+            <div class="content-box warning">
+                <p><i class="fas fa-clipboard-check"></i> <strong>Catatan Revisi:</strong></p>
+                <p>SOP ini akan ditinjau/diubah/diperbaharui bilamana di kemudian hari ditemukan ketidaksesuaian.</p>
+                <p><strong>Update Terakhir:</strong> 29 Januari 2019</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2024 PT GrandMitra - Retail Bahan Bangunan. All rights reserved.</p>
+            <p>Dokumen SOP/RT/056/OP/FA/ADM/GR/2018 | Update: 29-01-2019</p>
+            <p>Jl. Meruya Selatan No.19, Jakarta Barat | Telp: (021) 584 1404 / 5890 7754 | Email: renotop.ho@gmail.com</p>
+            <a href="https://sofyanmujid.web.app/" class="footer-link" target="_blank">https://sofyanmujid.web.app/</a>
+        </footer>
+    </div>
+
+    <script>
+        // Navigation Tabs
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.nav-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all content sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show selected content section
+                const targetId = this.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+        
+        // Print Function
+        function printDocument() {
+            window.print();
+        }
+        
+        // Set current date for form
+        document.addEventListener('DOMContentLoaded', function() {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('tanggal').value = today;
+        });
+    </script>
+</body>
+</html>

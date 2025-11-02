@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOP Barang Expired - Retail Bahan Bangunan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d5aa0;
+            --accent: #e53e3e;
+            --light: #f8f9fa;
+            --dark: #2d3748;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --expired: #d69e2e;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 70px;
+            margin-right: 20px;
+        }
+        
+        .header-text {
+            flex: 1;
+        }
+        
+        .doc-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .doc-subtitle {
+            font-size: 16px;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        
+        .doc-info {
+            text-align: right;
+        }
+        
+        .doc-details {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            flex-wrap: wrap;
+        }
+        
+        .nav-tab {
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 5px;
+        }
+        
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .nav-tab:hover:not(.active) {
+            background: rgba(26, 54, 93, 0.1);
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .section-title i {
+            margin-right: 12px;
+            font-size: 24px;
+        }
+        
+        .section-title h2 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        /* Content Boxes */
+        .content-box {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .content-box.warning {
+            border-left-color: var(--warning);
+            background: #fff9e6;
+        }
+        
+        .content-box.important {
+            border-left-color: var(--accent);
+            background: #fff4e6;
+        }
+        
+        .content-box.expired {
+            border-left-color: var(--expired);
+            background: #fffaf0;
+        }
+        
+        /* Print Button */
+        .print-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+        
+        .print-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .print-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        .footer-link {
+            color: var(--secondary);
+            text-decoration: none;
+            margin-top: 10px;
+            display: inline-block;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .doc-info {
+                text-align: center;
+                margin-top: 15px;
+            }
+            
+            .nav-tabs {
+                justify-content: center;
+            }
+            
+            .doc-title {
+                font-size: 22px;
+            }
+            
+            .print-container {
+                justify-content: center;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            .nav-tabs, footer, .print-container {
+                display: none;
+            }
+            
+            .content-section {
+                display: block !important;
+                box-shadow: none;
+                margin-bottom: 20px;
+            }
+            
+            @page {
+                size: landscape;
+                margin: 1cm;
+            }
+            
+            body {
+                background: white;
+                font-size: 12pt;
+                line-height: 1.4;
+            }
+            
+            .container {
+                max-width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+            
+            header {
+                border-radius: 0;
+                box-shadow: none;
+                margin-bottom: 20px;
+                padding: 15px;
+                border-bottom: 2px solid var(--primary);
+            }
+            
+            .content-section {
+                border-radius: 0;
+                box-shadow: none;
+                padding: 15px;
+                margin-bottom: 15px;
+                page-break-inside: avoid;
+            }
+            
+            .section-title {
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+            }
+            
+            .content-box {
+                margin: 10px 0;
+                padding: 15px;
+            }
+        }
+
+        /* Brand Grid */
+        .brand-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .brand-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--expired);
+        }
+        
+        .brand-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .brand-header i {
+            font-size: 28px;
+            margin-right: 15px;
+            color: var(--expired);
+        }
+        
+        .brand-list {
+            margin-left: 20px;
+        }
+        
+        .brand-list li {
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+        
+        /* Timeline Badge */
+        .timeline-badge {
+            display: inline-block;
+            padding: 6px 12px;
+            background: var(--expired);
+            color: white;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-left: 10px;
+        }
+        
+        .timeline-badge.danger {
+            background: var(--danger);
+        }
+        
+        .timeline-badge.warning {
+            background: var(--warning);
+        }
+        
+        /* Responsibility Grid */
+        .responsibility-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+        
+        .responsibility-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+            border-top: 4px solid var(--expired);
+        }
+        
+        .responsibility-icon {
+            font-size: 36px;
+            color: var(--expired);
+            margin-bottom: 15px;
+        }
+        
+        .responsibility-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+        
+        /* Reporting Table */
+        .reporting-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .reporting-table th {
+            background: var(--primary);
+            color: white;
+            padding: 15px;
+            text-align: left;
+        }
+        
+        .reporting-table td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .reporting-table tr:nth-child(even) {
+            background: #f9f9f9;
+        }
+        
+        .reporting-table tr:hover {
+            background: #f0f7fc;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="https://grandmitra.com/wp-content/uploads/2024/09/gm-1536x328.png" alt="GrandMitra Logo" class="logo">
+                <div class="header-text">
+                    <h1 class="doc-title">STANDARD OPERATING PROCEDURE</h1>
+                    <p class="doc-subtitle">BARANG EXPIRED - RETAIL BAHAN BANGUNAN</p>
+                </div>
+            </div>
+            <div class="doc-info">
+                <p class="doc-details"><strong>No. Dokumen:</strong> SOP/RT/062/OP/MD/FA/2018</p>
+                <p class="doc-details"><strong>Tgl Berlaku:</strong> 2018</p>
+                <p class="doc-details"><strong>Revisi:</strong> -</p>
+                <p class="doc-details"><strong>Halaman:</strong> 1/1</p>
+            </div>
+        </header>
+        
+        <!-- Tombol Cetak -->
+        <div class="print-container">
+            <button class="print-btn" onclick="printDocument()">
+                <i class="fas fa-print"></i>
+                Cetak Dokumen
+            </button>
+        </div>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-target="tujuan"><i class="fas fa-bullseye"></i> TUJUAN</div>
+            <div class="nav-tab" data-target="jadwal-cek"><i class="fas fa-calendar-check"></i> JADWAL CEK</div>
+            <div class="nav-tab" data-target="kategori-barang"><i class="fas fa-boxes"></i> KATEGORI BARANG</div>
+            <div class="nav-tab" data-target="pelaporan"><i class="fas fa-file-export"></i> PELAPORAN</div>
+            <div class="nav-tab" data-target="tanggung-jawab"><i class="fas fa-user-shield"></i> TANGGUNG JAWAB</div>
+        </div>
+        
+        <!-- TUJUAN SECTION -->
+        <div id="tujuan" class="content-section active">
+            <div class="section-title">
+                <i class="fas fa-bullseye"></i>
+                <h2>TUJUAN</h2>
+            </div>
+            <div class="content-box">
+                <p>Prosedur ini bertujuan untuk menstandarisasikan pengelolaan barang expired di toko, dengan memastikan:</p>
+                <ul style="margin: 15px 0 15px 20px;">
+                    <li>Pengecekan rutin barang dengan tanggal kadaluarsa</li>
+                    <li>Pelaporan yang tepat waktu sebelum barang expired</li>
+                    <li>Akuntabilitas dalam pengelolaan stok barang expired</li>
+                    <li>Minimalisasi kerugian akibat barang expired</li>
+                    <li>Koordinasi yang efektif antara toko dan merchandiser</li>
+                </ul>
+            </div>
+            <div class="content-box important">
+                <p><i class="fas fa-exclamation-circle"></i> <strong>Kewajiban Rutin:</strong> Setiap cabang harus rutin mengecek barang-barang yang mempunyai tanggal expired sesuai dengan jadwal yang telah ditetapkan.</p>
+            </div>
+            <div class="content-box expired">
+                <p><i class="fas fa-clock"></i> <strong>Prinsip Utama:</strong> Pencegahan lebih baik daripada penanganan. Setiap barang expired harus dilaporkan sebelum mencapai tanggal kadaluarsa sesuai ketentuan masing-masing brand.</p>
+            </div>
+        </div>
+        
+        <!-- JADWAL CEK SECTION -->
+        <div id="jadwal-cek" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-calendar-check"></i>
+                <h2>JADWAL & TANGGUNG JAWAB CEK BARANG</h2>
+            </div>
+            
+            <div class="responsibility-grid">
+                <div class="responsibility-card">
+                    <div class="responsibility-icon">
+                        <i class="fas fa-store"></i>
+                    </div>
+                    <div class="responsibility-title">Semua Cabang</div>
+                    <p>Wajib melakukan pengecekan rutin barang expired sesuai jadwal</p>
+                </div>
+                
+                <div class="responsibility-card">
+                    <div class="responsibility-icon">
+                        <i class="fas fa-user-tie"></i>
+                    </div>
+                    <div class="responsibility-title">SM / ASM</div>
+                    <p>Penanggung jawab utama pengecekan barang expired</p>
+                </div>
+                
+                <div class="responsibility-card">
+                    <div class="responsibility-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="responsibility-title">KaDiv & Staff</div>
+                    <p>Dapat dikoordinasikan untuk membantu pengecekan</p>
+                </div>
+            </div>
+            
+            <div class="content-box">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Struktur Tanggung Jawab:</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>SM/ASM:</strong> Penanggung jawab utama pengecekan barang expired</li>
+                    <li><strong>KaDiv:</strong> Dapat dikoordinasikan untuk melakukan pengecekan</li>
+                    <li><strong>Staff Cabang:</strong> Dapat dilibatkan dalam proses pengecekan</li>
+                    <li><strong>Koordinasi:</strong> SM/ASM mengkoordinasikan dengan staff di cabang masing-masing</li>
+                </ul>
+            </div>
+            
+            <div class="content-box warning">
+                <p><i class="fas fa-info-circle"></i> <strong>Frekuensi Pengecekan:</strong> Pengecekan harus dilakukan secara rutin dan berkala, dengan prioritas pada barang yang mendekati tanggal expired sesuai ketentuan masing-masing brand.</p>
+            </div>
+        </div>
+        
+        <!-- KATEGORI BARANG SECTION -->
+        <div id="kategori-barang" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-boxes"></i>
+                <h2>KATEGORI BARANG & JADWAL PELAPORAN</h2>
+            </div>
+            
+            <div class="brand-grid">
+                <div class="brand-card">
+                    <div class="brand-header">
+                        <i class="fas fa-wine-bottle"></i>
+                        <h3>Kategori Minuman</h3>
+                    </div>
+                    <p><strong>Brand:</strong> ABC, SOSRO, POCARI SWEET</p>
+                    <p><strong>Waktu Pelaporan:</strong></p>
+                    <ul class="brand-list">
+                        <li>Harus dilaporkan <span class="timeline-badge danger">H-3 bulan</span> sebelum tanggal expired</li>
+                        <li>Minuman memiliki masa expired yang relatif pendek</li>
+                        <li>Perlu monitoring intensif</li>
+                    </ul>
+                </div>
+                
+                <div class="brand-card">
+                    <div class="brand-header">
+                        <i class="fas fa-battery-full"></i>
+                        <h3>Kategori Elektronik & Perlengkapan</h3>
+                    </div>
+                    <p><strong>Brand:</strong> ENERGIZER, CARRERA, STELA, BAYFRESH, GLADE, KIT, BEBEK, YURI, LITTLE TREES</p>
+                    <p><strong>Waktu Pelaporan:</strong></p>
+                    <ul class="brand-list">
+                        <li>Harus dilaporkan <span class="timeline-badge warning">H-1 bulan</span> sebelum tanggal expired</li>
+                        <li>Baterai dan produk perawatan</li>
+                        <li>Masa expired menengah</li>
+                    </ul>
+                </div>
+                
+                <div class="brand-card">
+                    <div class="brand-header">
+                        <i class="fas fa-paint-roller"></i>
+                        <h3>Kategori Cat</h3>
+                    </div>
+                    <p><strong>Brand:</strong> MOWILEX</p>
+                    <p><strong>Waktu Pelaporan:</strong></p>
+                    <ul class="brand-list">
+                        <li>Harus dilaporkan <span class="timeline-badge">H-5 tahun</span> dari tanggal pembelian</li>
+                        <li>Masa expired sangat panjang</li>
+                        <li>Berdasarkan tanggal pembelian, bukan produksi</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="content-box important">
+                <p><i class="fas fa-exclamation-circle"></i> <strong>Perhatian Khusus MOWILEX:</strong> Untuk brand MOWILEX, perhitungan expired dilakukan berdasarkan tanggal pembelian barang, bukan tanggal produksi. Pelaporan dilakukan 5 tahun setelah tanggal pembelian.</p>
+            </div>
+            
+            <div class="reporting-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Kategori</th>
+                            <th>Brand</th>
+                            <th>Waktu Pelaporan</th>
+                            <th>Keterangan</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Minuman</td>
+                            <td>ABC, SOSRO, POCARI SWEET</td>
+                            <td><strong>H-3 bulan</strong> sebelum expired</td>
+                            <td>Masa expired pendek</td>
+                        </tr>
+                        <tr>
+                            <td>Elektronik & Perlengkapan</td>
+                            <td>ENERGIZER, CARRERA, STELA, BAYFRESH, GLADE, KIT, BEBEK, YURI, LITTLE TREES</td>
+                            <td><strong>H-1 bulan</strong> sebelum expired</td>
+                            <td>Baterai, produk perawatan</td>
+                        </tr>
+                        <tr>
+                            <td>Cat</td>
+                            <td>MOWILEX</td>
+                            <td><strong>H-5 tahun</strong> dari pembelian</td>
+                            <td>Berdasarkan tanggal pembelian</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- PELAPORAN SECTION -->
+        <div id="pelaporan" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-file-export"></i>
+                <h2>PROSES PELAPORAN BARANG EXPIRED</h2>
+            </div>
+            
+            <div class="content-box">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Prosedur Pelaporan:</h3>
+                <ol style="margin-left: 20px;">
+                    <li><strong>Identifikasi Barang:</strong> SM/ASM/KaDiv mengidentifikasi barang yang mendekati tanggal expired sesuai ketentuan</li>
+                    <li><strong>Pembuatan Data:</strong> Membuat data lengkap barang yang akan expired</li>
+                    <li><strong>Pengiriman Email:</strong> Mengirimkan data via email kepada MD divisi masing-masing</li>
+                    <li><strong>CC Email:</strong> Men-cc-kan email ke divisi Stock Control dan Manager Operasional</li>
+                    <li><strong>Dokumentasi:</strong> Menyimpan bukti pengiriman email</li>
+                </ol>
+            </div>
+            
+            <div class="content-box expired">
+                <p><i class="fas fa-envelope"></i> <strong>Format Email Pelaporan:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Kepada:</strong> MD divisi masing-masing</li>
+                    <li><strong>CC:</strong> Divisi Stock Control dan Manager Operasional</li>
+                    <li><strong>Subjek:</strong> Laporan Barang Expired - [Nama Cabang] - [Tanggal]</li>
+                    <li><strong>Isi:</strong> Data lengkap barang yang mendekati expired</li>
+                    <li><strong>Lampiran:</strong> File excel/data barang jika diperlukan</li>
+                </ul>
+            </div>
+            
+            <div class="content-box important">
+                <p><i class="fas fa-clock"></i> <strong>Barang Expired Sebelum Waktu:</strong> Barang yang expired sebelum masanya (misalnya karena kerusakan) dapat dilaporkan kapan saja dengan mengikuti prosedur pelaporan yang sama.</p>
+            </div>
+        </div>
+        
+        <!-- TANGGUNG JAWAB SECTION -->
+        <div id="tanggung-jawab" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-user-shield"></i>
+                <h2>AKUNTABILITAS & TANGGUNG JAWAB</h2>
+            </div>
+            
+            <div class="content-box warning">
+                <p><i class="fas fa-exclamation-triangle"></i> <strong>Konsekuensi Keterlambatan:</strong> Jika pelaporan barang expired melebihi dari ketentuan yang telah ditetapkan, maka barang tersebut akan menjadi tanggung jawab dari SM/ASM.</p>
+            </div>
+            
+            <div class="content-box">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Struktur Akuntabilitas:</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>SM/ASM:</strong> Penanggung jawab utama jika terjadi keterlambatan pelaporan</li>
+                    <li><strong>KaDiv:</strong> Bertanggung jawab dalam proses pengecekan dan identifikasi</li>
+                    <li><strong>MD Divisi:</strong> Bertanggung jawab menindaklanjuti laporan yang diterima</li>
+                    <li><strong>Stock Control:</strong> Monitoring dan validasi laporan barang expired</li>
+                    <li><strong>Manager Operasional:</strong> Supervisi overall proses</li>
+                </ul>
+            </div>
+            
+            <div class="content-box expired">
+                <p><i class="fas fa-balance-scale"></i> <strong>Prinsip Tanggung Jawab Finansial:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li>Barang yang terlambat dilaporkan menjadi tanggungan SM/ASM</li>
+                    <li>Nilai tanggungan sesuai dengan harga beli barang</li>
+                    <li>Proses pembebanan melalui mekanisme akuntansi</li>
+                    <li>Dokumentasi sebagai bukti akuntabilitas</li>
+                </ul>
+            </div>
+            
+            <div class="content-box important">
+                <p><i class="fas fa-clipboard-check"></i> <strong>Catatan Revisi:</strong></p>
+                <p>SOP ini akan ditinjau/diubah/diperbaharui bilamana di kemudian hari ditemukan ketidaksesuaian.</p>
+                <p><strong>Dokumen Berlaku sejak:</strong> 2018</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2024 PT GrandMitra - Retail Bahan Bangunan. All rights reserved.</p>
+            <p>Dokumen SOP/RT/062/OP/MD/FA/2018 | Berlaku sejak: 2018</p>
+            <p>Jl. Meruya Selatan No.19, Jakarta Barat | Telp: (021) 584 1404 / 5890 7754 | Email: renotop.ho@gmail.com</p>
+            <a href="https://sofyanmujid.web.app/" class="footer-link" target="_blank">https://sofyanmujid.web.app/</a>
+        </footer>
+    </div>
+
+    <script>
+        // Navigation Tabs
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.nav-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all content sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show selected content section
+                const targetId = this.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+        
+        // Print Function
+        function printDocument() {
+            window.print();
+        }
+    </script>
+</body>
+</html>

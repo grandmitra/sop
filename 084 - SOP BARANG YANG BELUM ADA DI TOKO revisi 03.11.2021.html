@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOP Barang yang Belum Ada di Toko - Retail Bahan Bangunan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d5aa0;
+            --accent: #e53e3e;
+            --light: #f8f9fa;
+            --dark: #2d3748;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --finance: #2b6cb0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 70px;
+            margin-right: 20px;
+        }
+        
+        .header-text {
+            flex: 1;
+        }
+        
+        .doc-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .doc-subtitle {
+            font-size: 16px;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        
+        .doc-info {
+            text-align: right;
+        }
+        
+        .doc-details {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            flex-wrap: wrap;
+        }
+        
+        .nav-tab {
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 5px;
+        }
+        
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .nav-tab:hover:not(.active) {
+            background: rgba(26, 54, 93, 0.1);
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .section-title i {
+            margin-right: 12px;
+            font-size: 24px;
+        }
+        
+        .section-title h2 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        /* Content Boxes */
+        .content-box {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .content-box.warning {
+            border-left-color: var(--warning);
+            background: #fff9e6;
+        }
+        
+        .content-box.important {
+            border-left-color: var(--accent);
+            background: #fff4e6;
+        }
+        
+        .content-box.finance {
+            border-left-color: var(--finance);
+            background: #ebf8ff;
+        }
+        
+        /* Process Flow */
+        .process-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .process-step {
+            width: 90%;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            position: relative;
+            border-left: 5px solid var(--secondary);
+            transition: transform 0.3s ease;
+            opacity: 1 !important;
+            transform: translateX(0) !important;
+        }
+        
+        .process-step:hover {
+            transform: translateX(10px);
+        }
+        
+        .process-step::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: var(--secondary);
+        }
+        
+        .process-step:last-child::after {
+            display: none;
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 18px;
+        }
+        
+        /* Personnel Grid */
+        .personnel-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .person-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            text-align: center;
+            border-top: 4px solid var(--secondary);
+            transition: transform 0.3s ease;
+        }
+        
+        .person-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .person-card i {
+            font-size: 32px;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+        
+        /* Print Button */
+        .print-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+        
+        .print-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .print-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        .footer-link {
+            color: var(--secondary);
+            text-decoration: none;
+            margin-top: 10px;
+            display: inline-block;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .doc-info {
+                text-align: center;
+                margin-top: 15px;
+            }
+            
+            .nav-tabs {
+                justify-content: center;
+            }
+            
+            .process-step {
+                width: 100%;
+            }
+            
+            .personnel-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .doc-title {
+                font-size: 22px;
+            }
+            
+            .print-container {
+                justify-content: center;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            .nav-tabs, footer, .print-container {
+                display: none;
+            }
+            
+            .content-section {
+                display: block !important;
+                box-shadow: none;
+                margin-bottom: 20px;
+            }
+            
+            @page {
+                size: landscape;
+                margin: 1cm;
+            }
+            
+            body {
+                background: white;
+                font-size: 12pt;
+                line-height: 1.4;
+            }
+            
+            .container {
+                max-width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+            
+            header {
+                border-radius: 0;
+                box-shadow: none;
+                margin-bottom: 20px;
+                padding: 15px;
+                border-bottom: 2px solid var(--primary);
+            }
+            
+            .content-section {
+                border-radius: 0;
+                box-shadow: none;
+                padding: 15px;
+                margin-bottom: 15px;
+                page-break-inside: avoid;
+            }
+            
+            .section-title {
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+            }
+            
+            .content-box {
+                margin: 10px 0;
+                padding: 15px;
+            }
+            
+            .process-step {
+                width: 100%;
+                margin: 10px 0;
+                padding: 15px;
+                page-break-inside: avoid;
+            }
+            
+            .personnel-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            
+            .person-card {
+                padding: 15px;
+            }
+        }
+
+        /* Role Grid */
+        .role-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .role-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--finance);
+        }
+        
+        .role-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .role-header i {
+            font-size: 28px;
+            margin-right: 15px;
+            color: var(--finance);
+        }
+        
+        .responsibility-list {
+            margin-left: 20px;
+        }
+        
+        .responsibility-list li {
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="https://grandmitra.com/wp-content/uploads/2024/09/gm-1536x328.png" alt="GrandMitra Logo" class="logo">
+                <div class="header-text">
+                    <h1 class="doc-title">STANDARD OPERATING PROCEDURE</h1>
+                    <p class="doc-subtitle">BARANG YANG BELUM ADA DI TOKO - RETAIL BAHAN BANGUNAN</p>
+                </div>
+            </div>
+            <div class="doc-info">
+                <p class="doc-details"><strong>No. Dokumen:</strong> SOP/RT/084/OP/MD/FA/2020</p>
+                <p class="doc-details"><strong>Tgl Berlaku:</strong> 2020</p>
+                <p class="doc-details"><strong>Revisi:</strong> 03-11-2021</p>
+                <p class="doc-details"><strong>Halaman:</strong> 1/1</p>
+            </div>
+        </header>
+        
+        <!-- Tombol Cetak -->
+        <div class="print-container">
+            <button class="print-btn" onclick="printDocument()">
+                <i class="fas fa-print"></i>
+                Cetak Dokumen
+            </button>
+        </div>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-target="tujuan"><i class="fas fa-bullseye"></i> TUJUAN</div>
+            <div class="nav-tab" data-target="alur-proses"><i class="fas fa-project-diagram"></i> ALUR PROSES</div>
+            <div class="nav-tab" data-target="peran-tim"><i class="fas fa-users"></i> PERAN TIM</div>
+            <div class="nav-tab" data-target="dokumen"><i class="fas fa-clipboard-list"></i> DOKUMEN</div>
+        </div>
+        
+        <!-- TUJUAN SECTION -->
+        <div id="tujuan" class="content-section active">
+            <div class="section-title">
+                <i class="fas fa-bullseye"></i>
+                <h2>TUJUAN</h2>
+            </div>
+            <div class="content-box">
+                <p>Prosedur ini bertujuan untuk menstandarisasikan proses penanganan barang yang diminta customer tetapi belum tersedia di toko, dengan memastikan:</p>
+                <ul style="margin: 15px 0 15px 20px;">
+                    <li>Pemenuhan kebutuhan customer dengan barang yang tidak tersedia di toko</li>
+                    <li>Koordinasi yang efektif antara toko, MD, dan Finance</li>
+                    <li>Proses pembelian dan transaksi yang sesuai dengan kebijakan perusahaan</li>
+                    <li>Kelengkapan dokumen dan administrasi yang diperlukan</li>
+                    <li>Kepatuhan terhadap regulasi perpajakan</li>
+                </ul>
+            </div>
+            <div class="content-box important">
+                <p><i class="fas fa-exclamation-circle"></i> <strong>Skenario:</strong> SOP ini berlaku ketika customer ingin membeli barang yang belum ada brand dan barangnya di toko, tetapi pihak toko menemukan barang tersebut di toko/supplier lain.</p>
+            </div>
+            <div class="content-box finance">
+                <p><i class="fas fa-handshake"></i> <strong>Nilai Inti:</strong> Setiap proses harus dilakukan dengan koordinasi yang baik antara toko, MD, dan Finance untuk memastikan kelancaran transaksi dan kepatuhan administrasi.</p>
+            </div>
+        </div>
+        
+        <!-- ALUR PROSES SECTION -->
+        <div id="alur-proses" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-project-diagram"></i>
+                <h2>ALUR PROSES BARANG YANG BELUM ADA DI TOKO</h2>
+            </div>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Identifikasi Kebutuhan Customer</div>
+                    </div>
+                    <p>Customer ingin membeli barang yang belum tersedia brand dan barangnya di toko</p>
+                    <div class="content-box warning">
+                        <p><i class="fas fa-info-circle"></i> <strong>Inisiatif toko:</strong> Pihak toko mencari barang tersebut di toko/supplier lain dan menemukan ketersediaannya</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Koordinasi dengan MD</div>
+                    </div>
+                    <p>Pihak toko menghubungi MD untuk menginformasikan barang yang akan dibeli</p>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Memberikan informasi lengkap tentang barang</li>
+                        <li>Memberikan kontak toko/supplier tempat barang tersedia</li>
+                        <li>MD memverifikasi harga beli, PPN, dan kelengkapan faktur pajak</li>
+                    </ul>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Penentuan Harga & Persetujuan</div>
+                    </div>
+                    <p>MD berkoordinasi dengan Ibu Silva/Pak Lukman untuk menentukan harga beli dan harga jual</p>
+                    <div class="content-box">
+                        <p><strong>Aspek yang diverifikasi:</strong> Harga beli, Inklusi PPN, Ketersediaan faktur pajak, Harga jual ke customer</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">4</div>
+                        <div class="step-title">Instruksi Transaksi</div>
+                    </div>
+                    <p>MD memberikan instruksi ke toko untuk melakukan transaksi di kasir</p>
+                    <div class="content-box important">
+                        <p><i class="fas fa-exclamation-circle"></i> <strong>Penanganan barcode:</strong> 
+                          <br>- Barang baru tanpa barcode: gunakan barcode barang indent
+                          <br>- Barang dengan barcode di AFFARI: gunakan barcode sebenarnya</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">5</div>
+                        <div class="step-title">Pembuatan PO & Persetujuan</div>
+                    </div>
+                    <p>MD membuat Purchase Order (PO) dan melampirkan persetujuan pembelian ke Finance</p>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Lengkapi dengan nomor rekening untuk pembayaran</li>
+                        <li>Lampirkan semua dokumen pendukung</li>
+                        <li>Serahkan ke pihak Finance untuk proses pembayaran</li>
+                    </ul>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">6</div>
+                        <div class="step-title">Proses Pembayaran</div>
+                    </div>
+                    <p>Finance melakukan transfer pembayaran dan memberikan bukti transfer ke toko</p>
+                    <div class="content-box">
+                        <p><strong>Fungsi bukti transfer:</strong> Sebagai bukti pembayaran untuk pengambilan barang di supplier</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">7</div>
+                        <div class="step-title">Pengambilan & Penyerahan Barang</div>
+                    </div>
+                    <p>Pihak toko mengambil barang dan menyerahkan ke customer</p>
+                    <div class="content-box warning">
+                        <p><i class="fas fa-info-circle"></i> <strong>Setelah barang tiba:</strong> PO yang sudah dibuat harus segera di-receiving di sistem</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">8</div>
+                        <div class="step-title">Penyesuaian Barcode</div>
+                    </div>
+                    <p>Melakukan retur barcode indent dan transaksi ulang dengan barcode sebenarnya</p>
+                    <div class="content-box">
+                        <p><strong>Proses:</strong> Retur barang dengan barcode indent, Transaksi ulang dengan barcode yang sebenarnya</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">9</div>
+                        <div class="step-title">Pengurusan Faktur Pajak</div>
+                    </div>
+                    <p>Jika pembelian mendapatkan faktur pajak, Finance memberikan dokumen ke bagian Pajak</p>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li>Serahkan receiving dan bukti transfer ke Ibu Dewi (Pajak)</li>
+                        <li>Mintakan faktur pajak untuk pembelian tersebut</li>
+                        <li>Lengkapi administrasi perpajakan</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        
+        <!-- PERAN TIM SECTION -->
+        <div id="peran-tim" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-users"></i>
+                <h2>PERAN & TANGGUNG JAWAB TIM</h2>
+            </div>
+            
+            <div class="role-grid">
+                <div class="role-card">
+                    <div class="role-header">
+                        <i class="fas fa-store"></i>
+                        <h3>Pihak Toko</h3>
+                    </div>
+                    <p><strong>Tanggung Jawab Utama:</strong></p>
+                    <ul class="responsibility-list">
+                        <li>Mengidentifikasi kebutuhan customer</li>
+                        <li>Mencari barang di toko/supplier lain</li>
+                        <li>Menghubungi MD untuk koordinasi</li>
+                        <li>Memberikan informasi supplier ke MD</li>
+                        <li>Melakukan transaksi di kasir</li>
+                        <li>Mengambil dan menyerahkan barang ke customer</li>
+                    </ul>
+                </div>
+                
+                <div class="role-card">
+                    <div class="role-header">
+                        <i class="fas fa-user-tie"></i>
+                        <h3>Merchandiser (MD)</h3>
+                    </div>
+                    <p><strong>Tanggung Jawab Utama:</strong></p>
+                    <ul class="responsibility-list">
+                        <li>Menerima informasi dari toko</li>
+                        <li>Memverifikasi harga beli dan PPN</li>
+                        <li>Berkoordinasi dengan Ibu Silva/Pak Lukman</li>
+                        <li>Memberikan instruksi transaksi ke toko</li>
+                        <li>Membuat Purchase Order (PO)</li>
+                        <li>Melampirkan persetujuan ke Finance</li>
+                    </ul>
+                </div>
+                
+                <div class="role-card">
+                    <div class="role-header">
+                        <i class="fas fa-file-invoice-dollar"></i>
+                        <h3>Finance</h3>
+                    </div>
+                    <p><strong>Tanggung Jawab Utama:</strong></p>
+                    <ul class="responsibility-list">
+                        <li>Menerima PO dan persetujuan dari MD</li>
+                        <li>Melakukan transfer pembayaran</li>
+                        <li>Memberikan bukti transfer ke toko</li>
+                        <li>Mengurus faktur pajak dengan bagian Pajak</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="content-box">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Koordinasi dengan Manajemen:</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Ibu Silva / Pak Lukman:</strong> Terlibat dalam penentuan harga beli dan harga jual</li>
+                    <li><strong>Ibu Dewi (Pajak):</strong> Mengurus faktur pajak untuk pembelian yang memenuhi syarat</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- DOKUMEN SECTION -->
+        <div id="dokumen" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-clipboard-list"></i>
+                <h2>DOKUMEN & PENTING LAINNYA</h2>
+            </div>
+            
+            <div class="content-box">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Dokumen yang Diperlukan:</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Informasi Supplier:</strong> Kontak toko/supplier tempat barang tersedia</li>
+                    <li><strong>Purchase Order (PO):</strong> Dibuat oleh MD untuk pembelian</li>
+                    <li><strong>Persetujuan Pembelian:</strong> Disetujui oleh manajemen (Ibu Silva/Pak Lukman)</li>
+                    <li><strong>Bukti Transfer:</strong> Dari Finance untuk pengambilan barang</li>
+                    <li><strong>Faktur Pajak:</strong> Jika pembelian memenuhi syarat perpajakan</li>
+                </ul>
+            </div>
+            
+            <div class="content-box important">
+                <p><i class="fas fa-exclamation-circle"></i> <strong>Aspek Penting Verifikasi:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li>Pastikan harga beli sudah termasuk PPN atau belum</li>
+                    <li>Verifikasi ketersediaan faktur pajak dari supplier</li>
+                    <li>Koordinasi penentuan harga jual ke customer</li>
+                    <li>Gunakan barcode yang tepat (indent atau sebenarnya)</li>
+                    <li>Lakukan penyesuaian barcode setelah receiving</li>
+                </ul>
+            </div>
+            
+            <div class="content-box finance">
+                <p><i class="fas fa-sync-alt"></i> <strong>Proses Penyesuaian Barcode:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li>Barang tanpa barcode: gunakan barcode barang indent untuk transaksi awal</li>
+                    <li>Setelah receiving: lakukan retur untuk barcode indent</li>
+                    <li>Transaksi ulang dengan barcode yang sebenarnya</li>
+                    <li>Pastikan stok dan pencatatan akurat di sistem</li>
+                </ul>
+            </div>
+            
+            <div class="content-box warning">
+                <p><i class="fas fa-clipboard-check"></i> <strong>Catatan Revisi:</strong></p>
+                <p>SOP ini akan ditinjau/diubah/diperbaharui bilamana di kemudian hari ditemukan ketidaksesuaian.</p>
+                <p><strong>Revisi Terakhir:</strong> 03 November 2021</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2024 PT GrandMitra - Retail Bahan Bangunan. All rights reserved.</p>
+            <p>Dokumen SOP/RT/084/OP/MD/FA/2020 | Revisi: 03-11-2021</p>
+            <p>Jl. Meruya Selatan No.19, Jakarta Barat | Telp: (021) 584 1404 / 5890 7754 | Email: renotop.ho@gmail.com</p>
+            <a href="https://sofyanmujid.web.app/" class="footer-link" target="_blank">https://sofyanmujid.web.app/</a>
+        </footer>
+    </div>
+
+    <script>
+        // Navigation Tabs
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.nav-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all content sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show selected content section
+                const targetId = this.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+        
+        // Print Function
+        function printDocument() {
+            window.print();
+        }
+    </script>
+</body>
+</html>

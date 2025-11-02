@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOP Kelengkapan Kardus Barang Jual - Retail Bahan Bangunan</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a365d;
+            --secondary: #2d5aa0;
+            --accent: #e53e3e;
+            --light: #f8f9fa;
+            --dark: #2d3748;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+            --inventory: #2b6cb0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8f4f8 100%);
+            color: #333;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            padding: 25px;
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 70px;
+            margin-right: 20px;
+        }
+        
+        .header-text {
+            flex: 1;
+        }
+        
+        .doc-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .doc-subtitle {
+            font-size: 16px;
+            color: var(--secondary);
+            font-weight: 500;
+        }
+        
+        .doc-info {
+            text-align: right;
+        }
+        
+        .doc-details {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-radius: 12px;
+            padding: 10px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            flex-wrap: wrap;
+        }
+        
+        .nav-tab {
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 5px;
+        }
+        
+        .nav-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .nav-tab:hover:not(.active) {
+            background: rgba(26, 54, 93, 0.1);
+        }
+        
+        /* Content Sections */
+        .content-section {
+            display: none;
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .content-section.active {
+            display: block;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .section-title {
+            display: flex;
+            align-items: center;
+            color: var(--primary);
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #eaeaea;
+        }
+        
+        .section-title i {
+            margin-right: 12px;
+            font-size: 24px;
+        }
+        
+        .section-title h2 {
+            font-size: 24px;
+            font-weight: 600;
+        }
+        
+        /* Content Boxes */
+        .content-box {
+            background: var(--light);
+            border-radius: 10px;
+            padding: 20px;
+            margin: 15px 0;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .content-box.warning {
+            border-left-color: var(--warning);
+            background: #fff9e6;
+        }
+        
+        .content-box.important {
+            border-left-color: var(--accent);
+            background: #fff4e6;
+        }
+        
+        .content-box.inventory {
+            border-left-color: var(--inventory);
+            background: #ebf8ff;
+        }
+        
+        /* Process Flow */
+        .process-flow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin: 40px 0;
+            position: relative;
+        }
+        
+        .process-step {
+            width: 90%;
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            margin: 15px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            position: relative;
+            border-left: 5px solid var(--secondary);
+            transition: transform 0.3s ease;
+            opacity: 1 !important;
+            transform: translateX(0) !important;
+        }
+        
+        .process-step:hover {
+            transform: translateX(10px);
+        }
+        
+        .process-step::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 20px;
+            background: var(--secondary);
+        }
+        
+        .process-step:last-child::after {
+            display: none;
+        }
+        
+        .step-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .step-number {
+            background: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-title {
+            font-weight: 600;
+            color: var(--primary);
+            font-size: 18px;
+        }
+        
+        /* Print Button */
+        .print-container {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+        
+        .print-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        
+        .print-btn:hover {
+            background: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+            color: #666;
+            font-size: 14px;
+            border-top: 1px solid #eaeaea;
+        }
+        
+        .footer-link {
+            color: var(--secondary);
+            text-decoration: none;
+            margin-top: 10px;
+            display: inline-block;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-link:hover {
+            color: var(--primary);
+            text-decoration: underline;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .doc-info {
+                text-align: center;
+                margin-top: 15px;
+            }
+            
+            .nav-tabs {
+                justify-content: center;
+            }
+            
+            .process-step {
+                width: 100%;
+            }
+            
+            .doc-title {
+                font-size: 22px;
+            }
+            
+            .print-container {
+                justify-content: center;
+            }
+        }
+        
+        /* Print Styles */
+        @media print {
+            .nav-tabs, footer, .print-container {
+                display: none;
+            }
+            
+            .content-section {
+                display: block !important;
+                box-shadow: none;
+                margin-bottom: 20px;
+            }
+            
+            @page {
+                size: landscape;
+                margin: 1cm;
+            }
+            
+            body {
+                background: white;
+                font-size: 12pt;
+                line-height: 1.4;
+            }
+            
+            .container {
+                max-width: 100%;
+                padding: 0;
+                margin: 0;
+            }
+            
+            header {
+                border-radius: 0;
+                box-shadow: none;
+                margin-bottom: 20px;
+                padding: 15px;
+                border-bottom: 2px solid var(--primary);
+            }
+            
+            .content-section {
+                border-radius: 0;
+                box-shadow: none;
+                padding: 15px;
+                margin-bottom: 15px;
+                page-break-inside: avoid;
+            }
+            
+            .section-title {
+                margin-bottom: 15px;
+                padding-bottom: 10px;
+            }
+            
+            .content-box {
+                margin: 10px 0;
+                padding: 15px;
+            }
+            
+            .process-step {
+                width: 100%;
+                margin: 10px 0;
+                padding: 15px;
+                page-break-inside: avoid;
+            }
+        }
+
+        /* Examples Grid */
+        .examples-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        
+        .example-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            border-top: 4px solid var(--inventory);
+        }
+        
+        .example-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+            color: var(--primary);
+        }
+        
+        .example-header i {
+            font-size: 28px;
+            margin-right: 15px;
+            color: var(--inventory);
+        }
+        
+        .example-list {
+            margin-left: 20px;
+        }
+        
+        .example-list li {
+            margin-bottom: 10px;
+            padding-left: 10px;
+        }
+        
+        /* Timeline Styles */
+        .timeline-container {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+            margin: 20px 0;
+        }
+        
+        .timeline {
+            display: flex;
+            flex-direction: column;
+            margin-top: 20px;
+        }
+        
+        .timeline-item {
+            display: flex;
+            margin-bottom: 25px;
+            position: relative;
+        }
+        
+        .timeline-marker {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: var(--inventory);
+            flex-shrink: 0;
+            margin-right: 15px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .timeline-content {
+            flex: 1;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #ddd;
+        }
+        
+        .timeline-title {
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+        
+        .timeline-item:not(:last-child) .timeline-marker::after {
+            content: '';
+            position: absolute;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 25px;
+            background: var(--inventory);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="https://grandmitra.com/wp-content/uploads/2024/09/gm-1536x328.png" alt="GrandMitra Logo" class="logo">
+                <div class="header-text">
+                    <h1 class="doc-title">STANDARD OPERATING PROCEDURE</h1>
+                    <p class="doc-subtitle">KELENGKAPAN KARDUS BARANG JUAL - RETAIL BAHAN BANGUNAN</p>
+                </div>
+            </div>
+            <div class="doc-info">
+                <p class="doc-details"><strong>No. Dokumen:</strong> SOP/RT/089/OP/MD/FA/2022</p>
+                <p class="doc-details"><strong>Tgl Berlaku:</strong> 2022</p>
+                <p class="doc-details"><strong>Revisi:</strong> 09-05-2023</p>
+                <p class="doc-details"><strong>Halaman:</strong> 1/1</p>
+            </div>
+        </header>
+        
+        <!-- Tombol Cetak -->
+        <div class="print-container">
+            <button class="print-btn" onclick="printDocument()">
+                <i class="fas fa-print"></i>
+                Cetak Dokumen
+            </button>
+        </div>
+        
+        <div class="nav-tabs">
+            <div class="nav-tab active" data-target="tujuan"><i class="fas fa-bullseye"></i> TUJUAN</div>
+            <div class="nav-tab" data-target="kewajiban"><i class="fas fa-clipboard-check"></i> KEWAJIBAN TOKO</div>
+            <div class="nav-tab" data-target="penanganan"><i class="fas fa-tools"></i> PENANGANAN BARANG</div>
+            <div class="nav-tab" data-target="timeline"><i class="fas fa-calendar-alt"></i> TIMELINE</div>
+            <div class="nav-tab" data-target="dokumen"><i class="fas fa-file-alt"></i> DOKUMEN</div>
+        </div>
+        
+        <!-- TUJUAN SECTION -->
+        <div id="tujuan" class="content-section active">
+            <div class="section-title">
+                <i class="fas fa-bullseye"></i>
+                <h2>TUJUAN</h2>
+            </div>
+            <div class="content-box">
+                <p>Prosedur ini bertujuan untuk menstandarisasikan pengelolaan kelengkapan kardus dan barang jual di toko, dengan memastikan:</p>
+                <ul style="margin: 15px 0 15px 20px;">
+                    <li>Tanggung jawab toko terhadap kondisi dan kelengkapan barang jual</li>
+                    <li>Penanganan yang tepat untuk barang dengan kelengkapan tidak lengkap</li>
+                    <li>Proses penjualan barang dengan kondisi tidak ideal</li>
+                    <li>Akuntabilitas dalam pengelolaan inventori toko</li>
+                    <li>Dokumentasi yang jelas untuk barang bermasalah</li>
+                </ul>
+            </div>
+            <div class="content-box important">
+                <p><i class="fas fa-exclamation-circle"></i> <strong>Tanggal Berlaku:</strong> SOP ini berlaku untuk barang-barang yang datang ke toko per tanggal 12 Mei 2022.</p>
+            </div>
+            <div class="content-box inventory">
+                <p><i class="fas fa-boxes"></i> <strong>Prinsip Utama:</strong> Toko <strong>WAJIB</strong> menyimpan dan bertanggung jawab atas kelengkapan barang jual dan kondisi kardus barang jual yang dijual beserta kardusnya.</p>
+            </div>
+        </div>
+        
+        <!-- KEWAJIBAN TOKO SECTION -->
+        <div id="kewajiban" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-clipboard-check"></i>
+                <h2>KEWAJIBAN & TANGGUNG JAWAB TOKO</h2>
+            </div>
+            
+            <div class="examples-grid">
+                <div class="example-card">
+                    <div class="example-header">
+                        <i class="fas fa-box-open"></i>
+                        <h3>Barang yang Wajib Dilengkapi</h3>
+                    </div>
+                    <p><strong>Contoh barang yang harus dijual dengan kardus lengkap:</strong></p>
+                    <ul class="example-list">
+                        <li>Closet dan perlengkapannya</li>
+                        <li>Blender dan peralatan elektronik</li>
+                        <li>Mesin bor dan power tools</li>
+                        <li>Handle pintu untuk penjualan pintu</li>
+                        <li>Afur sink untuk kitchen sink</li>
+                        <li>Dan barang sejenis lainnya</li>
+                    </ul>
+                </div>
+                
+                <div class="example-card">
+                    <div class="example-header">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <h3>Kondisi yang Tidak Diperbolehkan</h3>
+                    </div>
+                    <p><strong>Kondisi barang yang dianggap tidak lengkap:</strong></p>
+                    <ul class="example-list">
+                        <li>Aksesoris barang tidak ada</li>
+                        <li>Part atau komponen hilang</li>
+                        <li>Kardus tidak tersedia</li>
+                        <li>Kondisi kardus tidak layak (sobek, basah, rusak)</li>
+                        <li>Manual book atau garansi hilang</li>
+                    </ul>
+                </div>
+                
+                <div class="example-card">
+                    <div class="example-header">
+                        <i class="fas fa-hand-holding-usd"></i>
+                        <h3>Tanggung Jawab Finansial</h3>
+                    </div>
+                    <p><strong>Kewajiban toko terhadap barang tidak lengkap:</strong></p>
+                    <ul class="example-list">
+                        <li>Bertanggung jawab menjual barang sampai terjadi</li>
+                        <li>Melengkapi kekurangan dengan biaya sendiri</li>
+                        <li>Membeli aksesoris/kardus ke supplier</li>
+                        <li>Menanggung biaya pembelian aksesoris</li>
+                        <li>Menanggung selisih harga jika jual dengan diskon</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="content-box warning">
+                <p><i class="fas fa-info-circle"></i> <strong>Konsekuensi:</strong> Apabila ditemukan barang jual yang sulit terjual dikarenakan barang tidak lengkap, tidak ada kardus, atau kondisi kardus tidak layak, maka toko bertanggung jawab penuh.</p>
+            </div>
+        </div>
+        
+        <!-- PENANGANAN BARANG SECTION -->
+        <div id="penanganan" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-tools"></i>
+                <h2>PENANGANAN BARANG TIDAK LENGKAP</h2>
+            </div>
+            <div class="process-flow">
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">1</div>
+                        <div class="step-title">Identifikasi Barang Bermasalah</div>
+                    </div>
+                    <p>Mengidentifikasi barang yang tidak lengkap aksesoris, tidak ada kardus, atau kardus rusak</p>
+                    <div class="content-box warning">
+                        <p><i class="fas fa-info-circle"></i> <strong>Kriteria:</strong> Barang sulit terjual karena kondisi tidak lengkap atau kemasan tidak layak</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">2</div>
+                        <div class="step-title">Opsi Penanganan</div>
+                    </div>
+                    <p>Toko memiliki dua opsi penanganan untuk barang tidak lengkap</p>
+                    <ul style="margin: 10px 0 10px 20px;">
+                        <li><strong>Opsi 1:</strong> Melengkapi kekurangan barang dengan membeli aksesoris/kardus ke supplier</li>
+                        <li><strong>Opsi 2:</strong> Menjual barang dengan kondisi tidak lengkap dengan diskon</li>
+                    </ul>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">3</div>
+                        <div class="step-title">Pembuatan Berita Acara</div>
+                    </div>
+                    <p>Pihak toko membuat Berita Acara untuk barang yang tidak dapat terjual karena ketidaklengkapan</p>
+                    <div class="content-box">
+                        <p><strong>Dokumentasi:</strong> Berita Acara diberikan ke Stock Control sebagai bukti resmi</p>
+                    </div>
+                </div>
+                
+                <div class="process-step">
+                    <div class="step-header">
+                        <div class="step-number">4</div>
+                        <div class="step-title">Mekanisme Penjualan Diskon</div>
+                    </div>
+                    <p>Jika menjual dengan diskon, toko menanggung selisih harga</p>
+                    <div class="content-box important">
+                        <p><i class="fas fa-exclamation-circle"></i> <strong>Contoh:</strong> 
+                          <br>Barang A harga jual regular Rp 100.000
+                          <br>Dijual tanpa kardus menjadi Rp 90.000
+                          <br>Customer bayar Rp 90.000, toko bayar Rp 10.000
+                          <br>Uang disetor bersamaan dengan setoran kasir tanpa open diskon/price</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-box inventory">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Prosedur Setoran Kasir:</h3>
+                <ul style="margin-left: 20px;">
+                    <li>Customer membayar harga setelah diskon (contoh: Rp 90.000)</li>
+                    <li>Toko menanggung selisih harga (contoh: Rp 10.000)</li>
+                    <li>Total uang yang disetor = harga regular (Rp 100.000)</li>
+                    <li>Tidak dilakukan open diskon atau open price di sistem</li>
+                    <li>Selisih dibayar toko dari kas lain dan disetor bersamaan</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- TIMELINE SECTION -->
+        <div id="timeline" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-calendar-alt"></i>
+                <h2>TIMELINE & BATAS WAKTU</h2>
+            </div>
+            
+            <div class="timeline-container">
+                <h3 style="color: var(--primary); margin-bottom: 20px;">Timeline Penanganan Barang Tidak Lengkap</h3>
+                
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Identifikasi Awal</div>
+                            <p>Segera setelah ditemukan barang dengan kelengkapan tidak lengkap atau kardus tidak layak</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Masa Penjualan</div>
+                            <p>Toko diberikan waktu 3 bulan untuk menjual barang tersebut</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Batas Akhir</div>
+                            <p>Setelah 3 bulan, jika barang belum terjual, toko dan divisi terkait akan dibebankan berdasarkan harga beli barang tersebut</p>
+                        </div>
+                    </div>
+                    
+                    <div class="timeline-item">
+                        <div class="timeline-marker"></div>
+                        <div class="timeline-content">
+                            <div class="timeline-title">Tanggal Berlaku SOP</div>
+                            <p>SOP ini berlaku untuk barang-barang yang datang ke toko per tanggal 12 Mei 2022</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="content-box warning">
+                <p><i class="fas fa-clock"></i> <strong>Periode 3 Bulan:</strong> Toko diberikan waktu maksimal 3 bulan untuk menjual barang dengan kondisi tidak lengkap. Setelah periode ini, barang akan dibebankan ke toko dan divisi terkait.</p>
+            </div>
+            
+            <div class="content-box important">
+                <p><i class="fas fa-calendar-day"></i> <strong>Tanggal Penting:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Tanggal Berlaku SOP:</strong> 12 Mei 2022 (untuk barang yang datang)</li>
+                    <li><strong>Revisi SOP:</strong> 09 Mei 2023</li>
+                    <li><strong>Masa Tenggang Penjualan:</strong> 3 bulan dari identifikasi</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- DOKUMEN SECTION -->
+        <div id="dokumen" class="content-section">
+            <div class="section-title">
+                <i class="fas fa-file-alt"></i>
+                <h2>DOKUMEN & KETENTUAN LAINNYA</h2>
+            </div>
+            
+            <div class="content-box">
+                <h3 style="color: var(--primary); margin-bottom: 15px;">Dokumen yang Diperlukan:</h3>
+                <ul style="margin-left: 20px;">
+                    <li><strong>Berita Acara:</strong> Dokumen resmi untuk barang yang tidak dapat terjual karena ketidaklengkapan</li>
+                    <li><strong>Laporan Stock Control:</strong> Untuk monitoring barang bermasalah</li>
+                    <li><strong>Bukti Pembelian Aksesoris:</strong> Jika toko melengkapi kekurangan barang</li>
+                    <li><strong>Laporan Setoran Kasir:</strong> Untuk transaksi dengan diskon yang ditanggung toko</li>
+                </ul>
+            </div>
+            
+            <div class="content-box important">
+                <p><i class="fas fa-exclamation-circle"></i> <strong>Mekanisme Pembebanan Biaya:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li>Jika barang tidak terjual dalam 3 bulan, toko dan divisi terkait dibebankan berdasarkan harga beli</li>
+                    <li>Pembebanan dilakukan setelah periode 3 bulan berakhir</li>
+                    <li>Nilai pembebanan sesuai dengan harga beli barang, bukan harga jual</li>
+                    <li>Proses pembebanan melalui mekanisme akuntansi yang berlaku</li>
+                </ul>
+            </div>
+            
+            <div class="content-box inventory">
+                <p><i class="fas fa-file-contract"></i> <strong>Prosedur Berita Acara:</strong></p>
+                <ul style="margin-left: 20px;">
+                    <li>Dibuat oleh pihak toko untuk barang tidak lengkap</li>
+                    <li>Menjelaskan kondisi dan alasan ketidaklengkapan</li>
+                    <li>Diberikan ke Stock Control sebagai bukti resmi</li>
+                    <li>Menjadi dasar untuk pembebanan biaya setelah 3 bulan</li>
+                </ul>
+            </div>
+            
+            <div class="content-box warning">
+                <p><i class="fas fa-clipboard-check"></i> <strong>Catatan Revisi:</strong></p>
+                <p>SOP ini akan ditinjau/diubah/diperbaharui bilamana di kemudian hari ditemukan ketidaksesuaian.</p>
+                <p><strong>Revisi Terakhir:</strong> 09 Mei 2023</p>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2024 PT GrandMitra - Retail Bahan Bangunan. All rights reserved.</p>
+            <p>Dokumen SOP/RT/089/OP/MD/FA/2022 | Revisi: 09-05-2023</p>
+            <p>Jl. Meruya Selatan No.19, Jakarta Barat | Telp: (021) 584 1404 / 5890 7754 | Email: renotop.ho@gmail.com</p>
+            <a href="https://sofyanmujid.web.app/" class="footer-link" target="_blank">https://sofyanmujid.web.app/</a>
+        </footer>
+    </div>
+
+    <script>
+        // Navigation Tabs
+        document.querySelectorAll('.nav-tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                // Remove active class from all tabs
+                document.querySelectorAll('.nav-tab').forEach(t => {
+                    t.classList.remove('active');
+                });
+                
+                // Add active class to clicked tab
+                this.classList.add('active');
+                
+                // Hide all content sections
+                document.querySelectorAll('.content-section').forEach(section => {
+                    section.classList.remove('active');
+                });
+                
+                // Show selected content section
+                const targetId = this.getAttribute('data-target');
+                document.getElementById(targetId).classList.add('active');
+            });
+        });
+        
+        // Print Function
+        function printDocument() {
+            window.print();
+        }
+    </script>
+</body>
+</html>
